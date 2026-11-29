@@ -1,4 +1,4 @@
-<!doctype html>
+<!<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Abonnement IPTV : chaînes TV, films et séries dès 5 000 FCFA, partout dans le monde.">
 
 <title>Bau Univers Electronic</title>
@@ -108,9 +108,10 @@ var fm=document.getElementById("fm"),res=document.getElementById("f_res"),go=doc
 function show(c,t,extra){res.className="msg "+c;res.textContent=t;res.hidden=false;if(extra){res.appendChild(document.createElement("br"));res.appendChild(extra)}}
 function wa(o){var a=document.createElement("a");a.className="btn";a.style.marginTop="10px";a.textContent="Continuer sur WhatsApp";
 a.href=WA+encodeURIComponent("Bonjour, je viens de faire une demande sur le site.\nNom : "+o.nom+"\nAbonnement : "+o.pack+"\nAppareil : "+o.app+"\nPays : "+o.pays);return a}
+function fixTel(t,p){var d=String(t).replace(/[^0-9+]/g,"");if(d.charAt(0)=="+")return d;d=d.replace(/^00/,"+");if(d.charAt(0)=="+")return d;var c={"Sénégal":"221","France":"33","Canada":"1","États-Unis":"1"}[p];if(!c)return t;if(d.indexOf(c)===0&&d.length>c.length+7)return "+"+d;if(c=="33")d=d.replace(/^0/,"");if(c=="1"&&d.length==11&&d.charAt(0)=="1")return "+"+d;return "+"+c+d}
 fm.addEventListener("submit",function(e){e.preventDefault();
 var o={nom:f_nom.value.trim(),tel:f_tel.value.trim(),pays:f_pays.value,pack:f_pack.value,app:f_app.value,msg:f_msg.value.trim(),site:f_site.value};
-if(o.nom.length<2){show("er","Écris ton nom.");return}
+o.tel=fixTel(o.tel,o.pays);if(o.nom.length<2){show("er","Écris ton nom.");return}
 if(o.tel.replace(/\D/g,"").length<8){show("er","Écris ton numéro WhatsApp avec l'indicatif.");return}
 go.disabled=true;
 var done=function(){go.disabled=false};
