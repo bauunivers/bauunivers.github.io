@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Abonnement IPTV : chaînes TV, films et séries dès 5 000 FCFA, partout dans le monde.">
+
+<title>Bau Univers Electronic</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap">
+<meta name="color-scheme" content="light"><meta name="format-detection" content="telephone=no"><style>:root{color-scheme:light}
+/* Mise en page : une colonne mobile, bandeau marine, cartes de packs en grille, bouton WhatsApp flottant */
+:root{--bg:#F7F8FB;--fg:#14213D;--mut:#55627E;--navy:#1A3E78;--org:#EA6F15;--card:#fff;--line:#DDE2EC;--wa:#1FA855;--onwa:#fff;--hero:#1A3E78;--herofg:#fff;--head:#fff;--headfg:#14213D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:960px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--head);color:var(--headfg);border-bottom:1px solid var(--line);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:36px}
+header .w{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.logo{width:230px;max-width:70%;height:auto;}
+.ht{flex:1 1 280px;min-width:0}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.ht p{margin:0 0 18px;opacity:.9}
+.btn{display:block;text-align:center;background:var(--wa);color:var(--onwa);text-decoration:none;font-weight:700;padding:13px 18px;border-radius:10px}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.ht .btn{display:inline-block}
+section{padding-block:34px}
+h2{font-size:1.5rem;margin:0 0 6px;color:var(--navy);text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 20px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pack.hot{border:2px solid var(--org)}
+.tag{font-size:.78rem;font-weight:700;color:var(--org);text-transform:uppercase;letter-spacing:.05em;min-height:1.2em}
+.pack h3{margin:0;font-size:1.3rem}
+.price{margin:4px 0 0;font-size:1.6rem;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.eur{margin:0;color:var(--mut)}
+.cont{margin:8px 0 14px;flex:1}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+ol li{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:4px solid var(--org)}
+ol span{color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;padding:14px 16px;list-style-position:inside}
+details p{margin:0;padding:0 16px 14px;color:var(--mut)}
+.zones{display:flex;flex-wrap:wrap;gap:8px}
+.zones span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+footer{background:var(--hero);color:var(--herofg);padding-block:28px calc(90px + env(safe-area-inset-bottom,0px))}
+footer p{margin:0 0 14px}
+.float{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 40%)}
+.float .btn{max-width:520px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+.fm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;max-width:560px}
+.fm label{display:grid;gap:4px;font-weight:600}
+.fm input,.fm select,.fm textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.fm input:focus-visible,.fm select:focus-visible,.fm textarea:focus-visible{outline:3px solid var(--org);outline-offset:1px}
+.fm>button{font:inherit;font-weight:700;border:0;cursor:pointer;background:var(--org);color:#fff;padding:14px;border-radius:10px}
+.fm>button[disabled]{opacity:.6}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.msg{margin:0;padding:12px;border-radius:8px;font-weight:600}
+.ok{background:#E3F6EA;color:#14532D}.er{background:#FDE8E8;color:#7F1D1D}
+body{min-height:100vh;display:flex;flex-direction:column}main{flex:1}
+footer{padding-block:24px 28px!important}footer a:not(.btn){color:#fff}
+@media (max-width:600px){
+section{padding-block:20px}h2{font-size:1.3rem}.sub{margin-bottom:12px;font-size:.92rem}
+header{padding-bottom:22px!important}header .w{gap:12px}.logo{width:170px}h1{font-size:1.45rem}.ht p{margin-bottom:12px;font-size:.95rem}
+.packs{grid-template-columns:1fr 1fr;gap:10px}.pack:last-child{grid-column:span 2}.pack{padding:12px;gap:2px}.pack h3{font-size:1.05rem}.price{font-size:1.12rem;margin-top:2px}
+.tag{font-size:.62rem;letter-spacing:.02em}.cont{font-size:.85rem;margin:4px 0 10px}.pack .btn{padding:10px 4px;font-size:.82rem}
+ol{gap:8px}ol li{font-size:.9rem}summary{padding:11px 14px;font-size:.95rem}
+.fm{padding:14px;gap:9px}.fm input,.fm select,.fm textarea{padding:10px}
+}
+.btn2{display:inline-block;text-align:center;border:2px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:700;padding:11px 16px;border-radius:10px;margin-top:8px}
+.sub-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;margin-top:10px}
+.kv2{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:4px}.kv2 span{color:var(--mut)}
+#c_go,#s_go{background:var(--navy)}
+[hidden]{display:none!important}
+.annonce{background:var(--org);color:#fff;font-weight:700;text-align:center;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.etat{display:inline-block;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:999px;margin:0 0 10px}
+.etat.good{background:#E3F6EA;color:#14532D}.etat.bad{background:#FDE8E8;color:#7F1D1D}
+.compteur{margin:0 0 12px;font-weight:700;color:var(--navy)}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hbtns .btn,.hbtns .btn2{margin:0}
+.btn3{display:inline-block;background:none;border:0;color:var(--mut);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 4px}
+.avis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.av{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px}
+.stars{color:var(--org);letter-spacing:2px}.stars i{color:var(--line);font-style:normal}
+.av small{color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 12px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 12px 12px 48px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--org);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.9rem}
+.hint2{margin:0;color:var(--mut);font-size:.9rem}
+.chk{display:flex!important;gap:10px;align-items:center;font-weight:600}.chk input{width:22px!important;height:22px}
+.gift{display:grid;gap:12px;background:var(--bg);border:1px dashed var(--org);border-radius:10px;padding:12px}
+details.mac{border:1px solid var(--line);border-radius:10px;padding:10px 12px}details.mac summary{cursor:pointer;font-weight:600}
+details.mac[open]{display:grid;gap:10px}
+.vip{display:inline-block;background:linear-gradient(90deg,#F6C445,#EA6F15);color:#1b1300;font-weight:800;font-size:.8rem;padding:3px 10px;border-radius:999px;margin-left:6px}
+.acts{display:grid;gap:8px;margin-top:8px}.acts .btn,.acts .btn2{margin:0;width:100%}
+.btn2{cursor:pointer;background:none;font:inherit}
+.hist{font-size:.9rem;color:var(--mut);display:grid;gap:4px}
+.starpick{display:flex;gap:4px}.starpick button{font-size:1.8rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--line);padding:0 2px}
+.starpick button.on{color:var(--org)}
+.track{display:grid;gap:8px}.track div{display:flex;gap:10px;align-items:center;color:var(--mut)}.track div.done{color:var(--fg);font-weight:700}
+.track span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:#fff;font-size:.85rem;flex:none}.track div.done span{background:#1FA855}
+#assist{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30}
+#assistBtn{font:inherit;font-weight:800;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:13px 18px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+#assistBox{position:absolute;right:0;bottom:58px;width:min(330px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:14px;display:grid;gap:8px}
+#assistBox .q{font:inherit;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--fg)}
+#assistBox .a{background:#EEF3FC;border-radius:10px;padding:10px 12px;margin:0;white-space:pre-line}
+#rcv{position:fixed;inset:0;background:rgba(10,20,40,.7);z-index:40;display:grid;place-items:center;padding:16px}
+#rcv>div{background:var(--card);border-radius:14px;padding:14px;width:min(420px,100%);max-height:92vh;overflow:auto;display:grid;gap:10px}
+#rcv img{width:100%;border:1px solid var(--line);border-radius:10px}
+
+/* ---- Nouveau style (essai 1) ---- */
+:root{--blue:#2F6FE0;--navy2:#0F2654;--org2:#F59A3C}
+body{background:#F6F7FB}
+.topbar{background:#fff;border-bottom:1px solid #E1E6F0}
+.topbar .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.topbar .logo{width:150px;max-width:55%;height:auto}
+.topbar .sh{color:#1A3E78;text-decoration:none;font-size:.95rem}
+.hero{position:relative;color:#fff;overflow:hidden;padding:0!important;background:radial-gradient(60% 70% at 78% 35%,rgba(245,154,60,.55),transparent 60%),radial-gradient(50% 60% at 15% 80%,rgba(47,111,224,.55),transparent 60%),linear-gradient(160deg,#0B1B3D 0%,#14306A 55%,#1A3E78 100%)}
+.hero .w{padding-block:44px 52px;display:grid;gap:26px;grid-template-columns:1.1fr .9fr;align-items:center}
+@media (max-width:760px){.hero .w{grid-template-columns:1fr;padding-block:32px 40px}}
+.hero h1{font-size:clamp(2rem,6.5vw,3.3rem)!important;line-height:1.08;margin:0 0 14px;color:#fff;text-wrap:balance}
+.hero h1 span{color:var(--org2)}
+.hero .lead{font-size:1.08rem;opacity:.92;margin:0 0 16px;max-width:38ch}
+.hero .etat{margin:0 0 10px}.hero .compteur{color:#FFD9B0!important;margin:0 0 14px}
+.hb{display:flex;flex-wrap:wrap;gap:10px}
+.cta{display:inline-block;text-align:center;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:999px;background:#fff;color:#1A3E78;transition:transform .2s,box-shadow .2s}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25);outline:none}
+.cta.org{background:linear-gradient(90deg,#EA6F15,var(--org2));color:#fff}
+.cta.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}.stats b{display:block;font-size:1.6rem;color:var(--org2)}.stats span{font-size:.85rem;opacity:.85}
+.hlink{display:inline-block;margin-top:14px;color:#fff;opacity:.85;font-weight:700;text-decoration:underline}
+.tv{position:relative;aspect-ratio:16/10;max-width:100%;border-radius:14px;background:#05101F;border:8px solid #0A0F18;box-shadow:0 30px 60px rgba(0,0,0,.45);margin-bottom:20px}
+.tv::after{content:"";position:absolute;left:50%;bottom:-26px;width:30%;height:10px;transform:translateX(-50%);background:#0A0F18;border-radius:4px}
+.screen{position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,#112233 0%,#1A3E78 40%,#EA6F15 140%);display:grid;grid-template-rows:1fr auto;padding:14px}
+.live{justify-self:start;background:#E5262A;color:#fff;font-weight:800;font-size:.72rem;padding:3px 8px;border-radius:4px;letter-spacing:.06em;height:max-content}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rail i{display:block;aspect-ratio:3/4;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.08))}
+.sec{padding-block:48px!important}
+.ct{text-align:center}.sub.ct{margin-left:auto;margin-right:auto;max-width:52ch}
+h2{color:#1A3E78}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;align-items:stretch}
+.plan{position:relative;border-radius:20px;padding:24px 22px;color:#fff;background:linear-gradient(160deg,var(--blue),var(--navy2));display:flex;flex-direction:column;gap:6px;box-shadow:0 14px 30px rgba(26,62,120,.25)}
+.plan.hot{background:linear-gradient(160deg,#6B4CE6,var(--blue) 55%,var(--navy2));outline:3px solid var(--org2);outline-offset:3px}
+.ptag{align-self:flex-start;background:rgba(255,255,255,.18);font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.plan.hot .ptag{background:#EA6F15}
+.plan h3{margin:8px 0 0;font-size:1.6rem;color:#fff}
+.pprice{margin:0;font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums}.pprice small{font-size:1rem;opacity:.85}
+.pm{margin:0 0 8px;opacity:.75;font-size:.9rem}
+.plan ul{list-style:none;padding:0;margin:6px 0 18px;display:grid;gap:7px;flex:1}
+.plan li::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.2);margin-right:8px;font-size:.75rem;font-weight:800}
+.plan .cta{width:100%}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.feat{background:#fff;border:1px solid #E1E6F0;border-radius:16px;padding:20px}
+.feat .ic{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#EEF3FC;font-size:1.4rem}
+.feat h3{margin:12px 0 4px;font-size:1.1rem}.feat p{margin:0;color:#5A6683}
+.darkband{background:#0E1A33;color:#fff}.darkband h2{color:#fff}.darkband .sub{color:#AFC0E0}
+.devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.dev{display:grid;justify-items:center;gap:8px;padding:18px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.dev svg{width:52px;height:52px;fill:none;stroke:var(--org2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.renew{background:linear-gradient(100deg,#EA6F15,var(--org2));color:#fff;border-radius:22px;padding:28px 24px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.renew h2{color:#fff;margin:0;text-align:left}.renew p{margin:6px 0 0;opacity:.95}.renew .cta{color:#EA6F15}
+.trial{margin-top:22px;background:#fff;border:2px dashed #EA6F15;border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.trial b{display:block;color:#1A3E78;font-size:1.05rem}.trial span{color:#5A6683}
+.fab{position:fixed;z-index:30;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.fab svg{width:30px;height:30px;fill:#fff}
+.rv{transition:opacity .6s ease,transform .6s ease}.rv.pre{opacity:0;transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){.rv,.rv.pre{transition:none;opacity:1;transform:none}}
+</style>
+</head><body>
+<div id="annonce" class="annonce" hidden></div>
+<div class="topbar"><div class="w"><svg class="logo" viewBox="0 0 540 230" role="img" aria-label="Bau Univers Electronic" xmlns="http://www.w3.org/2000/svg">
+<g font-family="Nunito,'Segoe UI',Arial,sans-serif" font-weight="900">
+<text x="4" y="92" font-size="98" fill="#1A3E78" textLength="170" lengthAdjust="spacingAndGlyphs">Bau</text>
+<text x="196" y="92" font-size="98" fill="#EA6F15" textLength="340" lengthAdjust="spacingAndGlyphs">Univers</text>
+<text x="196" y="166" font-size="40" font-weight="800" fill="#1A3E78" textLength="340" lengthAdjust="spacing">ELECTRONIC</text></g>
+<g fill="none" stroke="#EA6F15" stroke-width="7" stroke-linecap="round">
+<path d="M52 150H8"/><circle cx="12" cy="150" r="0"/><path d="M60 126Q44 126 36 112"/><path d="M60 178Q44 178 36 192"/>
+<path d="M118 150H166"/><path d="M110 126Q126 126 134 112"/><path d="M110 178Q126 178 134 192"/></g>
+<g fill="none" stroke="#EA6F15" stroke-width="6"><circle cx="30" cy="150" r="9" fill="none"/><circle cx="32" cy="106" r="8"/><circle cx="32" cy="198" r="8" stroke="#1A3E78"/><circle cx="150" cy="150" r="9"/><circle cx="138" cy="106" r="8"/><circle cx="138" cy="198" r="8" stroke="#1A3E78"/></g>
+<rect x="58" y="104" width="58" height="104" rx="10" fill="none" stroke="#1A3E78" stroke-width="11"/>
+<rect x="76" y="198" width="22" height="5" rx="2.5" fill="#1A3E78"/>
+</svg><button type="button" class="btn3 sh" data-share>📤 Partager</button></div></div>
+<section class="hero"><div class="w"><div class="hcopy">
+<h1>Ton salon devient <span>un vrai cinéma</span></h1>
+<p class="lead">Plus de 19 000 chaînes TV en direct, du sport, plus de 69 000 films et 25 000 séries sur tous tes écrans. Partout dans le monde, et on t'aide à installer.</p>
+<p id="etat" class="etat" hidden></p><p id="compteur" class="compteur" hidden></p>
+<div class="hb"><a class="cta org" href="#forfaits">Voir les forfaits</a><a class="cta ghost" href="https://wa.me/221777946997?text=Bonjour%2C%20je%20voudrais%20un%20essai%20gratuit%20de%2024%20h%20de%20l%27abonnement%20IPTV." target="_blank" rel="noopener">🎁 Essai gratuit 24 h</a></div>
+<div class="stats"><div><b>+19 000</b><span>chaînes TV</span></div><div><b>+69 000</b><span>films</span></div><div><b>+25 000</b><span>séries</span></div></div>
+<a class="hlink" href="#espace">Déjà client ? Mon abonnement →</a>
+</div>
+<div class="tv" aria-hidden="true"><div class="screen"><span class="live">● EN DIRECT</span><div class="rail"><i></i><i></i><i></i><i></i></div></div></div>
+</div></section>
+<main>
+<section class="w sec" id="forfaits"><h2 class="ct">Choisis ton forfait</h2><p class="sub ct">Pas de renouvellement automatique : tu renouvelles seulement si tu veux.</p><div class="plans"><article class="plan rv"><span class="ptag">Pour essayer</span><h3>3 mois</h3><p class="pprice">5 000<small> FCFA</small></p><ul><li>+19 000 chaînes TV en direct</li><li>1 appareil</li><li>Installation guidée</li><li>Assistance WhatsApp</li></ul><a class="cta" href="#commande" data-pack="3 mois - 5 000 FCFA">S'abonner</a></article><article class="plan hot rv"><span class="ptag">Le plus choisi</span><h3>6 mois</h3><p class="pprice">10 000<small> FCFA</small></p><ul><li>+19 000 chaînes TV en direct</li><li>+69 000 films à la demande</li><li>1 appareil</li><li>Installation guidée</li><li>Assistance WhatsApp</li></ul><a class="cta" href="#commande" data-pack="6 mois - 10 000 FCFA">S'abonner</a></article><article class="plan rv"><span class="ptag">Le plus complet</span><h3>12 mois</h3><p class="pprice">20 000<small> FCFA</small></p><ul><li>+19 000 chaînes TV en direct</li><li>+69 000 films</li><li>+25 000 séries</li><li>1 appareil</li><li>Installation guidée</li><li>Assistance prioritaire</li></ul><a class="cta" href="#commande" data-pack="12 mois - 20 000 FCFA">S'abonner</a></article></div><div class="trial rv"><div><b>🎁 Pas encore sûr ? Essaie gratuitement pendant 24 h.</b><span>Teste les chaînes chez toi avant de payer.</span></div><a class="cta org" href="https://wa.me/221777946997?text=Bonjour%2C%20je%20voudrais%20un%20essai%20gratuit%20de%2024%20h%20de%20l%27abonnement%20IPTV." target="_blank" rel="noopener">Demander un essai</a></div></section>
+<section class="w sec"><h2 class="ct">Pourquoi choisir Bau Univers ?</h2><p class="sub ct">Un service simple, suivi par une vraie personne.</p><div class="feats"><div class="feat rv"><span class="ic">⚽</span><h3>Le sport en direct</h3><p>Football, lutte, basket… sur grand écran.</p></div><div class="feat rv"><span class="ic">🎬</span><h3>Films et séries</h3><p>Plus de 69 000 films et 25 000 séries à regarder quand tu veux.</p></div><div class="feat rv"><span class="ic">📺</span><h3>Tous tes écrans</h3><p>Smart TV, box Android, Fire Stick, téléphone, tablette.</p></div><div class="feat rv"><span class="ic">🌍</span><h3>Partout dans le monde</h3><p>Sénégal, France, Canada, États-Unis… tout se fait par WhatsApp.</p></div><div class="feat rv"><span class="ic">🛠️</span><h3>Installation guidée</h3><p>On t'aide pas à pas jusqu'à ce que ça marche.</p></div><div class="feat rv"><span class="ic">💬</span><h3>Un vrai contact</h3><p>Tu parles à Bau directement, pas à un robot.</p></div></div></section>
+<section class="darkband"><div class="w sec"><h2 class="ct">Compatible avec tes appareils</h2><p class="sub ct">Une seule application à installer, on te guide.</p><div class="devs"><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h32v20H8z M20 38h8"/></svg><span>Smart TV</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20h28v10H10z M16 25h2 M22 25h10"/></svg><span>Box Android</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 10h12v28H18z M24 16v2"/></svg><span>Fire Stick</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v36H17z M22 38h4"/></svg><span>Téléphone</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28v32H10z M22 36h4"/></svg><span>Tablette</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h28v18H10z M6 34h36"/></svg><span>Ordinateur</span></div></div></div></section>
+<section class="w" id="avis" hidden><h2>Ils nous font confiance</h2><p class="sub">Avis laissés par nos vrais clients.</p><div class="avis" id="avisList"></div></section>
+<section class="w"><h2>Comment ça marche</h2><p class="sub">4 étapes, rien de compliqué.</p><ol><li><b>Tu choisis</b><span>Choisis ton pack ci-dessus.</span></li><li><b>Tu écris sur WhatsApp</b><span>Le message est déjà prêt, tu appuies sur envoyer.</span></li><li><b>Tu paies</b><span>Wave ou autre moyen, on t'explique.</span></li><li><b>Tu regardes</b><span>Tu reçois identifiant, mot de passe et lien. On t'aide à installer.</span></li></ol></section>
+
+<section class="w" id="guide"><h2>Guide d'installation</h2><p class="sub">Choisis ton appareil. Si tu bloques, écris-nous : on t'aide pas à pas.</p>
+<div class="tabs" role="tablist" id="gtabs">
+<button type="button" role="tab" aria-selected="true" data-g="tv">📺 Smart TV Samsung / LG</button>
+<button type="button" role="tab" aria-selected="false" data-g="box">📦 Android TV / Box</button>
+<button type="button" role="tab" aria-selected="false" data-g="fire">🔥 Fire Stick</button>
+<button type="button" role="tab" aria-selected="false" data-g="ios">📱 iPhone / iPad</button>
+<button type="button" role="tab" aria-selected="false" data-g="and">🤖 Téléphone Android</button>
+</div>
+<ol class="steps" data-gp="tv"><li>Ouvre le magasin d'applications de ta TV (Samsung : <b>Apps</b> · LG : <b>LG Content Store</b>).</li><li>Cherche <b>IBO Player Pro</b> et installe-la.</li><li>Ouvre l'application : l'<b>adresse MAC</b> et la <b>clé (Device Key)</b> s'affichent à l'écran.</li><li>Envoie-les-nous (dans le formulaire « Commander » ou sur WhatsApp).</li><li>On active ton abonnement. Redémarre l'application : tes chaînes apparaissent. 🎉</li></ol>
+<ol class="steps" data-gp="box" hidden><li>Ouvre le <b>Google Play Store</b> sur ta TV ou ta box.</li><li>Cherche <b>IBO Player Pro</b> et installe-la.</li><li>Ouvre l'application : note l'<b>adresse MAC</b> et la <b>clé</b> affichées.</li><li>Envoie-les-nous (formulaire ou WhatsApp).</li><li>On active ton abonnement. Redémarre l'application. 🎉</li></ol>
+<ol class="steps" data-gp="fire" hidden><li>Sur l'accueil du Fire Stick, va dans <b>Rechercher</b>.</li><li>Cherche <b>IBO Player Pro</b>. Si tu ne la trouves pas, écris-nous : on t'aide à l'installer.</li><li>Ouvre l'application : note l'<b>adresse MAC</b> et la <b>clé</b>.</li><li>Envoie-les-nous (formulaire ou WhatsApp).</li><li>On active ton abonnement. Redémarre l'application. 🎉</li></ol>
+<ol class="steps" data-gp="ios" hidden><li>Ouvre l'<b>App Store</b>.</li><li>Cherche <b>IBO Player Pro</b> et installe-la.</li><li>Ouvre l'application : note l'<b>adresse MAC</b> et la <b>clé</b>.</li><li>Envoie-les-nous (formulaire ou WhatsApp).</li><li>On active ton abonnement. Rouvre l'application. 🎉</li></ol>
+<ol class="steps" data-gp="and" hidden><li>Ouvre le <b>Google Play Store</b>.</li><li>Cherche <b>IBO Player Pro</b> et installe-la.</li><li>Ouvre l'application : note l'<b>adresse MAC</b> et la <b>clé</b>.</li><li>Envoie-les-nous (formulaire ou WhatsApp).</li><li>On active ton abonnement. Rouvre l'application. 🎉</li></ol>
+</section>
+<section class="w" id="commande"><h2>Commander</h2><p class="sub">Remplis ce formulaire. On te répond sur WhatsApp très vite.</p>
+<form class="fm" id="fm" novalidate>
+<label>Ton nom<input id="f_nom" autocomplete="name" maxlength="60" required></label>
+<label>Ton numéro WhatsApp (avec l'indicatif)<input id="f_tel" type="text" inputmode="text" autocomplete="tel" placeholder="+221 77 000 00 00" maxlength="25" required></label>
+<label>Ton pays<select id="f_pays"><option>Sénégal</option><option>France</option><option>Canada</option><option>États-Unis</option><option>Autre pays d'Europe</option><option>Autre pays</option></select></label>
+<label>Ton abonnement<select id="f_pack"><option>3 mois - 5 000 FCFA</option><option selected>6 mois - 10 000 FCFA</option><option>12 mois - 20 000 FCFA</option></select></label>
+<label class="chk"><input type="checkbox" id="f_gift"> 🎁 C'est un cadeau pour un proche</label>
+<div class="gift" id="giftbox" hidden>
+<p class="hint2">Tu paies, et ton proche reçoit son accès directement sur son WhatsApp.</p>
+<label>Nom du proche<input id="f_gnom" maxlength="60"></label>
+<label>Numéro WhatsApp du proche<input id="f_gtel" type="text" inputmode="text" placeholder="+221 77 000 00 00" maxlength="25"></label>
+<label>Pays du proche<select id="f_gpays"><option>Sénégal</option><option>France</option><option>Canada</option><option>États-Unis</option><option>Autre pays</option></select></label>
+</div>
+<label><span id="f_applbl">Ton appareil</span><select id="f_app"><option>Smart TV</option><option>Téléphone</option><option>Tablette</option><option>TV Box Android</option><option>Fire Stick</option><option>Ordinateur</option><option>Je ne sais pas</option></select></label>
+<details class="mac"><summary>IBO Player Pro déjà installée ? (facultatif)</summary>
+<p class="hint2">Ouvre IBO Player Pro : l'adresse MAC et la clé (Device Key) s'affichent sur l'écran d'accueil. Recopie-les ici pour une activation plus rapide. <a href="#guide">Voir le guide</a></p>
+<label>Adresse MAC<input id="f_mac" maxlength="20" placeholder="Ex : 00:1A:79:AB:CD:EF" autocapitalize="characters" autocomplete="off"></label>
+<label>Clé de l'appareil (Device Key)<input id="f_key" maxlength="24" autocomplete="off"></label>
+</details>
+<label>Comment tu nous as connus ?<select id="f_src"><option value="">Choisis…</option><option>TikTok</option><option>Instagram</option><option>Snapchat</option><option>Facebook</option><option>WhatsApp</option><option>Un ami</option><option>Autre</option></select></label>
+<label>Un message (si tu veux)<textarea id="f_msg" rows="3" maxlength="300"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Ne pas remplir<input id="f_site" tabindex="-1" autocomplete="off"></label></div>
+<button id="f_go" type="submit">Envoyer ma demande</button>
+<div id="f_res" hidden></div>
+</form></section>
+<section class="w sec"><div class="renew rv"><div><h2>Déjà client ? Renouvelle en 1 minute</h2><p>Vérifie ta date de fin, revois ton reçu ou suis ta commande.</p></div><a class="cta" href="#espace">Mon abonnement</a></div></section>
+<section class="w" id="espace"><h2>Déjà client ?</h2><p class="sub">Vérifie ton abonnement, revois ton reçu ou suis ta commande.</p>
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-e="ab">👤 Mon abonnement</button><button type="button" role="tab" aria-selected="false" data-e="su">🚚 Suivre ma commande</button></div>
+<form class="fm" id="ce" novalidate>
+<p class="hint2">Entre ton <b>numéro WhatsApp</b> ou ton <b>identifiant</b> (un seul suffit). Avec l'identifiant, tu vois aussi ton reçu et ton historique.</p>
+<label>Ton numéro WhatsApp<input id="c_tel" type="text" inputmode="text" autocomplete="tel" placeholder="+221 77 000 00 00" maxlength="25"></label>
+<label>ou ton identifiant (reçu avec ton abonnement)<input id="c_id" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40"></label>
+<button id="c_go" type="submit">Voir mon abonnement</button>
+<div id="c_res" hidden></div>
+</form>
+<form class="fm" id="cs" novalidate hidden>
+<p class="hint2">Entre ton <b>numéro WhatsApp</b> ou ton <b>numéro de suivi</b> (un seul suffit).</p>
+<label>Ton numéro WhatsApp<input id="s_tel" type="text" inputmode="text" autocomplete="tel" placeholder="+221 77 000 00 00" maxlength="25"></label>
+<label>ou ton numéro de suivi (ex : BU-7K2QX)<input id="s_code" type="text" autocomplete="off" autocapitalize="characters" maxlength="12"></label>
+<button id="s_go" type="submit">Suivre ma commande</button>
+<div id="s_res" hidden></div>
+</form>
+</section>
+<section class="w"><h2>Questions fréquentes</h2><p class="sub">&nbsp;</p><details><summary>Sur quels appareils ça marche ?</summary><p>Smart TV, téléphone, tablette, TV Box Android, Fire Stick et ordinateur. On t'aide à installer l'application (IBO Player Pro ou Smarters Pro).</p></details><details><summary>Comment je paie ?</summary><p>Par Wave pour le Sénégal. Pour les autres pays, on te donne le moyen de paiement et le prix dans ta monnaie sur WhatsApp.</p></details><details><summary>Combien de temps pour être activé ?</summary><p>Après le paiement, tu reçois ton identifiant, ton mot de passe et ton lien sur WhatsApp, en général dans les minutes qui suivent.</p></details><details><summary>Je peux avoir de l'aide pour installer ?</summary><p>Oui. On te montre comment faire, étape par étape, par WhatsApp. On a aussi une vidéo avec 2 méthodes d'installation.</p></details><details><summary>Que se passe-t-il à la fin de l'abonnement ?</summary><p>On te prévient avant la fin. Tu renouvelles quand tu veux, sur WhatsApp, en 1 minute.</p></details><details><summary>Je peux d'abord essayer ?</summary><p>Oui ! On t'offre un essai gratuit de 24 h. Touche « Demander un essai » ou écris-nous sur WhatsApp.</p></details></section>
+</main>
+<footer><div class="w"><p><b>Bau Univers Electronic</b><br>WhatsApp : +221 77 794 69 97</p><a class="btn" href="https://wa.me/221777946997?text=Bonjour%2C%20je%20veux%20avoir%20des%20informations%20sur%20l%27abonnement%20IPTV.">Écrire sur WhatsApp</a><p style="margin:14px 0 0"><button type="button" class="btn3" data-share style="color:#fff">📤 Partager le site à un ami</button></p></div></footer>
+
+<div id="assist"><div id="assistBox" hidden role="dialog" aria-label="Questions fréquentes"></div><button type="button" id="assistBtn" aria-expanded="false">💬 Questions ?</button></div>
+<div id="rcv" hidden></div>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec",WA="https://wa.me/221777946997?text=",SITE="https://bauunivers.github.io";
+var CFG={promos:[]};
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function waA(txt,label,cls){var a=el("a",cls||"btn",label);a.href=WA+encodeURIComponent(txt);a.target="_blank";a.rel="noopener";return a}
+function btn(label,cls,fn){var b=el("button",cls||"btn2",label);b.type="button";b.addEventListener("click",fn);return b}
+function post(o){return fetch(API,{method:"POST",body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function msgP(c,t){return el("p","msg "+c,t)}
+function put(box,nodes){box.innerHTML="";nodes.forEach(function(n){if(n)box.appendChild(n)});box.hidden=false}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return ""}}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function fixTel(t,p){var d=String(t).replace(/[^0-9+]/g,"");if(d.charAt(0)=="+")return d;d=d.replace(/^00/,"+");if(d.charAt(0)=="+")return d;var c={"Sénégal":"221","France":"33","Canada":"1","États-Unis":"1"}[p];if(!c)return t;if(d.indexOf(c)===0&&d.length>c.length+7)return "+"+d;if(c=="33")d=d.replace(/^0/,"");if(c=="1"&&d.length==11&&d.charAt(0)=="1")return "+"+d;return "+"+c+d}
+function share(){var t="Je te conseille Bau Univers 📺 Chaînes TV, films et séries dès 5 000 FCFA, partout dans le monde : "+SITE;
+ if(navigator.share){navigator.share({title:"Bau Univers Electronic",text:t,url:SITE}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}}
+document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",share)});
+function tabs(attr,show){var bs=document.querySelectorAll("["+attr+"]");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});show(b.getAttribute(attr))})})}
+tabs("data-g",function(g){document.querySelectorAll("[data-gp]").forEach(function(o){o.hidden=o.getAttribute("data-gp")!==g})});
+tabs("data-e",function(k){$("ce").hidden=k!=="ab";$("cs").hidden=k!=="su"});
+/* ---- configuration du site (annonce, état, compteur, avis, codes promo) ---- */
+function stars(n){var s=el("span","stars","★★★★★".slice(0,n));s.appendChild(el("i",null,"★★★★★".slice(n)));return s}
+function applyCfg(){var c=CFG;
+ if(c.annonce){var a=$("annonce");a.textContent="📢 "+c.annonce;a.hidden=false}
+ if(c.etat){var e=$("etat");e.textContent=c.etat==="panne"?"⚠️ "+(c.etat_msg||"Panne en cours, on règle ça au plus vite."):"🟢 Tout fonctionne normalement";e.className="etat "+(c.etat==="panne"?"bad":"good");e.hidden=false}
+ if(c.nb>=5){var n=$("compteur");n.textContent="⭐ Plus de "+(c.nb>=10?Math.floor(c.nb/10)*10:c.nb)+" clients nous ont déjà fait confiance";n.hidden=false}
+ if(c.avis&&c.avis.length){var L=$("avisList");L.innerHTML="";c.avis.forEach(function(v){var d=el("div","av");d.appendChild(stars(v.s));d.appendChild(el("p",null,"« "+v.t+" »"));d.appendChild(el("small",null,"— "+v.n+(v.d?", "+v.d:"")));L.appendChild(d)});$("avis").hidden=false}
+ promoCheck()}
+fetch(API+"?action=config").then(function(r){return r.json()}).then(function(c){CFG=c||CFG;CFG.loaded=true;applyCfg()}).catch(function(){CFG.failed=true;promoCheck()});
+/* ---- formulaire de commande ---- */
+var fm=$("fm"),res=$("f_res"),go=$("f_go");
+function packPrice(){var m=String($("f_pack").value).match(/-\s*([\d\s  ]+)\s*FCFA/);return m?parseInt(m[1].replace(/\D/g,""),10):0}
+function promoFind(){if(!$("f_promo"))return null;var k=$("f_promo").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(!k)return null;return {k:k,p:(CFG.promos||[]).filter(function(x){return x.c===k})[0]}}
+function promoCheck(){var f=promoFind(),out=$("f_prix");if(!out)return;if(!f){out.hidden=true;return}
+ if(f.p){var base=packPrice(),nw=Math.round(base*(100-f.p.p)/100/50)*50;out.textContent="✅ Code "+f.k+" : -"+f.p.p+" % → "+fmt(nw)+" FCFA au lieu de "+fmt(base)+" FCFA";out.style.color="#14532D"}
+ else if(CFG.loaded){out.textContent="❌ Ce code n'existe pas ou n'est plus valable.";out.style.color="#7F1D1D"}
+ else{out.textContent=CFG.failed?"Le code sera vérifié avec ta commande.":"Vérification du code…";out.style.color=""}
+ out.hidden=false}
+if($("f_promo"))$("f_promo").addEventListener("input",promoCheck);$("f_pack").addEventListener("change",promoCheck);
+$("f_gift").addEventListener("change",function(){var g=this.checked;$("giftbox").hidden=!g;$("f_applbl").textContent=g?"Appareil de ton proche":"Ton appareil"});
+function orderText(o,su){var L=["Bonjour, je viens de faire une demande sur le site.","Nom : "+o.nom,"Abonnement : "+o.pack];
+ if(o.promo)L.push("Code promo : "+o.promo.toUpperCase());if(o.gift)L.push("🎁 Cadeau pour : "+o.gnom+" ("+o.gtel+")");
+ L.push("Appareil : "+o.app,"Pays : "+o.pays);if(su)L.push("Suivi : "+su);return L.join("\n")}
+fm.addEventListener("submit",function(e){e.preventDefault();
+ var o={nom:$("f_nom").value.trim(),tel:$("f_tel").value.trim(),pays:$("f_pays").value,pack:$("f_pack").value,app:$("f_app").value,msg:$("f_msg").value.trim(),src:$("f_src").value,
+  promo:$("f_promo")?$("f_promo").value.trim():"",gift:$("f_gift").checked,gnom:$("f_gnom").value.trim(),gtel:$("f_gtel").value.trim(),mac:$("f_mac").value.trim(),key:$("f_key").value.trim(),site:$("f_site").value};
+ o.tel=fixTel(o.tel,o.pays);
+ if(o.nom.length<2){put(res,[msgP("er","Écris ton nom.")]);return}
+ if(o.tel.replace(/\D/g,"").length<8){put(res,[msgP("er","Écris ton numéro WhatsApp avec l'indicatif.")]);return}
+ if(o.gift){o.gtel=fixTel(o.gtel,$("f_gpays").value);if(o.gnom.length<2||o.gtel.replace(/\D/g,"").length<8){put(res,[msgP("er","Écris le nom et le numéro WhatsApp de ton proche.")]);return}}
+ go.disabled=true;go.textContent="Envoi…";
+ var done=function(){go.disabled=false;go.textContent="Envoyer ma demande"};
+ post(o).then(function(r){done();
+  if(r&&r.ok){var su=r.suivi||"";if(su){ls("bau_suivi",su);ls("bau_tel",o.tel);$("s_code").value=su;$("s_tel").value=o.tel}
+   put(res,[msgP("ok","Merci "+o.nom+" ! Ta demande est bien reçue."+(su?" Ton numéro de suivi : "+su+" (garde-le pour suivre ta commande).":"")+" Appuie pour continuer sur WhatsApp."),waA(orderText(o,su),"Continuer sur WhatsApp")]);
+   fm.reset();$("giftbox").hidden=true;$("f_applbl").textContent="Ton appareil";if($("f_prix"))$("f_prix").hidden=true}
+  else put(res,[msgP("er",(r&&r.msg)||"Un problème est arrivé. Écris-nous sur WhatsApp."),waA(orderText(o,""),"Écrire sur WhatsApp")])
+ }).catch(function(){done();put(res,[msgP("ok","Merci ! Appuie sur le bouton pour envoyer ta demande sur WhatsApp."),waA(orderText(o,""),"Continuer sur WhatsApp")])})});
+/* ---- espace client ---- */
+var ce=$("ce"),out=$("c_res"),cgo=$("c_go");
+if(ls("bau_tel")){$("c_tel").value=ls("bau_tel");$("s_tel").value=ls("bau_tel")}
+if(ls("bau_suivi"))$("s_code").value=ls("bau_suivi");
+function kv(a,b){var r=el("div","kv2");r.appendChild(el("span",null,a));r.appendChild(el("strong",null,b));return r}
+function avisForm(tel,id){var w=el("div","gift"),note=0,sp=el("div","starpick"),bs=[];
+ for(var i=1;i<=5;i++)(function(n){var b=el("button",null,"★");b.type="button";b.setAttribute("aria-label",n+" étoile"+(n>1?"s":""));b.addEventListener("click",function(){note=n;bs.forEach(function(x,j){x.className=j<n?"on":""})});bs.push(b);sp.appendChild(b)})(i);
+ var ta=el("textarea");ta.rows=3;ta.maxLength=300;ta.placeholder="Ton expérience avec Bau Univers…";var r=el("div");
+ var send=btn("Envoyer mon avis","btn",function(){if(!note){put(r,[msgP("er","Choisis une note (les étoiles).")]);return}if(ta.value.trim().length<3){put(r,[msgP("er","Écris quelques mots.")]);return}
+  send.disabled=true;post({action:"avis",tel:tel,id:id,note:note,txt:ta.value.trim()}).then(function(x){send.disabled=false;if(x&&x.ok){put(w,[msgP("ok","Merci pour ton avis ! 🙏 Il sera publié sur le site après vérification.")])}else put(r,[msgP("er",(x&&x.msg)||"Un problème est arrivé.")])}).catch(function(){send.disabled=false;put(r,[msgP("er","Pas de connexion. Réessaie.")])})});
+ w.appendChild(el("b",null,"⭐ Ton avis"));w.appendChild(sp);w.appendChild(ta);w.appendChild(send);w.appendChild(r);return w}
+function receipt(s){var cv=document.createElement("canvas"),W=800,rows=[["Client",s.p],["Identifiant",s.id],["Abonnement",s.m+" mois"],["Début",s.d],["Fin",s.f],["Montant",s.pr?s.pr+" FCFA":"—"],["Paiement",s.pay||"—"]];
+ cv.width=W;cv.height=300+rows.length*80+120;var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,cv.height);
+ function rest(){g.textAlign="right";g.fillStyle="#1A3E78";g.font="bold 34px Arial";g.fillText("REÇU DE PAIEMENT",W-50,90);g.fillStyle="#55627E";g.font="22px Arial";g.fillText("Émis le "+new Date().toLocaleDateString("fr-FR"),W-50,128);g.textAlign="left";
+  g.fillStyle="#EA6F15";g.fillRect(50,195,W-100,5);var y=270;
+  rows.forEach(function(r){g.fillStyle="#55627E";g.font="22px Arial";g.fillText(r[0],50,y);g.fillStyle="#14213D";var fs=30,t=String(r[1]||"");g.font="bold "+fs+"px Arial";while(g.measureText(t).width>W-100&&fs>16){fs-=2;g.font="bold "+fs+"px Arial"}g.fillText(t,50,y+38);y+=80});
+  g.fillStyle="#EA6F15";g.font="bold 30px Arial";g.fillText("Merci pour ta confiance !",50,y+30);g.fillStyle="#55627E";g.font="22px Arial";g.fillText("bauunivers.github.io · WhatsApp +221 77 794 69 97",50,y+70);show()}
+ function show(){var url=cv.toDataURL("image/png"),m=$("rcv");m.innerHTML="";var bx=el("div");bx.appendChild(el("b",null,"🧾 Ton reçu"));var im=el("img");im.alt="Reçu de paiement";im.src=url;bx.appendChild(im);bx.appendChild(el("p","hint2","Touche longtemps l'image pour l'enregistrer."));
+  bx.appendChild(btn("📤 Partager le reçu","btn",function(){cv.toBlob(function(b){var f=null;try{f=new File([b],"recu-bau-univers.png",{type:"image/png"})}catch(e){}if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Reçu Bau Univers"}).catch(function(){})}else{alertBox(bx,"Touche longtemps l'image pour l'enregistrer ou la partager.")}})}));
+  bx.appendChild(btn("Fermer","btn2",function(){m.hidden=true}));m.appendChild(bx);m.hidden=false}
+ var svg=document.querySelector("svg.logo");
+ if(svg&&window.XMLSerializer){var cl=svg.cloneNode(true);cl.setAttribute("width","540");cl.setAttribute("height","230");var img=new Image();img.onload=function(){try{g.drawImage(img,50,30,300,128)}catch(e){}rest()};img.onerror=rest;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
+ else{g.fillStyle="#1A3E78";g.font="bold 30px Arial";g.fillText("BAU UNIVERS ELECTRONIC",50,100);rest()}}
+function alertBox(parent,t){var p=el("p","hint2",t);parent.appendChild(p)}
+ce.addEventListener("submit",function(e){e.preventDefault();
+ var tel=$("c_tel").value.trim(),id=$("c_id").value.trim();
+ if(tel.replace(/\D/g,"").length<8&&id.length<3){put(out,[msgP("er","Écris ton numéro WhatsApp ou ton identifiant.")]);return}
+ cgo.disabled=true;cgo.textContent="Recherche…";
+ post({action:"lookup",tel:tel,id:id}).then(function(r){cgo.disabled=false;cgo.textContent="Voir mon abonnement";
+  if(!r||!r.ok){put(out,[msgP("er",(r&&r.msg)||"Un problème est arrivé."),waA("Bonjour, je veux vérifier mon abonnement IPTV"+(id?" (identifiant "+id+")":"")+".","Écrire sur WhatsApp")]);return}
+  if(tel)ls("bau_tel",tel);put(out,[]);
+  if(r.etat==="panne")out.appendChild(msgP("er","⚠️ "+(r.etat_msg||"Panne en cours, on règle ça au plus vite.")));
+  r.list.forEach(function(s){var box=el("div","sub-card"),t=el("b",null,"Bonjour "+s.p+" 👋");if(s.vip)t.appendChild(el("span","vip","👑 Client VIP"));box.appendChild(t);
+   if(s.vip)box.appendChild(el("p","hint2","Merci pour ta fidélité ! 🙏"));
+   box.appendChild(kv("Abonnement",s.m+" mois"));if(r.full&&s.d)box.appendChild(kv("Début",s.d));box.appendChild(kv("Date de fin",s.f));box.appendChild(kv("Il reste",String(s.j).replace(/j$/," jours")));box.appendChild(kv("Statut",s.s));
+   if(s.h&&s.h.length){var dt=el("details");dt.appendChild(el("summary",null,"📜 Historique ("+s.h.length+" période"+(s.h.length>1?"s":"")+" avant)"));var hs=el("div","hist");s.h.forEach(function(z){hs.appendChild(el("div",null,"• "+z.m+" mois, du "+z.d+" au "+z.f+(z.p?" · "+z.p+" FCFA":"")))});dt.appendChild(hs);box.appendChild(dt)}
+   var ok=/actif/i.test(s.s),acts=el("div","acts"),af=null;
+   acts.appendChild(waA("Bonjour, je veux renouveler mon abonnement IPTV ("+(s.id?"identifiant "+s.id+", ":"")+"fin le "+s.f+").",ok?"🔄 Renouveler sur WhatsApp":"🔄 Réactiver sur WhatsApp"));
+   if(r.full){acts.appendChild(btn("🧾 Voir mon reçu","btn2",function(){receipt(s)}));
+   acts.appendChild(btn("⭐ Laisser un avis","btn2",function(){if(af){af.hidden=!af.hidden;return}af=avisForm(tel,s.id);box.appendChild(af)}))}
+   else box.appendChild(el("p","hint2","Pour voir ton reçu, ton historique et laisser un avis, entre ton identifiant."));
+   acts.appendChild(btn("📤 Partager à un ami","btn2",share));
+   box.appendChild(acts);out.appendChild(box)})
+ }).catch(function(){cgo.disabled=false;cgo.textContent="Voir mon abonnement";put(out,[msgP("er","Pas de connexion. Réessaie ou écris-nous sur WhatsApp."),waA("Bonjour, je veux vérifier mon abonnement IPTV (identifiant "+id+").","Écrire sur WhatsApp")])})});
+var cs=$("cs"),sres=$("s_res"),sgo=$("s_go");
+cs.addEventListener("submit",function(e){e.preventDefault();
+ var tel=$("s_tel").value.trim(),code=$("s_code").value.trim().toUpperCase();
+ if(tel.replace(/\D/g,"").length<8&&code.length<5){put(sres,[msgP("er","Écris ton numéro WhatsApp ou ton numéro de suivi.")]);return}
+ sgo.disabled=true;
+ post({action:"suivi",tel:tel,code:code}).then(function(r){sgo.disabled=false;
+  if(!r||!r.ok){put(sres,[msgP("er",(r&&r.msg)||"Un problème est arrivé.")]);return}
+  put(sres,[]);
+  r.list.forEach(function(c){var box=el("div","sub-card");box.appendChild(el("b",null,"Commande "+(c.c||"")+(c.d?" · "+c.d:"")));box.appendChild(kv("Abonnement",c.k));
+   if(c.s==="Ignorée"){box.appendChild(msgP("er","Cette commande a été annulée. Écris-nous sur WhatsApp si c'est une erreur."));box.appendChild(waA("Bonjour, ma commande "+(c.c||"")+" est annulée, pourquoi ?","Écrire sur WhatsApp"));sres.appendChild(box);return}
+   var st=c.s==="Client"||c.s==="Traitée"?3:c.s==="Payée"?2:1,tr=el("div","track");
+   ["Demande reçue","Paiement reçu","Activé ✅"].forEach(function(x,i){var d=el("div",i<st?"done":"");d.appendChild(el("span",null,i<st?"✓":String(i+1)));var t=el("b",null,x);t.style.fontWeight=i<st?"700":"400";d.appendChild(t);tr.appendChild(d)});
+   box.appendChild(tr);if(st<3)box.appendChild(waA("Bonjour, je suis ma commande "+(c.c||"")+" sur le site.","Écrire sur WhatsApp"));sres.appendChild(box)});
+ }).catch(function(){sgo.disabled=false;put(sres,[msgP("er","Pas de connexion. Réessaie.")])})});
+/* ---- assistant ---- */
+var QA=[["💰 Quels sont les prix ?","3 mois : 5 000 FCFA\n6 mois : 10 000 FCFA\n12 mois : 20 000 FCFA\nPlus la durée est longue, plus tu as de contenu : films avec 6 mois, films et séries avec 12 mois."],
+["💳 Comment je paie ?","Par Wave pour le Sénégal. Pour les autres pays, on te donne le moyen de paiement et le prix dans ta monnaie sur WhatsApp."],
+["📺 Comment installer ?","Installe IBO Player Pro sur ton appareil, puis envoie-nous l'adresse MAC et la clé affichées. Le guide pas à pas est sur cette page.","#guide","Voir le guide"],
+["⏱️ Je suis activé en combien de temps ?","Après le paiement, tu reçois ton accès sur WhatsApp, en général dans les minutes qui suivent."],
+["🆓 Je peux essayer gratuitement ?","Oui ! Essai gratuit de 24 h pour tester les chaînes chez toi avant de payer.","#forfaits","Demander un essai"],
+["🎁 Je peux offrir un abonnement ?","Oui ! Dans le formulaire « Commander », coche « C'est un cadeau pour un proche ». Tu paies, ton proche reçoit son accès sur son WhatsApp.","#commande","Commander"],
+["🔎 Où en est ma commande ?","Va dans « Déjà client ? » puis « Suivre ma commande », avec ton numéro WhatsApp et ton numéro de suivi (BU-…).","#espace","Suivre ma commande"],
+["📅 Quand finit mon abonnement ?","Va dans « Déjà client ? » et entre ton numéro WhatsApp et ton identifiant.","#espace","Mon abonnement"]];
+var ab=$("assistBox"),abt=$("assistBtn");
+function drawAssist(){ab.innerHTML="";ab.appendChild(el("b",null,"Bonjour 👋 Une question ?"));var ans=el("div");
+ QA.forEach(function(q){var b=btn(q[0],"q",function(){ans.innerHTML="";ans.appendChild(el("p","a",q[1]));if(q[2]){var a=el("a","btn2",q[3]);a.href=q[2];a.style.marginTop="8px";a.addEventListener("click",function(){ab.hidden=true;abt.setAttribute("aria-expanded","false")});ans.appendChild(a)}ans.scrollIntoView({block:"nearest"})});ab.appendChild(b)});
+ ab.appendChild(ans);ab.appendChild(waA("Bonjour Bau, j'ai une question sur l'abonnement IPTV.","🙋 Parler à Bau sur WhatsApp"))}
+abt.addEventListener("click",function(){var o=ab.hidden;if(o)drawAssist();ab.hidden=!o;abt.setAttribute("aria-expanded",o?"true":"false")});
+})();
+</script>
+<a class="fab" href="https://wa.me/221777946997?text=Bonjour%20%F0%9F%91%8B" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5 0-.1-.3-.2-.6-.3z"/></svg></a><script>(function(){
+document.querySelectorAll('[data-pack]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('f_pack');if(!s)return;var v=a.getAttribute('data-pack');for(var i=0;i<s.options.length;i++){if(s.options[i].text===v){s.selectedIndex=i;s.dispatchEvent(new Event('change'))}}})});
+var els=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('pre');io.observe(el)}})})();</script>
+</body></html>
+
