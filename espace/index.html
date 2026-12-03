@@ -1,0 +1,293 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bau Univers · Espace client</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png">
+<meta name="theme-color" content="#1A3E78"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bau Univers">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script data-goatcounter="https://bauunivers.goatcounter.com/count" data-goatcounter-settings='{"path":"/espace"}' async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#F4F6FA;--fg:#14213D;--mut:#55627E;--navy:#1A3E78;--org:#EA6F15;--card:#fff;--line:#DDE2EC;--wa:#1FA855;color-scheme:light}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0;background:#F4F6FA;color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+#app{min-height:100vh;background:#F4F6FA;color:var(--fg)}
+#app .atop{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
+#app .atop img{width:36px;height:36px;border-radius:9px;background:#fff}#app .atop b{font-size:1.05rem}
+#app .aright{margin-left:auto;display:flex;gap:6px}
+#app .aback,#app .alang{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;min-width:38px;height:38px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer}
+#app .ain{max-width:560px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+#app h2{margin:4px 0 6px;color:var(--navy);font-size:1.45rem}
+#app .am{color:var(--mut);margin:0 0 12px}#app .asm{color:var(--mut);font-size:.82rem;margin:8px 0}
+#app label{display:block;font-weight:700;margin:12px 0 6px}#app label input{display:block;width:100%;margin-top:6px;font:inherit;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#app .aerr{color:#A4221C;font-weight:700;min-height:1em;margin:8px 0}
+#app .awarn{background:#FFF1E2;color:#9A4A0B;border-radius:12px;padding:11px;font-weight:700;margin:10px 0}
+#app .ab{display:block;width:100%;text-align:center;padding:14px;border-radius:12px;font:inherit;font-weight:800;margin-top:10px;border:0;cursor:pointer;text-decoration:none}
+#app .ab[disabled]{opacity:.6}
+#app .nv{background:var(--navy);color:#fff}#app .or{background:var(--org);color:#fff}#app .wa{background:var(--wa);color:#fff}#app .gh{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+#app .acard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}#app .acard small{display:block;color:var(--mut);margin-top:4px}
+#app .avip{display:inline-block;background:#FFF4D6;color:#8A6400;font-weight:800;font-size:.82rem;padding:4px 10px;border-radius:99px}
+#app .acd{text-align:center}#app .abig{font-size:2.8rem;font-weight:900;line-height:1}
+#app .abig.g,#app .st.g{color:#167A3E}#app .abig.o,#app .st.o{color:#B45A0B}#app .abig.r,#app .st.r{color:#B3261E}
+#app .abar{height:10px;background:#E8ECF4;border-radius:99px;margin:12px 0 6px;overflow:hidden}#app .abar i{display:block;height:100%;border-radius:99px}
+#app .bg{background:#1FA855}#app .bo{background:#EA6F15}#app .br{background:#E5322D}
+#app .anot{display:flex;align-items:center;gap:10px;background:#EEF2FA;border:1px solid #C9D5EC;border-radius:14px;padding:12px;margin-top:12px;color:var(--navy);font-weight:700;font-size:.9rem}#app .anot big{font-size:1.6rem}#app .anot>div{flex:1}#app .anbt{background:var(--org);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+#app .agrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#app .atile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 8px;font:inherit;font-weight:800;font-size:.92rem;color:var(--fg);cursor:pointer}
+#app .atile big{display:block;font-size:1.7rem;margin-bottom:4px}#app .atile.hl{border:2px solid var(--org);background:#FFF6EF}
+#app .afoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:20px}
+#app .alink{background:none;border:0;color:var(--navy);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;padding:6px 2px}
+#app .arow{display:flex;width:100%;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;font:inherit;text-align:left;cursor:pointer;color:var(--fg)}
+#app .arow div{flex:1;min-width:0}#app .arow small{display:block;color:var(--mut)}
+#app .adot{width:12px;height:12px;border-radius:50%;background:#C9D0DC;flex:none}#app .adot.g{background:#1FA855}#app .adot.o{background:#EA6F15}#app .adot.r{background:#E5322D}
+#app .adays{font-weight:900}#app .adays.g{color:#167A3E}#app .adays.o{color:#B45A0B}#app .adays.r{color:#B3261E}
+#app .astep{display:flex;gap:12px;margin:14px 0}#app .astep>div{flex:1;min-width:0}
+#app .anum{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center}
+#app .astore{display:block;background:#111;color:#fff;border-radius:12px;padding:12px 14px;font-weight:800;margin-top:8px;text-decoration:none}
+#app .acp{display:flex;align-items:center;gap:10px;background:#EEF2FA;border-radius:10px;padding:9px 10px;margin-top:8px}#app .acp>div{flex:1;min-width:0}
+#app .acp small{display:block;color:var(--mut);font-size:.75rem;font-weight:700}#app .acp code{display:block;font-size:.88rem;word-break:break-all}
+#app .acpb{flex:none;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 11px;font:inherit;font-weight:800;font-size:.8rem;cursor:pointer}
+#app .amt{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+#app .amh{flex:none;width:70px;text-align:center;background:#EEF2FA;border-radius:10px;padding:7px 0;font-weight:900;color:var(--navy);white-space:pre-line;font-size:.85rem}
+#app .amt div:last-child{min-width:0}#app .amt small{display:block;color:var(--mut);font-size:.82rem}#app .amt .ach{color:var(--navy);font-weight:700}
+#app #dp{margin-top:0}
+
+#app h3{margin:0 0 8px;color:var(--navy);font-size:1.05rem}
+#app .ctr{text-align:center;display:block}
+#app .aok2{background:#E4F7EC;color:#167A3E;border-radius:12px;padding:9px 12px;font-weight:700;font-size:.9rem;margin:10px 0}
+#app .ainfo{background:#EEF2FA;color:var(--navy);border-radius:12px;padding:11px;font-weight:700;margin:10px 0}
+#app .arem{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:12px;padding:11px 12px;margin:10px 0;font-weight:700}
+#app .arem.o{background:#FFF1E2;color:#9A4A0B}#app .arem.r{background:#FDE8E7;color:#A4221C}#app .arem .alink{white-space:nowrap}
+#app .agrid{grid-template-columns:repeat(3,1fr)}#app .atile{font-size:.85rem;padding:14px 6px;position:relative}
+@media(max-width:360px){#app .agrid{grid-template-columns:1fr 1fr}}
+#app .apbadge{display:block;margin-top:4px;background:var(--org);color:#fff;border-radius:99px;font-size:.72rem;padding:2px 8px;width:max-content;margin-inline:auto}
+#app .achips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+#app .achip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;font:inherit;font-weight:800;color:var(--navy);cursor:pointer}
+#app .achip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#app .apay{display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px;margin-top:10px;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:#fff}
+#app .apay img{height:44px;width:auto;max-width:120px;border-radius:8px;flex:none}
+#app .apay.wave{background:#E8F7FE;border-color:#9ADCF7;font-weight:900;font-size:1.05rem;color:#0B5E80}
+#app .apay.om div{flex:1;min-width:0}#app .apay.om b{display:block;font-size:1.05rem}#app .apay.om small{color:var(--mut)}
+#app .apsub{display:block;color:var(--mut);font-size:.8rem;margin:4px 2px 0}
+#app .abadge{flex:none;border-radius:8px;padding:10px 12px;font-weight:900;color:#fff}#app .abadge.wv{background:#1DC8FF}#app .abadge.omb{background:#FF7900}
+#app .asafe{background:#FFFBEA;border:1px solid #F2DE9B;border-radius:12px;padding:10px;font-size:.85rem;margin:12px 0 4px}
+#app .apaid{display:grid;gap:0}
+#app .apg{display:flex;justify-content:center;gap:10px;margin:14px 0 6px}
+#app .apg span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#E8ECF4;color:var(--mut);font-size:1.1rem}
+#app .apg span.on{background:var(--org);color:#fff}
+#app .apgt{text-align:center;font-weight:900;font-size:1.3rem;color:var(--navy)}
+#app .amday{font-weight:800;color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+#app .alive{display:inline-block;background:#E5322D;color:#fff;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;margin:2px 0}
+#app .amh{width:62px;font-size:1rem}
+#app .adev{background:#EEF2FA;border-radius:10px;padding:11px;font-weight:800;margin-bottom:8px}
+#app textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+#app .aok{color:#167A3E;font-weight:800}
+.starpick{display:flex;gap:4px;margin-top:6px}.starpick button{font-size:2rem;line-height:1;background:none;border:0;cursor:pointer;color:#DDE2EC;padding:0 2px}.starpick button.on{color:var(--org)}
+#rcv{position:fixed;inset:0;background:rgba(10,20,40,.7);z-index:40;display:grid;place-items:center;padding:16px}
+#rcv>div{background:#fff;border-radius:14px;padding:14px;width:min(420px,100%);max-height:92vh;overflow:auto;display:grid;gap:8px}#rcv img{width:100%;border:1px solid var(--line);border-radius:10px}
+#rcv .ab{display:block;width:100%;text-align:center;padding:13px;border-radius:12px;font:inherit;font-weight:800;border:0;cursor:pointer}#rcv .nv{background:var(--navy);color:#fff}#rcv .gh{background:#fff;color:var(--navy);border:2px solid var(--navy)}#rcv .asm{color:var(--mut);font-size:.82rem;margin:0}
+#dp h3{margin:2px 0 12px;color:var(--navy);font-size:1.15rem}
+.dpp{font-size:.72rem;font-weight:800;color:var(--mut);letter-spacing:.05em}
+.dpo{display:flex;width:100%;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:12px;margin-bottom:8px;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.dpo span{font-size:1.2rem}.dpo.on{border:2px solid var(--navy);background:#EEF2FA}
+.dps{color:var(--mut);font-size:.88rem;margin:0 0 10px}
+.dpl{margin:0 0 12px;padding-left:20px}.dpl li{margin-bottom:9px}
+.dpb{display:block;width:100%;text-align:center;padding:13px;border-radius:12px;font:inherit;font-weight:800;margin-top:8px;border:0;cursor:pointer;text-decoration:none}
+.dpb.ok{background:#E4F7EC;color:#167A3E}.dpb.wa{background:var(--wa);color:#fff}.dpb.gh{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.dpk{background:none;border:0;color:var(--navy);font:inherit;font-weight:700;margin-top:12px;cursor:pointer;padding:6px 0}
+.dpok{background:#E4F7EC;color:#167A3E;border-radius:12px;padding:14px;font-weight:800;text-align:center}
+
+.dpbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+</style></head><body>
+<div id="app"></div>
+<div id="dphome" hidden><div class="dpbox" id="dp" hidden></div></div>
+<div id="rcv" hidden></div>
+<script>(function(){
+var A={ibo:["📺","IBO Player Pro",["Ferme complètement IBO Player Pro (bouton Retour jusqu'à quitter), puis rouvre-la : ta liste se recharge toute seule.","Close IBO Player Pro completely (press Back until it exits), then open it again: your list reloads by itself."]],
+sma:["📱","IPTV Smarters",["Dans Smarters, ouvre ton profil puis touche l'icône ⟳ « Actualiser » en haut. Attends la fin du chargement.","In Smarters, open your profile and tap the ⟳ « Refresh » icon at the top. Wait until it finishes loading."]],
+xci:["▶️","XCIPTV",["Dans XCIPTV, ouvre le menu ☰ puis « Recharger » (Reload). Si tu ne le trouves pas : « Déconnexion », puis reconnecte-toi avec ton identifiant.","In XCIPTV, open the ☰ menu and tap « Reload ». If you can't find it: « Logout », then log in again with your username."]],
+tvz:["🟣","Televizo",["Dans Televizo, va sur ta playlist, touche les 3 points ⋮ puis « Mettre à jour » (Update).","In Televizo, go to your playlist, tap the 3 dots ⋮ then « Update »."]],
+aut:["❓",["Autre / je ne sais pas","Other / I don't know"],["Ferme complètement l'application, puis rouvre-la pour recharger la liste.","Close the app completely, then open it again to reload the list."]]};
+var P={noir:["⬛",["Écran noir / la chaîne ne s'ouvre pas","Black screen / channel won't open"],[["Essaie 2 ou 3 autres chaînes. Si aucune ne marche, regarde les infos de Bau en haut de ton espace : s'il y a une panne, on la règle déjà.","Try 2 or 3 other channels. If none work, check Bau's news at the top of your space: if there's an outage, we're already fixing it."],"@",["Débranche ta TV ou ta box pendant 30 secondes, rebranche, puis rouvre l'application.","Unplug your TV or box for 30 seconds, plug it back in, then reopen the app."],["Vérifie que ton internet marche (ouvre YouTube par exemple).","Check that your internet works (open YouTube for example)."]]],
+coupe:["⏳",["Ça coupe ou ça charge tout le temps","It freezes or keeps buffering"],[["Vérifie ta vitesse internet : il faut au moins 8 Mb/s pour la HD.","Check your internet speed: HD needs at least 8 Mb/s."],["Rapproche ta box internet de la TV, ou branche un câble réseau si tu peux.","Move your internet router closer to the TV, or plug in a network cable if you can."],["Mets en pause les autres appareils qui utilisent internet (téléchargements, vidéos).","Pause other devices using the internet (downloads, videos)."],["Éteins ta box internet 1 minute, rallume-la, puis réessaie.","Turn your router off for 1 minute, turn it back on, then try again."],["Si une chaîne a plusieurs versions (HD, SD…), prends la version SD : elle demande moins d'internet.","If a channel has several versions (HD, SD…), pick SD: it needs less internet."]]],
+nf:["📂",["« Not Found » ou catégories vides","« Not Found » or empty categories"],[["Vérifie que ton abonnement est toujours actif : regarde tes jours restants en haut de ton espace.","Check that your subscription is still active: check your days left at the top of your space."],"@",["Vide le cache de l'application : Paramètres du téléphone ou de la box → Applications → ton application → Stockage → « Vider le cache » (pas « Effacer les données »).","Clear the app cache: phone or box Settings → Apps → your app → Storage → « Clear cache » (not « Clear data »)."],["Rouvre l'application et attends 1 minute que tout se charge.","Reopen the app and wait 1 minute for everything to load."]]],
+mdp:["🔑",["Identifiant ou mot de passe refusé","Username or password rejected"],[["Retape ton identifiant et ton mot de passe sans espace, en respectant les majuscules et minuscules.","Retype your username and password with no spaces, matching upper and lower case."],["Vérifie que ton abonnement est toujours actif : regarde tes jours restants en haut de ton espace.","Check that your subscription is still active: check your days left at the top of your space."],["Vérifie l'adresse du serveur : elle doit être exactement celle qu'on t'a envoyée sur WhatsApp.","Check the server address: it must be exactly the one we sent you on WhatsApp."],["Avec IBO Player Pro, c'est nous qui ajoutons ta liste : écris-nous directement.","With IBO Player Pro, we add your list for you: just message us."]]],
+une:["📡",["Une seule chaîne ne marche pas","Only one channel doesn't work"],[["Cherche la même chaîne dans une autre catégorie ou une autre version (HD, SD, Backup…).","Look for the same channel in another category or version (HD, SD, Backup…)."],"@",["Réessaie dans 30 minutes : une chaîne peut être en maintenance pour un moment.","Try again in 30 minutes: a channel can be under maintenance for a while."],["Si c'est un match important, écris-nous : on te dit sur quelle chaîne le regarder.","If it's a big match, message us: we'll tell you which channel to watch it on."]]]};
+var st=0,ap="",pb="",done=false;
+function E(){return window.BAU_EN?1:0}function T(x){return Array.isArray(x)?x[E()]:x}
+function $(i){return document.getElementById(i)}
+function h(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function opt(icon,label,k,on){var b=h("button","dpo"+(on?" on":""));b.type="button";b.setAttribute("data-dp",k);b.appendChild(h("span",null,icon));b.appendChild(document.createTextNode(label));return b}
+function draw(){var box=$("dp");if(!box)return;var e=E();box.innerHTML="";
+ if(done){box.appendChild(h("div","dpok",e?"🎉 Great! Enjoy your channels.":"🎉 Super ! Bon visionnage."));var r=h("button","dpb gh",e?"↻ Start again":"↻ Recommencer");r.type="button";r.setAttribute("data-dp","reset");box.appendChild(r);return}
+ box.appendChild(h("div","dpp",(e?"STEP ":"ÉTAPE ")+(st+1)+" / 3"));
+ if(st===0){box.appendChild(h("h3",null,e?"🛠️ Which app do you use?":"🛠️ Quelle application tu utilises ?"));Object.keys(A).forEach(function(k){box.appendChild(opt(A[k][0],T(A[k][1]),"a:"+k,k===ap))})}
+ else if(st===1){box.appendChild(h("h3",null,e?"What's the problem?":"Quel est le problème ?"));Object.keys(P).forEach(function(k){box.appendChild(opt(P[k][0],T(P[k][1]),"p:"+k,k===pb))})}
+ else{var a=A[ap],p=P[pb];box.appendChild(h("h3",null,e?"✅ Try these steps in order":"✅ Essaie ces étapes dans l'ordre"));box.appendChild(h("p","dps",a[0]+" "+T(a[1])+" · "+p[0]+" "+T(p[1])));
+  var ol=h("ol","dpl");p[2].forEach(function(s){ol.appendChild(h("li",null,s==="@"?a[2][e]:s[e]))});box.appendChild(ol);
+  var ok=h("button","dpb ok",e?"🎉 Fixed, thanks!":"🎉 C'est réglé, merci !");ok.type="button";ok.setAttribute("data-dp","ok");box.appendChild(ok);
+  var msg="Bonjour Bau 👋 J'utilise "+T(a[1]===A.aut[1]?["une autre application","une autre application"]:a[1])+". Problème : "+P[pb][1][0]+". J'ai déjà essayé les étapes du dépanneur de mon espace.";
+  var w=h("a","dpb wa",e?"💬 Still not working? Message Bau":"💬 Toujours pas ? Écrire à Bau");w.href="https://wa.me/221777946997?text="+encodeURIComponent(msg);w.target="_blank";w.rel="noopener";box.appendChild(w)}
+ if(st>0){var bk=h("button","dpk",e?"← Back":"← Retour");bk.type="button";bk.setAttribute("data-dp","back");box.appendChild(bk)}}
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-dp]");
+ if(t){var k=t.getAttribute("data-dp");if(k.indexOf("a:")===0){ap=k.slice(2);st=1}else if(k.indexOf("p:")===0){pb=k.slice(2);st=2}else if(k==="back"){st=Math.max(0,st-1)}else if(k==="ok"){done=true}else if(k==="reset"){done=false;st=0;ap="";pb=""}draw();var s=$("app");if(s)s.scrollTop=0;return}
+ 
+ if(ev.target.closest&&ev.target.closest("#langBtn"))setTimeout(draw,0)});
+draw()})();</script>
+<script>(function(){
+var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec",WA="https://wa.me/221777946997?text=",WAVE="https://pay.wave.com/m/M_lgojtdPbOViS/c/sn/",OMN="+221 77 794 69 97",OMNAME="Bara Yague",SITE="https://bauunivers.com";
+var IOS="https://apps.apple.com/app/id1628995509",AND="https://play.google.com/store/apps/details?id=com.nathnetwork.xciptv";
+var ua=navigator.userAgent||"",isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
+var root=document.getElementById("app"),view="",cur=null,data={},CFG=null,err="";
+function lsg(k){try{return localStorage.getItem(k)||""}catch(e){return""}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+window.BAU_EN=lsg("bau_lang")==="en";document.documentElement.lang=window.BAU_EN?"en":"fr";
+function E(){return!!window.BAU_EN}function L(fr,en){return E()?en:fr}
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function bt(lab,cls,fn){var b=el("button",cls,lab);b.type="button";b.addEventListener("click",fn);return b}
+function wa(txt,lab,cls){var a=el("a",cls,lab);a.href=WA+encodeURIComponent(txt);a.target="_blank";a.rel="noopener";return a}
+function post(o){return fetch(API,{method:"POST",body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function cfg(){if(CFG)return Promise.resolve(CFG);return fetch(API+"?action=config").then(function(r){return r.json()}).then(function(c){CFG=c||{};return CFG}).catch(function(){CFG={};return CFG})}
+var OSID="b68e8b81-a599-4055-9346-e4620f4a230b",OSP=null;
+function isSA(){return(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
+function osIOS(){return/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function osReady(){if(OSP)return OSP;OSP=new Promise(function(res){var done=false;function fin(v){if(!done){done=true;res(v)}}setTimeout(function(){fin(null)},10000);try{window.OneSignalDeferred=window.OneSignalDeferred||[];window.OneSignalDeferred.push(function(OS){return OS.init({appId:OSID,serviceWorkerPath:"sw.js",serviceWorkerParam:{scope:"/"}}).then(function(){fin(OS)},function(){fin(null)})})}catch(e){fin(null)}});return OSP}
+function osOn(OS){try{return!!(OS.Notifications.permission&&OS.User.PushSubscription.optedIn)}catch(e){return false}}
+function osLogin(OS){var a=acc();if(!OS||!a.length)return;try{Promise.resolve(OS.login(String(a[0].id).toLowerCase())).catch(function(){})}catch(e){}}
+function notifCard(w){var box=el("div","anot");box.hidden=true;w.appendChild(box);
+ function fill(ic,txt,b){box.innerHTML="";box.appendChild(el("big",null,ic));var t=el("div");t.appendChild(el("span",null,txt));box.appendChild(t);if(b)box.appendChild(b);box.hidden=false}
+ osReady().then(function(OS){var sup=false;try{sup=!!(OS&&OS.Notifications.isPushSupported())}catch(e){}
+  if(!sup){if(osIOS()&&!isSA())fill("📲",L("Pour recevoir les alertes (fin d'abonnement, gros matchs, pannes), installe d'abord l'appli : Partager ⬆️ puis « Sur l'écran d'accueil ».","To get alerts (end of subscription, big matches, outages), first install the app: Share ⬆️ then “Add to Home Screen”."));return}
+  if(osOn(OS)){osLogin(OS);return}
+  fill("🔔",L("Active les notifications : rappel avant la fin de ton abonnement, gros matchs, pannes.","Turn on notifications: reminder before your subscription ends, big matches, outages."),bt(L("Activer","Turn on"),"anbt",function(){var p;try{p=OS.User.PushSubscription.optIn()}catch(e){try{p=OS.Notifications.requestPermission()}catch(x){}}
+   Promise.resolve(p).catch(function(){}).then(function(){setTimeout(function(){if(osOn(OS)||OS.Notifications.permission){osLogin(OS);fill("✅",L("Notifications activées ! Tu seras prévenu avant la fin de ton abonnement.","Notifications on! You will be reminded before your subscription ends."))}else fill("🔕",L("Les notifications sont bloquées. Pour les activer : Réglages ⚙️ → Notifications → Bau Univers.","Notifications are blocked. To turn them on: Settings ⚙️ → Notifications → Bau Univers."))},900)})}))})}
+function acc(v){try{if(v===undefined){var a=JSON.parse(localStorage.getItem("bau_acc")||"[]");return Array.isArray(a)?a:[]}localStorage.setItem("bau_acc",JSON.stringify(v))}catch(e){return[]}}
+function days(s){var n=parseInt(String(s.j).replace(/[^0-9-]/g,""),10);if(isNaN(n))n=/actif/i.test(s.s)?1:0;return n}
+function col(n){return n>7?"g":n>0?"o":"r"}
+function load(id,ev){return post({action:"espace",id:id,ev:ev||""}).then(function(r){if(r&&r.ok&&r.list&&r.list.length){data[id]=r;return r}throw r||{}})}
+function go(v,id){view=v;if(id!==undefined)cur=id;draw();window.scrollTo(0,0)}
+function copyBtn(val){var b=bt(L("Copier","Copy"),"acpb",function(){function ok(){b.textContent=L("Copié ✓","Copied ✓");setTimeout(function(){b.textContent=L("Copier","Copy")},1500)}function fb(){var ta=el("textarea");ta.value=val;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(x){}ta.remove()}try{navigator.clipboard.writeText(val).then(ok,fb)}catch(e){fb()}});return b}
+function cp(box,lab,val){var r=el("div","acp");var t=el("div");t.appendChild(el("small",null,lab));t.appendChild(el("code",null,val||"—"));r.appendChild(t);if(val)r.appendChild(copyBtn(val));box.appendChild(r)}
+function top(back){var t=el("div","atop");if(back)t.appendChild(bt("←","aback",function(){go(back)}));var im=el("img");im.src="/icon.png";im.alt="";t.appendChild(im);t.appendChild(el("b",null,"Bau Univers"));
+ var r=el("div","aright");var lb=bt(E()?"🇫🇷":"🇬🇧","alang",function(){window.BAU_EN=!E();lss("bau_lang",E()?"en":"fr");document.documentElement.lang=E()?"en":"fr";draw()});lb.id="langBtn";r.appendChild(lb);t.appendChild(r);return t}
+function sec(w,t){var c=el("div","acard");if(t)c.appendChild(el("h3",null,t));w.appendChild(c);return c}
+function payBox(w,s,why){var c=sec(w,L("💳 Paiement","💳 Payment"));
+ c.appendChild(el("p","asm",L("Paie le montant convenu avec Bau, puis touche « J'ai payé ».","Pay the amount agreed with Bau, then tap « I've paid ».")));
+ var wv=el("a","apay wave");wv.href=WAVE;wv.target="_blank";wv.rel="noopener";var wi=el("img");wi.src="/wave.png";wi.alt="Wave";wi.onerror=function(){wi.replaceWith(el("span","abadge wv","Wave"))};wv.appendChild(wi);wv.appendChild(el("span",null,L("Payer avec Wave","Pay with Wave")));c.appendChild(wv);
+ c.appendChild(el("small","apsub",L("Ouvre ton appli Wave sur le commerce officiel « Bau Univers Electronic ».","Opens your Wave app on the official « Bau Univers Electronic » business.")));
+ var om=el("div","apay om");var oi=el("img");oi.src="/om.png";oi.alt="Orange Money";oi.onerror=function(){oi.replaceWith(el("span","abadge omb","Orange Money"))};om.appendChild(oi);var ot=el("div");ot.appendChild(el("b",null,OMN));ot.appendChild(el("small",null,L("Nom : ","Name: ")+OMNAME));om.appendChild(ot);om.appendChild(copyBtn(OMN.replace(/\s/g,"")));c.appendChild(om);
+ c.appendChild(el("p","asafe",L("⚠️ Vérifie que le nom affiché est bien « Bau Univers Electronic » (Wave) ou « Bara Yague » (Orange Money). 🔒 Bau ne te demandera jamais ton code secret.","⚠️ Check that the name shown is « Bau Univers Electronic » (Wave) or « Bara Yague » (Orange Money). 🔒 Bau will never ask for your secret code.")));
+ var row=el("div","apaid");["Wave","Orange Money"].forEach(function(m){row.appendChild(wa("Bonjour Bau 👋 J'ai payé par "+m+" : "+why+" (identifiant "+s.id+"). Voici la capture de mon paiement :","✅ "+L("J'ai payé par ","I paid with ")+m,"ab wa"))});c.appendChild(row)}
+function receipt(s){var cv=document.createElement("canvas"),W=800,rows=[["Client",s.p],["Identifiant",s.id],["Abonnement",s.m+" mois"],["Début",s.d],["Fin",s.f],["Montant",s.pr?s.pr+" FCFA":"—"],["Paiement",s.pay||"—"]];
+ cv.width=W;cv.height=300+rows.length*80+120;var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,cv.height);
+ function rest(){g.textAlign="right";g.fillStyle="#1A3E78";g.font="bold 34px Arial";g.fillText("REÇU DE PAIEMENT",W-50,90);g.fillStyle="#55627E";g.font="22px Arial";g.fillText("Émis le "+new Date().toLocaleDateString("fr-FR"),W-50,128);g.textAlign="left";
+  g.fillStyle="#EA6F15";g.fillRect(50,195,W-100,5);var y=270;
+  rows.forEach(function(r){g.fillStyle="#55627E";g.font="22px Arial";g.fillText(r[0],50,y);g.fillStyle="#14213D";var fs=30,t=String(r[1]||"");g.font="bold "+fs+"px Arial";while(g.measureText(t).width>W-100&&fs>16){fs-=2;g.font="bold "+fs+"px Arial"}g.fillText(t,50,y+38);y+=80});
+  g.fillStyle="#EA6F15";g.font="bold 30px Arial";g.fillText("Merci pour ta confiance !",50,y+30);g.fillStyle="#55627E";g.font="22px Arial";g.fillText("Bau Univers Electronic · WhatsApp +221 77 794 69 97",50,y+70);show()}
+ function show(){var m=$("rcv");m.innerHTML="";var bx=el("div");bx.appendChild(el("b",null,L("🧾 Ton reçu","🧾 Your receipt")));var im=el("img");im.alt="Reçu";im.src=cv.toDataURL("image/png");bx.appendChild(im);bx.appendChild(el("p","asm",L("Touche longtemps l'image pour l'enregistrer.","Press and hold the image to save it.")));
+  bx.appendChild(bt(L("📤 Partager le reçu","📤 Share the receipt"),"ab nv",function(){cv.toBlob(function(b){var f=null;try{f=new File([b],"recu-bau-univers.png",{type:"image/png"})}catch(e){}if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"Reçu Bau Univers"}).catch(function(){})})}));
+  bx.appendChild(bt(L("Fermer","Close"),"ab gh",function(){m.hidden=true}));m.appendChild(bx);m.hidden=false}
+ var im=new Image();im.onload=function(){try{var h=150,w=h*im.width/im.height;g.drawImage(im,50,25,Math.min(w,320),h)}catch(e){}rest()};im.onerror=rest;im.src="/icon.png"}
+function avis(w,s){var c=sec(w),note=0,sp=el("div","starpick"),bs=[];
+ for(var i=1;i<=5;i++)(function(n){var b=bt("★","",function(){note=n;bs.forEach(function(x,j){x.className=j<n?"on":""})});bs.push(b);sp.appendChild(b)})(i);
+ c.appendChild(el("b",null,L("Ta note","Your rating")));c.appendChild(sp);var ta=el("textarea");ta.rows=4;ta.maxLength=300;ta.placeholder=L("Ton expérience avec Bau Univers…","Your experience with Bau Univers…");c.appendChild(ta);var r=el("p","aerr");
+ var b=bt(L("Envoyer mon avis","Send my review"),"ab or",function(){if(!note){r.textContent=L("Choisis une note (les étoiles).","Choose a rating (the stars).");return}if(ta.value.trim().length<3){r.textContent=L("Écris quelques mots.","Write a few words.");return}
+  b.disabled=true;post({action:"avis",tel:"",id:s.id,note:note,txt:ta.value.trim()}).then(function(x){b.disabled=false;if(x&&x.ok){c.innerHTML="";c.appendChild(el("p","aok",L("Merci pour ton avis ! 🙏","Thanks for your review! 🙏")))}else r.textContent=(x&&x.msg)||L("Un problème est arrivé.","Something went wrong.")}).catch(function(){b.disabled=false;r.textContent=L("Pas de connexion. Réessaie.","No connection. Try again.")})});
+ c.appendChild(b);c.appendChild(r)}
+function draw(){root.innerHTML="";var d=$("dp"),h=$("dphome");if(d&&h&&view!=="dp"&&d.parentNode!==h){h.appendChild(d);d.hidden=true}
+ var a=acc(),R=cur&&data[cur],s=R&&R.list[0];
+ if(view==="login"){root.appendChild(top(a.length?(a.length>1?"list":"home"):null));var w=el("div","ain");
+  w.appendChild(el("h2",null,a.length?L("➕ Ajouter un compte","➕ Add an account"):L("👋 Bienvenue dans ton espace","👋 Welcome to your space")));
+  w.appendChild(el("p","am",L("Connecte-toi avec ton identifiant (reçu avec ton abonnement).","Sign in with your username (sent with your subscription).")));
+  var lb=el("label",null,L("Ton identifiant","Your username")),inp=el("input");inp.type="text";inp.autocapitalize="none";inp.autocomplete="username";inp.spellcheck=false;inp.maxLength=40;inp.placeholder=L("ex : moussa2026","e.g. moussa2026");lb.appendChild(inp);w.appendChild(lb);
+  var msg=el("p","aerr",err);err="";
+  var b=bt(L("Entrer dans mon espace","Enter my space"),"ab nv",function(){var id=inp.value.trim().toLowerCase();if(id.length<3){msg.textContent=L("Écris ton identifiant.","Enter your username.");return}
+   if(acc().some(function(x){return x.id===id})){go("home",id);return}
+   b.disabled=true;b.textContent=L("Vérification…","Checking…");
+   load(id,"login").then(function(){var l=acc();l.push({id:id});acc(l);go("home",id);inst()}).catch(function(r){b.disabled=false;b.textContent=L("Entrer dans mon espace","Enter my space");msg.textContent=(r&&r.msg)||L("Pas de connexion. Réessaie.","No connection. Try again.")})});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")b.click()});
+  w.appendChild(b);w.appendChild(msg);w.appendChild(el("p","asm",L("L'appli se souvient de toi : tu ne le fais qu'une fois.","The app remembers you: you only do this once.")));
+  w.appendChild(wa("Bonjour Bau 👋 J'ai oublié mon identifiant.",L("Identifiant oublié ? Écris à Bau","Forgot your username? Message Bau"),"alink ctr"));
+  root.appendChild(w);return}
+ if(view==="list"){root.appendChild(top());var w=el("div","ain");w.appendChild(el("h2",null,L("👥 Mes comptes","👥 My accounts")));var box=el("div");w.appendChild(box);
+  function paint(){box.innerHTML="";acc().slice().sort(function(x,y){var p=data[x.id],q=data[y.id];return(p?days(p.list[0]):999)-(q?days(q.list[0]):999)}).forEach(function(x){var r=data[x.id],s0=r&&r.list[0],n=s0?days(s0):null,c=bt("","arow",function(){go("home",x.id)});
+   c.appendChild(el("span","adot "+(n==null?"":col(n))));var tx=el("div");tx.appendChild(el("b",null,s0?s0.p:x.id));tx.appendChild(el("small",null,x.id));c.appendChild(tx);c.appendChild(el("span","adays "+(n==null?"":col(n)),n==null?"…":n>0?n+" "+L("j","d"):L("terminé","ended")));box.appendChild(c)})}
+  paint();acc().forEach(function(x){if(!data[x.id])load(x.id).then(paint).catch(paint)});
+  w.appendChild(bt(L("➕ Ajouter un compte","➕ Add an account"),"ab gh",function(){go("login")}));
+  w.appendChild(bt(L("🔄 Renouveler tout","🔄 Renew all"),"ab or",function(){window.open(WA+encodeURIComponent("Bonjour Bau 👋 Je veux renouveler mes abonnements : "+acc().map(function(x){var r=data[x.id];return x.id+(r?" (fin le "+r.list[0].f+")":"")}).join(", ")+"."),"_blank")}));
+  w.appendChild(foot());root.appendChild(w);return}
+ if(!s){root.appendChild(top(a.length>1?"list":null));var w=el("div","ain");w.appendChild(el("p","am",L("Chargement…","Loading…")));root.appendChild(w);
+  if(cur)load(cur).then(draw).catch(function(r){w.innerHTML="";w.appendChild(el("p","aerr",(r&&r.msg)||L("Pas de connexion. Réessaie.","No connection. Try again.")));w.appendChild(bt(L("↻ Réessayer","↻ Try again"),"ab nv",draw));w.appendChild(foot(true))});return}
+ var n=days(s),c=col(n),back=a.length>1?"list":null;
+ if(view==="home"){root.appendChild(top(back));var w=el("div","ain");
+  w.appendChild(R.etat==="panne"?el("p","awarn","⚠️ "+(R.etat_msg||L("Panne en cours, on règle ça au plus vite.","Service issue, we're fixing it."))):el("p","aok2",L("🟢 Service : tout fonctionne normalement","🟢 Service: everything is working normally")));
+  if(R.annonce)w.appendChild(el("p","ainfo","📢 "+R.annonce));
+  if(n<=7){var rb=el("div","arem "+(n>0?"o":"r"));rb.appendChild(el("b",null,n>0?L("⏰ Ton abonnement finit dans "+n+" jour"+(n>1?"s":""),"⏰ Your subscription ends in "+n+" day"+(n>1?"s":"")):L("⛔ Ton abonnement est terminé","⛔ Your subscription has ended")));rb.appendChild(bt(L("Renouveler maintenant →","Renew now →"),"alink",function(){go("renew")}));w.appendChild(rb)}
+  w.appendChild(el("h2",null,L("Bonjour ","Hello ")+s.p+" 👋"));if(s.vip)w.appendChild(el("span","avip",L("👑 Client VIP","👑 VIP customer")));
+  var cd=el("div","acard acd");cd.appendChild(el("div","abig "+c,n>0?String(n):"0"));cd.appendChild(el("small",null,(n>0?L("jours restants","days left"):L("abonnement terminé","subscription ended"))+" · "+L("fin le ","ends ")+s.f));
+  var bar=el("div","abar"),i=el("i","b"+c);i.style.width=Math.max(4,Math.min(100,n/(Math.max(1,parseInt(s.m,10)||1)*30.4)*100))+"%";bar.appendChild(i);cd.appendChild(bar);
+  cd.appendChild(el("small","st "+c,(n>0?"🟢 ":"🔴 ")+(s.s||(n>0?"Actif":"Expiré"))+" · "+s.m+L(" mois"," months")));w.appendChild(cd);
+  w.appendChild(bt(n>0?L("🔄 Renouveler mon abonnement","🔄 Renew my subscription"):L("🔄 Réactiver mon abonnement","🔄 Reactivate my subscription"),"ab or",function(){go("renew")}));
+  notifCard(w);
+  var g=el("div","agrid");[["📱",L("Regarder sur mon téléphone","Watch on my phone"),"tel",1],["🏟️",L("Agenda sportif","Sports schedule"),"mt"],["🤝",L("Parrainer","Refer friends"),"par",1],["🎁",L("Offrir","Gift"),"gift"],["🧾",L("Mon reçu","My receipt"),"rc"],["📜",L("Historique","History"),"hi"],["📺",L("Mes appareils","My devices"),"dev"],["🛠️",L("Dépannage","Troubleshooting"),"dp"],["⭐",L("Donner mon avis","Leave a review"),"av"]].forEach(function(t){
+   var b=bt("","atile"+(t[3]?" hl":""),function(){if(t[2]==="rc"){receipt(s);return}go(t[2])});b.appendChild(el("big",null,t[0]));b.appendChild(document.createTextNode(t[1]));if(t[2]==="par"){var P=R.par||{n:0,r:0},pr=Math.max(0,P.n-5*P.r);b.appendChild(el("small","apbadge",Math.min(pr,5)+" / 5"))}g.appendChild(b)});
+  w.appendChild(g);w.appendChild(foot(true));root.appendChild(w);return}
+ root.appendChild(top("home"));var w=el("div","ain");root.appendChild(w);
+ if(view==="renew"){w.appendChild(el("h2",null,L("🔄 Renouveler","🔄 Renew")));var ch=sec(w,L("1. Choisis ta durée","1. Choose your plan")),pick=s.m,row=el("div","achips");
+  [3,6,12].forEach(function(m){var b=bt(m+L(" mois"," months"),"achip"+(String(m)===String(pick)?" on":""),function(){pick=m;[].forEach.call(row.children,function(x){x.className="achip"});b.className="achip on";draw2()});row.appendChild(b)});ch.appendChild(row);
+  var holder=el("div");w.appendChild(holder);function draw2(){holder.innerHTML="";payBox(holder,s,"renouvellement "+pick+" mois")}draw2();
+  w.appendChild(wa("Bonjour Bau 👋 Je veux renouveler mon abonnement (identifiant "+s.id+", fin le "+s.f+"). Quel est le montant ?",L("💬 Une question sur le montant ? Écris à Bau","💬 Question about the amount? Message Bau"),"alink ctr"));return}
+ if(view==="tel"){w.appendChild(el("h2",null,L("📱 Ton IPTV partout","📱 Your IPTV everywhere")));w.appendChild(el("p","am",L("À la maison sur ta TV, dehors sur ton téléphone. Même abonnement !","At home on your TV, outside on your phone. Same subscription!")));
+  var both=!isIOS&&!isAnd;function step(nb,node){var r=el("div","astep");r.appendChild(el("span","anum",String(nb)));r.appendChild(node);w.appendChild(r)}
+  var s1=el("div");s1.appendChild(el("b",null,L("Installe le lecteur (une seule fois)","Install the player (only once)")));
+  if(isIOS||both){var a1=el("a","astore",L(" Smarters Player Lite sur l'App Store"," Smarters Player Lite on the App Store"));a1.href=IOS;a1.target="_blank";a1.rel="noopener";s1.appendChild(a1)}
+  if(isAnd||both){var a2=el("a","astore",L("▶ XCIPTV sur Google Play","▶ XCIPTV on Google Play"));a2.href=AND;a2.target="_blank";a2.rel="noopener";s1.appendChild(a2)}step(1,s1);
+  var s2=el("div");s2.appendChild(el("b",null,isIOS?L("Ouvre-le et touche « XTREAM CODE »","Open it and tap « XTREAM CODE »"):L("Ouvre-le et choisis « Xtream Codes » si on te le demande","Open it and choose « Xtream Codes » if asked")));step(2,s2);
+  var s3=el("div");s3.appendChild(el("b",null,L("Remplis les cases :","Fill in the fields:")));cp(s3,isIOS?"Playlist Name":L("Nom","Name"),"Bau Univers");cp(s3,"Username",s.id);
+  var pw=el("div","acp");var pt=el("div");pt.appendChild(el("small",null,"Password"));pt.appendChild(el("span","asm",L("🔒 Celui reçu sur WhatsApp à l'activation","🔒 The one we sent you on WhatsApp")));pw.appendChild(pt);s3.appendChild(pw);cp(s3,"URL",s.srv);step(3,s3);
+  var s4=el("div");s4.appendChild(el("b",null,isIOS?L("Touche « ADD PLAYLIST » : c'est prêt ! 🎉","Tap « ADD PLAYLIST »: you're ready! 🎉"):L("Valide : tes chaînes s'affichent ! 🎉","Confirm: your channels appear! 🎉")));step(4,s4);
+  w.appendChild(el("p","awarn",L("⚠️ Un seul écran à la fois : TV ou téléphone, sinon ça coupe.","⚠️ One screen at a time: TV or phone, otherwise it cuts out.")));
+  w.appendChild(wa("Bonjour Bau 👋 J'ai besoin d'aide pour installer l'IPTV sur mon téléphone (identifiant "+s.id+").",L("💬 Besoin d'aide ? Écrire à Bau","💬 Need help? Message Bau"),"ab wa"));return}
+ if(view==="mt"){w.appendChild(el("h2",null,L("🏟️ Agenda sportif","🏟️ Sports schedule")));var box=el("div");w.appendChild(box);box.appendChild(el("p","am",L("Chargement…","Loading…")));
+  cfg().then(function(C){box.innerHTML="";var M=(C&&C.matchs)||[],now=Date.now(),y=new Date().getUTCFullYear(),Lc=E()?"en-GB":"fr-FR",F=box.getAttribute("data-f")||"";
+   var arr=M.map(function(x){var d=String(x.d).split("/"),h=String(x.h).split(":"),t=Date.UTC(y,+d[1]-1,+d[0],+h[0],+h[1]);if(t<now-200*864e5)t=Date.UTC(y+1,+d[1]-1,+d[0],+h[0],+h[1]);else if(t>now+165*864e5)t=Date.UTC(y-1,+d[1]-1,+d[0],+h[0],+h[1]);return{x:x,t:t}}).filter(function(o){return o.t===o.t&&o.t>now-2.25*36e5}).sort(function(a,b){return a.t-b.t});
+   if(!arr.length){box.appendChild(el("p","am",L("Pas de match au programme pour l'instant. Reviens bientôt !","No matches scheduled right now. Check back soon!")));return}
+   var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}box.appendChild(el("p","asm",L("Heures affichées pour : ","Times shown for: ")+(tz.split("/").pop().replace(/_/g," ")||L("ton pays","your country"))));
+   var cs=[];arr.forEach(function(o){var k=String(o.x.c||"").split(" · ")[0].trim();if(k&&cs.indexOf(k)<0)cs.push(k)});
+   var chips=el("div","achips");function paint(f){F=f;[].forEach.call(chips.children,function(b){b.className="achip"+(b.getAttribute("data-k")===f?" on":"")});list.innerHTML="";var last="";
+    arr.filter(function(o){return!F||String(o.x.c||"").split(" · ")[0].trim()===F}).slice(0,40).forEach(function(o){var dt=new Date(o.t),dk=dt.toLocaleDateString(Lc,{weekday:"long",day:"numeric",month:"long"});if(dk!==last){last=dk;list.appendChild(el("div","amday",dk))}
+     var c=el("div","amt"),live=now>=o.t&&now<o.t+2*36e5;c.appendChild(el("div","amh",dt.toLocaleTimeString(Lc,{hour:"2-digit",minute:"2-digit"})));var t=el("div");t.appendChild(el("b",null,o.x.m));if(live)t.appendChild(el("span","alive","● "+L("EN DIRECT","LIVE")));if(o.x.c)t.appendChild(el("small",null,o.x.c));if(o.x.ch)t.appendChild(el("small","ach","📺 "+o.x.ch));c.appendChild(t);list.appendChild(c)})}
+   if(cs.length>1)[""].concat(cs).forEach(function(k){var b=bt(k||L("Tout","All"),"achip",function(){paint(k)});b.setAttribute("data-k",k);chips.appendChild(b)});box.appendChild(chips);var list=el("div");box.appendChild(list);paint("")})}
+ if(view==="par"){var P=R.par||{n:0,r:0},pr=Math.max(0,P.n-5*P.r),dispo=Math.floor(P.n/5)-P.r;w.appendChild(el("h2",null,L("🤝 Parraine tes amis","🤝 Refer your friends")));
+  var c=sec(w);c.appendChild(el("p","am",L("Pour 5 amis qui prennent un abonnement 12 mois grâce à toi, tu gagnes 6 mois gratuits ! 🎁","For 5 friends who take a 12-month plan thanks to you, you win 6 free months! 🎁")));
+  var gauge=el("div","apg");for(var k=0;k<5;k++)gauge.appendChild(el("span",k<Math.min(pr,5)?"on":"",k<Math.min(pr,5)?"✓":String(k+1)));c.appendChild(gauge);
+  c.appendChild(el("div","apgt",Math.min(pr,5)+" / 5 "+L("amis","friends")));
+  c.appendChild(el("p","am ctr",dispo>0?L("🎉 Bravo ! Tu as gagné 6 mois gratuits.","🎉 Congrats! You won 6 free months."):L("Plus que "+(5-Math.min(pr,5))+" ami"+(5-pr>1?"s":"")+" pour gagner 6 mois gratuits.","Only "+(5-Math.min(pr,5))+" more friend"+(5-pr>1?"s":"")+" to win 6 free months.")));
+  if(dispo>0)c.appendChild(wa("Bonjour Bau 🎉 J'ai parrainé 5 amis (identifiant "+s.id+"). Je voudrais réclamer mes 6 mois gratuits !",L("🎉 Réclamer mes 6 mois","🎉 Claim my 6 months"),"ab or"));
+  var link=SITE+"/?p="+encodeURIComponent(s.id),txt=L("Je te conseille Bau Univers 📺 pour regarder tes chaînes, films et séries. Passe par mon lien : ","I recommend Bau Univers 📺 for your channels, movies and series. Use my link: ")+link;
+  var c2=sec(w,L("Ton lien de parrainage","Your referral link"));cp(c2,L("Lien","Link"),link);
+  c2.appendChild(bt(L("📤 Partager mon lien","📤 Share my link"),"ab nv",function(){if(navigator.share)navigator.share({text:txt}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}));
+  c2.appendChild(el("p","asm",L("Ton ami commande avec ce lien : tu es noté comme parrain automatiquement. Seuls les abonnements 12 mois payés comptent.","Your friend orders with this link: you're recorded as the referrer automatically. Only paid 12-month plans count.")));return}
+ if(view==="gift"){w.appendChild(el("h2",null,L("🎁 Offrir un abonnement","🎁 Gift a subscription")));var c=sec(w),dur=12,row=el("div","achips");c.appendChild(el("p","am",L("Fais plaisir à un proche : tu paies, il reçoit son accès sur son WhatsApp.","Treat a loved one: you pay, they get their access on their WhatsApp.")));
+  [3,6,12].forEach(function(m){var b=bt(m+L(" mois"," months"),"achip"+(m===dur?" on":""),function(){dur=m;[].forEach.call(row.children,function(x){x.className="achip"});b.className="achip on"});row.appendChild(b)});c.appendChild(row);
+  var ln=el("label",null,L("Nom du proche","Their name")),ni=el("input");ni.maxLength=60;ln.appendChild(ni);c.appendChild(ln);var lt=el("label",null,L("WhatsApp du proche (avec l'indicatif)","Their WhatsApp (with country code)")),ti=el("input");ti.inputMode="tel";ti.placeholder="+221 77 000 00 00";ti.maxLength=25;lt.appendChild(ti);c.appendChild(lt);var er=el("p","aerr");
+  c.appendChild(bt(L("Continuer sur WhatsApp","Continue on WhatsApp"),"ab or",function(){if(ni.value.trim().length<2||ti.value.replace(/\D/g,"").length<8){er.textContent=L("Écris le nom et le numéro de ton proche.","Enter their name and number.");return}
+   window.open(WA+encodeURIComponent("Bonjour Bau 🎁 Je veux offrir un abonnement "+dur+" mois à "+ni.value.trim()+" ("+ti.value.trim()+"). Mon identifiant : "+s.id+". Quel est le montant ?"),"_blank")}));c.appendChild(er);return}
+ if(view==="hi"){w.appendChild(el("h2",null,L("📜 Mon historique","📜 My history")));var c=sec(w);c.appendChild(el("b",null,L("En cours : ","Current: ")+s.m+L(" mois"," months")));c.appendChild(el("small",null,L("du ","from ")+(s.d||"?")+L(" au "," to ")+s.f));
+  if(!s.h||!s.h.length)w.appendChild(el("p","am",L("C'est ton premier abonnement. Bienvenue ! 🎉","This is your first subscription. Welcome! 🎉")));
+  (s.h||[]).forEach(function(z){var c=sec(w);c.appendChild(el("b",null,z.m+L(" mois"," months")+(z.p?" · "+z.p+" FCFA":"")));c.appendChild(el("small",null,L("du ","from ")+z.d+L(" au "," to ")+z.f))});return}
+ if(view==="dev"){w.appendChild(el("h2",null,L("📺 Mes appareils","📺 My devices")));var c=sec(w);
+  if(s.dev&&s.dev.length)s.dev.forEach(function(x){c.appendChild(el("div","adev",x))});else c.appendChild(el("p","am",L("Aucun appareil noté pour l'instant.","No device recorded yet.")));
+  w.appendChild(el("p","awarn",L("⚠️ Ton abonnement marche sur un seul écran à la fois. Tu peux changer d'appareil quand tu veux.","⚠️ Your subscription works on one screen at a time. You can switch devices anytime.")));
+  w.appendChild(wa("Bonjour Bau 👋 J'ai changé d'appareil (identifiant "+s.id+").",L("🔁 J'ai changé d'appareil","🔁 I changed device"),"ab gh"));return}
+ if(view==="av"){w.appendChild(el("h2",null,L("⭐ Donner mon avis","⭐ Leave a review")));avis(w,s);return}
+ if(view==="dp"){var d=$("dp");if(d){w.appendChild(d);d.hidden=false}}}
+function foot(home){var f=el("div","afoot");f.appendChild(wa("Bonjour Bau 👋",L("💬 Écrire à Bau","💬 Message Bau"),"alink"));
+ if(home&&acc().length>1)f.appendChild(bt(L("👥 Mes comptes","👥 My accounts"),"alink",function(){go("list")}));
+ if(home&&acc().length<2)f.appendChild(bt(L("➕ Autre compte","➕ Other account"),"alink",function(){go("login")}));
+ if(home)f.appendChild(bt(L("🚪 Se déconnecter","🚪 Sign out"),"alink",function(){if(!confirm(L("Retirer ce compte de l'appli ?","Remove this account from the app?")))return;var l=acc().filter(function(x){return x.id!==cur});acc(l);delete data[cur];cur=l.length?l[0].id:null;go(!l.length?"login":l.length>1?"list":"home")}));
+ return f}
+function inst(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;if(!sa)return;acc().forEach(function(x){if(lsg("bau_inst_"+x.id))return;post({action:"espace",id:x.id,ev:"inst"}).then(function(r){if(r&&r.ok)lss("bau_inst_"+x.id,"1")}).catch(function(){})})}
+var a=acc(),qv="";try{qv=new URLSearchParams(location.search).get("v")||""}catch(e){}inst();go(!a.length?"login":(qv==="renew"||qv==="mt")?qv:a.length>1?"list":"home",a.length?a[0].id:null);
+if("serviceWorker"in navigator){try{navigator.serviceWorker.getRegistration("/").then(function(g){if(!g)navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){})}).catch(function(){})}catch(e){}}
+osReady().then(function(OS){if(OS&&osOn(OS))osLogin(OS)});
+})();</script>
+
+</body></html>
