@@ -96,7 +96,7 @@
 .dpok{background:#E4F7EC;color:#167A3E;border-radius:12px;padding:14px;font-weight:800;text-align:center}
 
 .dpbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-</style></head><body>
+.alv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.alv h3{margin:0 0 6px;font-size:1rem;display:flex;align-items:center;gap:8px}.alv h3 i{width:9px;height:9px;border-radius:50%;background:#22A45D;box-shadow:0 0 0 0 rgba(34,164,93,.6);animation:alvp 1.6s infinite}@keyframes alvp{70%{box-shadow:0 0 0 9px rgba(34,164,93,0)}100%{box-shadow:0 0 0 0 rgba(34,164,93,0)}}.alv .r{display:flex;gap:8px;padding:6px 0;border-top:1px dashed var(--line);font-size:.92rem}.alv .r b{margin-left:auto;text-align:right}.alv small{color:var(--mut);display:block;margin-top:6px}.asec{background:#FFF1E2;border:2px solid #EA6F15;border-radius:14px;padding:12px 14px;margin:10px 0;color:#7A3A08}.asec code{display:block;background:#fff;border-radius:10px;padding:10px;margin:8px 0;font-size:1rem;font-weight:800;color:#14213D;word-break:break-all}</style></head><body>
 <div id="app"></div>
 <div id="dphome" hidden><div class="dpbox" id="dp" hidden></div></div>
 <div id="rcv" hidden></div>
@@ -336,6 +336,21 @@ function col(n){return n>7?"g":n>0?"o":"r"}
 function offFix(r){var t=new Date();t=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());(r.list||[]).forEach(function(x){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(x.f||""));if(m){x.j=String(Math.round((Date.UTC(+m[3],+m[2]-1,+m[1])-t)/864e5))}});return r}
 function load(id,ev){return post({action:"espace",id:id,ev:ev||""}).then(function(r){if(r&&r.ok&&r.list&&r.list.length){data[id]=r;try{localStorage.setItem("bau_d_"+id,JSON.stringify({t:Date.now(),r:r}))}catch(e){}return r}throw r||{}},function(e){var c=null;try{c=JSON.parse(localStorage.getItem("bau_d_"+id)||"null")}catch(x){}if(c&&c.r&&c.r.list){var r=offFix(c.r);r.__off=c.t;data[id]=r;return r}throw e})}
 function go(v,id){view=v;if(id!==undefined)cur=id;draw();window.scrollTo(0,0)}
+function liveCard(w,L0,s){
+ if(!L0.up&&L0.alt&&L0.alt.length){var sb=el("div","asec");sb.appendChild(el("b",null,L("🛟 Ton serveur a un souci. En attendant, mets cette adresse dans ton appli :","🛟 Your server has an issue. Meanwhile, put this address in your app:")));sb.appendChild(el("code",null,L0.alt[0]));var cw=el("div");cw.appendChild(copyBtn(L0.alt[0]));sb.appendChild(cw);sb.appendChild(el("small",null,L("Garde le même identifiant et le même mot de passe. Tu pourras remettre l'ancienne adresse quand on te préviendra que c'est rétabli.","Keep the same username and password. You can switch back when we tell you it's fixed.")));w.appendChild(sb)}
+ var c=el("div","alv"),h=el("h3");h.appendChild(el("i"));h.appendChild(document.createTextNode(L("Mon compte en direct","My account, live")));c.appendChild(h);
+ var body=el("div");c.appendChild(body);
+ function row(a,b){var r=el("div","r");r.appendChild(el("span",null,a));r.appendChild(el("b",null,b));body.appendChild(r)}
+ function paint(o){body.innerHTML="";
+  if(o.st){var act=o.st==="Active";row(act?"✅":"❌",act?L("Compte actif"+(o.ex?" jusqu'au "+o.ex:""),"Account active"+(o.ex?" until "+o.ex:"")):L("Compte "+o.st+" : écris à Bau","Account "+o.st+": message Bau"));
+   row("📺",o.ac?L("Connecté sur "+o.ac+(o.mx?" / "+o.mx:"")+" écran"+(o.ac>1?"s":""),"Connected on "+o.ac+(o.mx?" / "+o.mx:"")+" screen"+(o.ac>1?"s":"")):L("Aucun écran connecté en ce moment","No screen connected right now"))}
+  else if(o.read===false)row("⏳",L("Vérification indisponible pour le moment","Check unavailable right now"));
+  row(o.up?"🟢":"🟠",o.up?L("Ton serveur fonctionne","Your server is working"):L("Ton serveur a un souci","Your server has an issue"));
+  if(o.st==="Active"&&o.up)body.appendChild(el("small",null,o.mx&&o.ac>=o.mx?L("ℹ️ Ton écran est déjà utilisé. Pour regarder sur un autre appareil, ferme d'abord l'appli sur celui-ci.","ℹ️ Your screen is in use. To watch on another device, close the app on this one first."):L("Tout est bon de notre côté. Si l'image ne vient pas : ferme et rouvre ton appli, redémarre ta box ou ta TV, vérifie ton Internet.","All good on our side. If the picture doesn't come: close and reopen your app, restart your box or TV, check your Internet.")));
+  if(o.t)body.appendChild(el("small",null,L("Vérifié ","Checked ")+new Date(o.t).toLocaleTimeString(E()?"en-GB":"fr-FR",{hour:"2-digit",minute:"2-digit"})))}
+ paint(L0);
+ var b=bt(L("🔄 Vérifier maintenant","🔄 Check now"),"alink",function(){b.disabled=true;b.textContent=L("Vérification…","Checking…");post({action:"moncompte",id:s.id}).then(function(o){b.disabled=false;b.textContent=L("🔄 Vérifier maintenant","🔄 Check now");if(o&&o.ok)paint(o);else body.appendChild(el("small",null,(o&&o.msg)||"…"))}).catch(function(){b.disabled=false;b.textContent=L("🔄 Vérifier maintenant","🔄 Check now")})});
+ c.appendChild(b);w.appendChild(c)}
 function copyBtn(val){var b=bt(L("Copier","Copy"),"acpb",function(){function ok(){b.textContent=L("Copié ✓","Copied ✓");setTimeout(function(){b.textContent=L("Copier","Copy")},1500)}function fb(){var ta=el("textarea");ta.value=val;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(x){}ta.remove()}try{navigator.clipboard.writeText(val).then(ok,fb)}catch(e){fb()}});return b}
 function cp(box,lab,val){var r=el("div","acp");var t=el("div");t.appendChild(el("small",null,lab));t.appendChild(el("code",null,val||"—"));r.appendChild(t);if(val)r.appendChild(copyBtn(val));box.appendChild(r)}
 function top(back){var t=el("div","atop");if(back)t.appendChild(bt("←","aback",function(){go(back)}));var im=el("img");im.src="/icon.png";im.alt="";t.appendChild(im);t.appendChild(el("b",null,"Bau Univers"));
@@ -391,6 +406,7 @@ function draw(){root.innerHTML="";var d=$("dp"),h=$("dphome");if(d&&h&&view!=="d
  var n=days(s),c=col(n),back=a.length>1?"list":null;
  if(view==="home"){root.appendChild(top(back));var w=el("div","ain");
   if(!R.__off)w.appendChild(R.etat==="panne"?el("p","awarn","🟠 "+(R.etat_msg||L("Perturbation en cours. Nos équipes interviennent.","Service disruption. Our team is on it."))):el("p","aok2",L("🟢 Tous les services sont opérationnels","🟢 All services are operational")));
+  if(!R.__off&&R.live)try{liveCard(w,R.live,s)}catch(e){}
   if(R.__off){var ob=el("p","aoff","📴 "+L("Hors ligne · infos du ","Offline · info from ")+new Date(R.__off).toLocaleString(E()?"en-GB":"fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}));ob.appendChild(bt("↻","alink",function(){delete data[cur];draw()}));w.appendChild(ob)}
   if(!isSA()&&!lsg("bau_ix")){var ic=el("div","ainst");ic.appendChild(el("span",null,"📲 "+L("Installe l'appli Bau Univers sur ton téléphone","Install the Bau Univers app on your phone")));ic.appendChild(bt(L("Comment ?","How?"),"alink",function(){go("inst")}));w.appendChild(ic)}
   setMan(s.id);
