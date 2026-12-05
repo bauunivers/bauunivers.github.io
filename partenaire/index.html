@@ -1,0 +1,36 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Espace partenaire · Bau Univers</title><meta name="robots" content="noindex"><link rel="icon" href="/icon.png">
+<style>
+:root{--bg:#F4F6FA;--sf:#fff;--fg:#14213D;--mu:#55627E;--ln:#E1E6EF;--navy:#1A3E78;--ok:#1E7B3C;--okb:#E3F6EA;--or:#EA6F15}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1430;--sf:#13224A;--fg:#EAF0FF;--mu:#9FB0D8;--ln:#263A6E;--okb:#173B26;--ok:#8FE0AA}}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}header img{width:34px;height:34px;border-radius:9px;background:#fff}header button{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}
+main{max-width:600px;margin:0 auto;padding:18px 16px 40px}h1{font-size:23px;margin-bottom:6px}.mu{color:var(--mu);font-size:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-top:14px}
+label{display:block;font-weight:700;font-size:14px;color:var(--mu);margin:12px 0 4px}input{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--sf);color:var(--fg)}
+.go{width:100%;margin-top:14px;background:var(--or);color:#fff;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px}.err{color:#C62828;font-weight:700;min-height:20px;margin-top:8px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.kpi div{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px}.kpi b{display:block;font-size:26px;margin-top:4px}
+.cl{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--ln);font-size:15px}.cl:last-child{border:0}.cl small{display:block;color:var(--mu)}.pill{font-weight:800;border-radius:10px;padding:3px 9px;font-size:13px;white-space:nowrap;align-self:center}
+.g{background:var(--okb);color:var(--ok)}.o{background:#FFF1E3;color:#B04A00}.r{background:#FDE7E7;color:#C62828}
+</style></head><body><header><img src="/icon.png" alt="">Bau Univers · Partenaire<button id="out" hidden>Quitter</button></header><main id="m"></main>
+<script>
+var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec";
+function $(i){return document.getElementById(i)}function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function F(n){return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" F"}
+function sv(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}function gv(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function post(o){return fetch(API,{method:"POST",body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function login(msg){var m=$("m");m.innerHTML="";$("out").hidden=true;m.appendChild(E("h1",null,"🤝 Espace partenaire"));m.appendChild(E("p","mu","Entre le code et le PIN reçus de Bau Univers."));
+ var c=E("div","card");c.appendChild(E("label",null,"Code partenaire"));var ci=E("input");ci.placeholder="BAU-XXXX";ci.autocapitalize="characters";ci.value=gv("bp_c");c.appendChild(ci);
+ c.appendChild(E("label",null,"PIN"));var pi=E("input");pi.type="password";pi.inputMode="numeric";pi.maxLength=6;c.appendChild(pi);var er=E("p","err",msg||"");
+ var b=E("button","go","Entrer");b.onclick=function(){var cd=ci.value.trim().toUpperCase(),pn=pi.value.trim();if(!cd||!pn){er.textContent="Entre ton code et ton PIN.";return}b.disabled=true;b.textContent="Chargement…";
+  post({action:"partenaire",code:cd,pin:pn}).then(function(r){if(r&&r.ok){sv("bp_c",cd);try{sessionStorage.setItem("bp_p",pn)}catch(e){}show(r)}else{b.disabled=false;b.textContent="Entrer";er.textContent=(r&&r.msg)||"Code ou PIN incorrect."}}).catch(function(){b.disabled=false;b.textContent="Entrer";er.textContent="Pas de connexion. Réessaie."})};
+ c.appendChild(b);c.appendChild(er);m.appendChild(c)}
+function show(r){var m=$("m");m.innerHTML="";$("out").hidden=false;m.appendChild(E("h1",null,"Bonjour "+r.n+" 👋"));m.appendChild(E("p","mu","Tes clients Bau Univers et ce que tu dois ce mois-ci."));
+ var k=E("div","kpi"),a=E("div");a.appendChild(E("small","mu","Clients"));a.appendChild(E("b",null,String(r.list.length)));var d=E("div");d.appendChild(E("small","mu","À régler ce mois ("+r.mois.n+")"));d.appendChild(E("b",null,F(r.mois.du)));k.appendChild(a);k.appendChild(d);m.appendChild(k);
+ var px=r.prix||{},pl=["3","6","12"].filter(function(x){return px[x]}).map(function(x){return x+" mois : "+F(px[x])});if(pl.length)m.appendChild(E("p","mu","💰 Tes prix : "+pl.join(" · ")));
+ var c=E("div","card");c.appendChild(E("b",null,"Tes clients"));if(!r.list.length)c.appendChild(E("p","mu","Aucun client pour le moment."));
+ r.list.forEach(function(x){var row=E("div","cl"),t=E("div");t.appendChild(E("span",null,x.n+" · "+x.m+" mois"));t.appendChild(E("small",null,x.id+" · fin le "+x.f));row.appendChild(t);var j=x.j;row.appendChild(E("span","pill "+(j==null?"o":j<0?"r":j<=7?"o":"g"),j==null?"—":j<0?"Terminé":j===0?"Aujourd'hui":j+" j"));c.appendChild(row)});m.appendChild(c);
+ m.appendChild(E("p","mu","Pour ajouter un client ou régler, écris à Bau sur WhatsApp : +221 77 794 69 97."))}
+$("out").onclick=function(){try{sessionStorage.removeItem("bp_p")}catch(e){}login()};
+(function(){var c=gv("bp_c"),p="";try{p=sessionStorage.getItem("bp_p")||""}catch(e){}if(c&&p)post({action:"partenaire",code:c,pin:p}).then(function(r){if(r&&r.ok)show(r);else login()}).catch(function(){login()});else login()})();
+</script></body></html>
+
