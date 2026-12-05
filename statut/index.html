@@ -1,0 +1,39 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Disponibilité · Bau Univers Electronic</title>
+<meta name="description" content="Disponibilité du service Bau Univers Electronic, mesurée automatiquement toutes les 5 minutes."><link rel="icon" href="/icon.png">
+<style>
+:root{--bg:#F4F6FA;--sf:#fff;--fg:#14213D;--mu:#55627E;--ln:#E1E6EF;--navy:#1A3E78;--ok:#1E7B3C;--okb:#E3F6EA;--ko:#B04A00;--kob:#FFF1E3;--g:#22A45D;--o:#EA6F15;--n:#E1E6EF}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1430;--sf:#13224A;--fg:#EAF0FF;--mu:#9FB0D8;--ln:#263A6E;--okb:#173B26;--ok:#8FE0AA;--kob:#4A2C12;--ko:#FFC58F;--n:#263A6E}}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}header img{width:34px;height:34px;border-radius:9px;background:#fff}header a{color:#fff;text-decoration:none;font-weight:800;font-size:18px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}h1{font-size:24px;color:var(--fg);margin-bottom:4px}.mu{color:var(--mu);font-size:14px}
+.now{border-radius:16px;padding:14px 16px;margin:16px 0;font-weight:800;font-size:16px;background:var(--okb);color:var(--ok)}.now.ko{background:var(--kob);color:var(--ko)}.now small{display:block;font-weight:500;margin-top:4px}
+.hero{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:20px;text-align:center}.hero b{display:block;font-size:52px;color:var(--ok);line-height:1.1}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-top:14px}.card h2{font-size:16px;margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}.days i{height:26px;border-radius:4px;background:var(--n)}.days i.g{background:var(--g)}.days i.o{background:var(--o)}.days i.r{background:#E53935}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:8px}.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}.row:last-child{border:0}
+.cta{display:block;text-align:center;background:#EA6F15;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:18px}
+#tip{min-height:18px;font-size:13px;color:var(--mu);margin-top:8px}
+</style></head><body>
+<header><img src="/icon.png" alt=""><a href="/">Bau Univers Electronic</a></header>
+<main><h1>📈 Disponibilité du service</h1><p class="mu">Mesurée automatiquement toutes les 5 minutes, 24 h/24.</p>
+<div id="now" class="now">Chargement…</div>
+<div class="hero"><b id="pct">—</b><span class="mu">de disponibilité ce mois-ci</span></div>
+<div class="card"><h2>Les 30 derniers jours</h2><div class="days" id="days"></div><div id="tip"></div>
+<div class="lg"><span style="--c:var(--g)">Tout fonctionne</span><span style="--c:var(--o)">Courte perturbation</span><span style="--c:#E53935">Perturbation importante</span><span style="--c:var(--n)">Pas encore mesuré</span></div></div>
+<div class="card"><div class="row"><span>Jours sans coupure</span><b id="clean">—</b></div><div class="row"><span>Dernière perturbation</span><b id="last">—</b></div><div class="row"><span>Dernière vérification</span><b id="chk">—</b></div></div>
+<p class="mu" style="margin-top:16px">Nous surveillons nos serveurs en permanence pour que tu ne rates aucun match. En cas de perturbation, nos clients sont prévenus automatiquement.</p>
+<a class="cta" href="/">Découvrir nos offres</a></main>
+<script>
+var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec";
+function $(i){return document.getElementById(i)}
+function fr(n){return String(n).replace(".",",")}
+function ago(t){var m=Math.round((Date.now()-t)/60000);return m<2?"à l'instant":m<60?"il y a "+m+" min":"il y a "+Math.round(m/60)+" h"}
+function show(d){var ko=d.now==="panne";$("now").className="now"+(ko?" ko":"");$("now").innerHTML="";$("now").appendChild(document.createTextNode(ko?"🟠 Perturbation en cours":"🟢 Tous les services sont opérationnels"));
+ if(ko){var s=document.createElement("small");s.textContent=d.msg||"Nos équipes interviennent.";$("now").appendChild(s)}
+ $("pct").textContent=d.pct==null?"—":fr(d.pct)+" %";var D=$("days");D.innerHTML="";
+ (d.days||[]).forEach(function(x){var i=document.createElement("i");i.className=x.p==null?"":x.p>=99.9?"g":x.p>=97?"o":"r";var dt=new Date(x.d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});var lab=dt+" : "+(x.p==null?"pas encore mesuré":fr(x.p)+" %");i.title=lab;i.setAttribute("aria-label",lab);i.onclick=function(){$("tip").textContent=lab};D.appendChild(i)});
+ $("clean").textContent=d.n?d.clean+" / "+d.n:"—";$("last").textContent=d.last?(d.last.d+(d.last.min?" · "+d.last.min+" min":" · en cours")):"aucune";$("chk").textContent=d.t?ago(d.t):"—"}
+fetch(API+"?action=statut").then(function(r){return r.json()}).then(show).catch(function(){$("now").textContent="Impossible de charger les mesures pour le moment."});
+</script></body></html>
+
