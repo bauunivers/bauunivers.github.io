@@ -1,5 +1,5 @@
 try{importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")}catch(e){}
-var BAU_C="bau-v30";
+var BAU_C="bau-v31";
 self.addEventListener("install", function (e) { self.skipWaiting(); e.waitUntil(caches.open(BAU_C).then(function (c) { return c.addAll(["/espace/", "/icon.png"]); }).catch(function () {})); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf("bau-") === 0 && n !== BAU_C; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener("fetch", function (e) {
