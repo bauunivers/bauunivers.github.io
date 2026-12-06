@@ -188,7 +188,7 @@ function renewCheck(s){var k="bau_f_"+String(s.id).toLowerCase(),old=lsg(k),nw=S
 /* --- 📺 Chaînes du soir (innovation 18) --- */
 function tvCard(w){var box=el("div","atv");box.hidden=true;w.appendChild(box);
  cfg().then(function(C){var M=(C&&C.matchs)||[],K=(C&&C.chk)||{},now=Date.now();
-  var L2=M.filter(function(x){return x.ch&&x.h&&!isLutte(x)}).map(function(x){return{x:x,t:mtTime(x)}}).filter(function(o){return o.t>now-135*6e4&&o.t<now+14*36e5}).sort(function(a,b){return a.t-b.t}).slice(0,6);
+  var L2=M.filter(function(x){return x.ch&&/^\d\d:\d\d$/.test(x.h)}).map(function(x){return{x:x,t:mtTime(x)}}).filter(function(o){return o.t>now-135*6e4&&o.t<now+14*36e5}).sort(function(a,b){return a.t-b.t}).slice(0,6);
   if(!L2.length)return;box.innerHTML="";box.appendChild(el("b",null,new Date().getHours()>=15?L("📺 Ce soir à la télé","📺 On TV tonight"):L("📺 Aujourd'hui à la télé","📺 On TV today")));
   L2.forEach(function(o){var nm=String(o.x.m).replace(/^⭐\s*/,""),live=now>=o.t&&now<o.t+115*6e4,r=bt("","atvr",function(){go("mt")});
    r.appendChild(el("span",live?"atvl":null,live?"● "+L("DIRECT","LIVE"):tloc(o.t,{hour:"2-digit",minute:"2-digit"})));
@@ -203,7 +203,7 @@ function soirCard(w,s){var box=el("div","asoir");box.hidden=true;w.appendChild(b
    var last=mm.filter(function(m){return m.s==="F"&&now-m.t<2*864e5}).sort(function(a,b){return b.t-a.t})[0];if(last)items.push(["🎥",L("Résumé : ","Highlights: ")+last.h+" "+last.sh+" – "+last.sa+" "+last.a,function(){window.open(yt(last),"_blank")}]);
    var tb=null;Object.keys(D.tb||{}).forEach(function(c){(D.tb[c]||[]).forEach(function(x){if(x.i===T.i&&c!=="CL")tb=[c,x]})});if(tb)items.push(["📊",T.n+" : "+tb[1].p+(tb[1].p===1?L("er","st"):L("ᵉ","th"))+" "+L("en ","in ")+((D.names||{})[tb[0]]||tb[0])+" · "+tb[1].pt+" pts",function(){MT="tb";go("mt")}])}
   var lu=M.filter(isLutte).map(function(x){return{x:x,t:mtTime(x)}}).filter(function(o){return o.t>now-6*36e5&&o.t<now+10*864e5}).sort(function(a,b){return a.t-b.t})[0];
-  if(lu){var dd=Math.ceil((lu.t-now)/864e5);items.push(["🤼",lu.x.m.replace(/⭐\s*/,"")+" · "+(dd<=0?L("aujourd'hui","today"):dd===1?L("demain","tomorrow"):L("dans ","in ")+dd+L(" jours"," days")),function(){MT="lu";go("mt")}])}
+  if(lu){var da=new Date(lu.t),db=new Date();da.setHours(0,0,0,0);db.setHours(0,0,0,0);var dd=Math.round((da-db)/864e5);items.push(["🤼",lu.x.m.replace(/⭐\s*|🤼\s*/g,"")+" · "+(dd<=0?L("aujourd'hui","today"):dd===1?L("demain","tomorrow"):L("dans ","in ")+dd+L(" jours"," days")),function(){MT="lu";go("mt")}])}
   if(!items.length)return;box.innerHTML="";box.appendChild(el("b",null,new Date().getHours()>=15?L("🌙 Ce soir pour toi","🌙 Tonight for you"):L("⭐ Pour toi aujourd'hui","⭐ For you today")));
   items.slice(0,4).forEach(function(it){var r=bt("","asi",it[2]);r.appendChild(el("span",null,it[0]));r.appendChild(el("em",null,it[1]));box.appendChild(r)});box.hidden=false})}
 /* --- 🏟️ Agenda --- */
