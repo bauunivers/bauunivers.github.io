@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boutique Bau · iPhone, Fire Stick et accessoires</title>
+<meta name="description" content="iPhone, Fire Stick et accessoires livrés partout au Sénégal. Tu paies à la réception, après avoir vérifié l'appareil.">
+<meta name="theme-color" content="#1A3E78">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="Boutique Bau · Bau Univers Electronic">
+<meta property="og:description" content="iPhone, Fire Stick et accessoires livrés partout au Sénégal. Paiement à la réception.">
+<meta property="og:image" content="https://bauunivers.com/apercu.jpg">
+<style>
+:root{--bg:#F4F6FA;--fg:#14213D;--mut:#55627E;--navy:#1A3E78;--org:#EA6F15;--card:#fff;--line:#DCE3EF;--wa:#1FA855}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}
+.top .w{display:flex;align-items:center;gap:10px}
+.top img{width:36px;height:36px;border-radius:9px;background:#fff}
+.top b{font-size:1.05rem;flex:1}
+.top a{color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:999px}
+.hero{background:linear-gradient(135deg,#0E2150,#1A3E78);color:#fff;padding:22px 0 26px}
+.hero h1{margin:0 0 6px;font-size:1.7rem;line-height:1.2}
+.hero h1 span{color:#FFB36B}
+.hero p{margin:0;color:#C9D6F2}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 24px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.card img,.card .ph{width:100%;aspect-ratio:1/1;object-fit:cover;background:#EEF2FA;display:grid;place-items:center;font-size:3rem}
+.card .bd{padding:10px 12px 13px}
+.card b{display:block;color:var(--navy);font-size:.98rem;line-height:1.25}
+.card small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
+.pr{color:var(--org);font-weight:900;font-size:1.05rem;margin-top:5px}
+.st{position:absolute;top:8px;left:8px;background:#fff;border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800}
+.st.d{color:#14663A}.st.c{color:#1A3E78}.st.v{color:#fff;background:#8A94A8}
+.card.sold{opacity:.6;filter:grayscale(.8)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.iptv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 28px;display:flex;gap:14px;align-items:center}
+.iptv big{font-size:2rem}.iptv p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.iptv a{flex:none;background:var(--org);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 14px}
+footer{background:#0E2150;color:#C9D6F2;padding:22px 0 calc(22px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+footer a{color:#fff}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(10,20,45,.55);display:flex;align-items:flex-end;justify-content:center}
+.sh{position:relative;background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.ov{align-items:center}.sh{border-radius:22px}}
+.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#EEF2FA;font-size:1rem;cursor:pointer;z-index:2}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;background:#F4F6FA;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:280px;object-fit:contain;scroll-snap-align:center}
+.gal .ph{flex:0 0 100%;height:240px;display:grid;place-items:center;font-size:5rem}
+.dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0}.dots i{width:7px;height:7px;border-radius:50%;background:#C9D2E3}.dots i.on{background:var(--org);width:18px;border-radius:4px}
+.cnt{display:block;text-align:center;color:var(--mut);font-size:.8rem;margin-top:4px}
+.sh h3{margin:12px 0 0;color:var(--navy);font-size:1.25rem}
+.sh .pr{font-size:1.5rem;margin:2px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{background:#F4F6FA;border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:.85rem}
+.desc{margin:10px 0 0}
+.info{background:#FFF7EE;border:1px solid #F7C99A;border-radius:14px;padding:10px 12px;margin:12px 0;display:grid;gap:4px;font-size:.9rem}.info b{color:var(--navy)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;text-align:center;text-decoration:none}
+.btn.o{background:var(--org);color:#fff}.btn.wa{background:var(--wa);color:#fff}.btn.gh{background:#EEF2FA;color:var(--navy);margin-top:8px}
+.btn:disabled{opacity:.6}
+.fm{display:grid;gap:10px;margin-top:6px}
+.fm label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
+.fm input,.fm select{font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px;background:#F7F8FB;color:var(--fg);width:100%;min-width:0}
+.telrow{display:flex;gap:8px}.telrow select{flex:0 0 104px;width:104px}
+.err{color:#B3261E;font-weight:700;font-size:.9rem;min-height:1em;margin:4px 0 0}
+.ok{text-align:center;padding:10px 4px}.ok big{font-size:3rem;display:block}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><img src="/logo-s.jpg" alt=""><b>Bau Univers</b><a href="/">📺 IPTV</a></div></div>
+<section class="hero"><div class="w">
+<h1>🛍️ Boutique <span>Bau</span></h1>
+<p>iPhone, Fire Stick et accessoires, choisis avec soin.</p>
+<div class="trust"><span>🚚 Livraison partout au Sénégal</span><span>💵 Tu paies à la réception</span><span>🔍 Tu vérifies avant de payer</span></div>
+</div></section>
+<main class="w">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"><p class="empty">Chargement…</p></div>
+<div class="iptv"><big>📺</big><div style="flex:1"><b>Et la télé ?</b><p>Plus de 19 000 chaînes, le foot et la lutte avec Bau Univers IPTV.</p></div><a href="/#forfaits">Voir</a></div>
+</main>
+<footer><div class="w"><p><b style="color:#fff">Bau Univers Electronic</b><br>WhatsApp : +221 77 794 69 97</p><p><a href="/">← Retour à l'accueil</a> · <a href="/confidentialite/">Confidentialité</a></p></div></footer>
+<script>
+(function(){
+var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec",WA="https://wa.me/221777946997?text=";
+var CAT={tel:["📱","Téléphones"],tv:["📺","Fire Stick & box TV"],acc:["🎧","Accessoires"]},ET={neuf:"Neuf",cneuf:"Comme neuf",tbe:"Très bon état",bon:"Bon état"};
+var CC=[["sn","🇸🇳 +221","221","Sénégal"],["fr","🇫🇷 +33","33"],["ca","🇨🇦 +1","1"],["us","🇺🇸 +1","1"],["it","🇮🇹 +39","39"],["es","🇪🇸 +34","34"],["be","🇧🇪 +32","32"],["ch","🇨🇭 +41","41"],["de","🇩🇪 +49","49"],["gb","🇬🇧 +44","44"],["mr","🇲🇷 +222","222"],["ml","🇲🇱 +223","223"],["gn","🇬🇳 +224","224"],["ci","🇨🇮 +225","225"],["gm","🇬🇲 +220","220"],["ma","🇲🇦 +212","212"],["xx","🌍 Autre",""]];
+var A=[],F="all";
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function img(x){return /^(https?:|data:)/.test(x)?x:"https://drive.google.com/thumbnail?id="+encodeURIComponent(x)+"&sz=w800"}
+function fmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
+function cap(c){c=String(c||"").trim();return /^\d+$/.test(c)?c+(+c<=4?" To":" Go"):c}
+function sub(x){return [cap(x.cap),ET[x.et]||"",x.bat?"🔋 "+x.bat+" %":""].filter(Boolean).join(" · ")}
+function pic(x,cls){var ic=(CAT[x.c]||CAT.tel)[0];if(x.img){var i=el("img");i.loading="lazy";i.alt=x.n;i.src=img(x.img);i.onerror=function(){var p=el("div","ph",ic);if(i.parentNode)i.parentNode.replaceChild(p,i)};return i}return el("div","ph",ic)}
+function chips(){var c=$("chips");c.innerHTML="";[["all","Tout"]].concat(Object.keys(CAT).filter(function(k){return A.some(function(x){return x.c===k})}).map(function(k){return[k,CAT[k][0]+" "+CAT[k][1]]})).forEach(function(o){var b=el("button","chip"+(F===o[0]?" on":""),o[1]);b.type="button";b.onclick=function(){F=o[0];chips();paint()};c.appendChild(b)})}
+function paint(){var g=$("grid");g.innerHTML="";var L=A.filter(function(x){return F==="all"||x.c===F}).sort(function(a,b){return(a.st==="vendu")-(b.st==="vendu")});
+ if(!L.length){g.appendChild(el("p","empty","Les produits arrivent bientôt. Reviens vite ou écris à Bau sur WhatsApp !"));return}
+ L.forEach(function(x){var c=el("button","card"+(x.st==="vendu"?" sold":""));c.type="button";c.onclick=function(){detail(x)};c.appendChild(pic(x));
+  c.appendChild(el("em","st "+(x.st==="cmd"?"c":x.st==="vendu"?"v":"d"),x.st==="cmd"?"✈️ Sur commande":x.st==="vendu"?"Vendu":"✅ Disponible"));
+  var bd=el("div","bd");bd.appendChild(el("b",null,x.n));var s=sub(x);if(s)bd.appendChild(el("small",null,s));bd.appendChild(el("div","pr",fmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
+function detail(x){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov.onclick=function(e){if(e.target===ov)ov.remove()};
+ var cl=el("button","x","✕");cl.type="button";cl.setAttribute("aria-label","Fermer");cl.onclick=function(){ov.remove()};sh.appendChild(cl);
+ var IM=x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[]),g=el("div","gal");
+ if(IM.length){var dots=el("div","dots");IM.forEach(function(id,k){var i=el("img");i.alt=x.n+" "+(k+1);i.src=img(id);g.appendChild(i);dots.appendChild(el("i",k?"":"on"))});sh.appendChild(g);
+  if(IM.length>1){g.addEventListener("scroll",function(){var k=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));[].forEach.call(dots.children,function(d,j){d.className=j===k?"on":""})},{passive:true});sh.appendChild(dots);sh.appendChild(el("small","cnt","📷 "+IM.length+" photos · glisse pour voir"))}}
+ else{g.appendChild(el("div","ph",(CAT[x.c]||CAT.tel)[0]));sh.appendChild(g)}
+ sh.appendChild(el("h3",null,x.n));sh.appendChild(el("div","pr",fmt(x.p)));
+ var t=el("div","tags");[ET[x.et]?"🏷️ "+ET[x.et]:"",x.cap?"💾 "+cap(x.cap):"",x.col?"🎨 "+x.col:"",x.bat?"🔋 Batterie "+x.bat+" %":""].filter(Boolean).forEach(function(s){t.appendChild(el("span",null,s))});sh.appendChild(t);
+ if(x.d)sh.appendChild(el("p","desc",x.d));
+ var inf=el("div","info");inf.appendChild(el("b",null,x.st==="cmd"?"✈️ Sur commande : arrive en "+(x.dl||"2 à 3 semaines"):x.st==="vendu"?"😕 Déjà vendu":"✅ Disponible maintenant"));inf.appendChild(el("span",null,"🚚 Livraison partout au Sénégal. 💵 Tu paies à la réception, après avoir vérifié l'appareil."));sh.appendChild(inf);
+ var zone=el("div");sh.appendChild(zone);
+ if(x.st==="vendu"){var a=el("a","btn wa","🔔 Préviens-moi quand il revient");a.href=WA+encodeURIComponent("Bonjour Bau 👋 Préviens-moi quand tu auras de nouveau : "+x.n+(x.cap?" "+cap(x.cap):"")+".");a.target="_blank";a.rel="noopener";zone.appendChild(a)}
+ else{var b=el("button","btn o","🛒 Commander");b.type="button";b.onclick=function(){order(x,zone)};zone.appendChild(b)}
+ document.body.appendChild(ov)}
+function order(x,zone){zone.innerHTML="";var f=el("div","fm");
+ f.appendChild(el("b",null,"Tes coordonnées pour la livraison"));
+ var l1=el("label",null,"Ton nom"),nom=el("input");nom.autocomplete="name";nom.maxLength=60;l1.appendChild(nom);f.appendChild(l1);
+ var l2=el("label",null,"Ton numéro WhatsApp"),row=el("span","telrow"),cc=el("select"),tel=el("input");cc.setAttribute("aria-label","Indicatif du pays");CC.forEach(function(c){var o=el("option",null,c[1]);o.value=c[0];cc.appendChild(o)});tel.type="tel";tel.inputMode="tel";tel.placeholder="77 000 00 00";tel.maxLength=25;row.appendChild(cc);row.appendChild(tel);l2.appendChild(row);f.appendChild(l2);
+ var l3=el("label",null,"Ta ville de livraison au Sénégal"),vil=el("input");vil.placeholder="Ex : Dakar, Thiès, Touba…";vil.maxLength=40;l3.appendChild(vil);f.appendChild(l3);
+ var er=el("p","err","");var go=el("button","btn o","✅ Envoyer ma commande");go.type="button";f.appendChild(go);f.appendChild(er);
+ var bk=el("button","btn gh","← Retour");bk.type="button";bk.onclick=function(){zone.innerHTML="";var b=el("button","btn o","🛒 Commander");b.type="button";b.onclick=function(){order(x,zone)};zone.appendChild(b)};f.appendChild(bk);
+ zone.appendChild(f);setTimeout(function(){nom.focus()},80);
+ go.onclick=function(){var c=CC.filter(function(z){return z[0]===cc.value})[0],raw=String(tel.value).replace(/[^\d+]/g,""),d=raw.replace(/\D/g,""),full;
+  if(raw.charAt(0)==="+")full=raw;else if(raw.indexOf("00")===0)full="+"+raw.slice(2);else if(!c[2]){er.textContent="Écris ton numéro avec son indicatif (ex : +44 7…).";return}else full="+"+c[2]+(c[2]==="39"?d:d.replace(/^0+/,""));
+  if(nom.value.trim().length<2){er.textContent="Écris ton nom.";return}
+  if(full.replace(/\D/g,"").length<9){er.textContent="Écris ton numéro WhatsApp en entier.";return}
+  if(cc.value!=="sn"&&/^7[05678]\d{7}$/.test(d)){er.textContent="Ce numéro ressemble à un numéro du Sénégal : choisis 🇸🇳 +221.";return}
+  if(vil.value.trim().length<2){er.textContent="Écris ta ville de livraison.";return}
+  er.textContent="";go.disabled=true;go.textContent="Envoi…";
+  var msg="Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+cap(x.cap):"")+(ET[x.et]?" · "+ET[x.et]:"")+" ("+fmt(x.p)+"). Je m'appelle "+nom.value.trim()+", livraison à "+vil.value.trim()+". Je paie à la réception.";
+  var done=function(){zone.innerHTML="";var k=el("div","ok");k.appendChild(el("big",null,"🎉"));k.appendChild(el("b",null,"Commande envoyée !"));k.appendChild(el("p",null,"Bau te contacte sur WhatsApp pour la livraison. Tu peux aussi lui écrire tout de suite :"));zone.appendChild(k);var a=el("a","btn wa","💬 Écrire à Bau sur WhatsApp");a.href=WA+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";zone.appendChild(a)};
+  fetch(API,{method:"POST",body:JSON.stringify({action:"bpub",pid:x.id,nom:nom.value.trim(),tel:full,ville:vil.value.trim()})}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok===false){go.disabled=false;go.textContent="✅ Envoyer ma commande";er.textContent=r.msg||"Réessaie.";return}done()}).catch(function(){done()})}}
+fetch(API+"?action=boutique").then(function(r){return r.json()}).then(function(r){A=(r&&r.L)||[];chips();paint()}).catch(function(){$("grid").innerHTML="";$("grid").appendChild(el("p","empty","Pas de connexion. Réessaie dans un instant."))});
+})();
+</script>
+</body>
+</html>
