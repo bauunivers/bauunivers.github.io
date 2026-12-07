@@ -408,7 +408,8 @@ var SHE={neuf:[L("Neuf","New"),"n"],cneuf:[L("Comme neuf","Like new"),"c"],tbe:[
 function shImg(x){return /^(https?:|data:)/.test(x)?x:"https://drive.google.com/thumbnail?id="+encodeURIComponent(x)+"&sz=w800"}
 function shFmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
 function shPic(x,big){var ic=(SHC[x.c]||SHC.tel)[0];if(x.img){var im=el("img");im.loading="lazy";im.alt=x.n;im.onerror=function(){var ph=el("div","ashi",ic);if(im.parentNode)im.parentNode.replaceChild(ph,im)};im.src=shImg(x.img);return im}return el("div","ashi",ic)}
-function shSub(x){return [x.cap,x.et&&SHE[x.et]?SHE[x.et][0]:"",x.bat?"🔋\u00a0"+x.bat+"\u00a0%":""].filter(Boolean).join(" · ")}
+function shCap(c){c=String(c||"").trim();return /^\d+$/.test(c)?c+(+c<=4?" To":" Go"):c}
+function shSub(x){return [shCap(x.cap),x.et&&SHE[x.et]?SHE[x.et][0]:"",x.bat?"🔋\u00a0"+x.bat+"\u00a0%":""].filter(Boolean).join(" · ")}
 function shopView(w,s,R){var A=((R&&R.bq)||[]).slice(),f=SHF||"all";
  w.appendChild(el("h2",null,L("🛍️ Boutique Bau","🛍️ Bau Shop")));
  var tr=el("div","ashtr");tr.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal","🚚 Delivery all over Senegal")));tr.appendChild(el("span",null,L("💵 Tu paies à la réception","💵 Pay on delivery")));w.appendChild(tr);
@@ -423,12 +424,12 @@ var SHF="";
 function shDetail(x,s){var ov=el("div","ashov"),sh=el("div","ashsh");ov.appendChild(sh);ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});
  sh.appendChild(bt("✕","ashx",function(){ov.remove()}));var IM=(x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[])),pc=el("div","ashpic");if(IM.length>1){var tr=el("div","ashgal"),dots=el("div","ashdots");IM.forEach(function(id,k){var im=el("img");im.alt=x.n+" "+(k+1);im.loading=k?"lazy":"eager";im.src=shImg(id);tr.appendChild(im);dots.appendChild(el("i",k?"":"on"))});tr.addEventListener("scroll",function(){var k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[].forEach.call(dots.children,function(d,j){d.className=j===k?"on":""})},{passive:true});pc.appendChild(tr);pc.appendChild(dots);pc.appendChild(el("small","ashcnt","📷 "+IM.length+L(" photos · glisse pour voir"," photos · swipe")))}else pc.appendChild(shPic(x,1));sh.appendChild(pc);
  sh.appendChild(el("h3",null,x.n));sh.appendChild(el("div","ashpr big",shFmt(x.p)));
- var ch=el("div","ashch");[x.et&&SHE[x.et]?"🏷️ "+SHE[x.et][0]:"",x.cap?"💾 "+x.cap:"",x.col?"🎨 "+x.col:"",x.bat?"🔋 "+L("Batterie ","Battery ")+x.bat+" %":"",x.c==="tel"?"🔓 "+L("Débloqué · Orange, Free, Expresso","Unlocked · all networks"):""].filter(Boolean).forEach(function(t){ch.appendChild(el("span",null,t))});sh.appendChild(ch);
+ var ch=el("div","ashch");[x.et&&SHE[x.et]?"🏷️ "+SHE[x.et][0]:"",x.cap?"💾 "+shCap(x.cap):"",x.col?"🎨 "+x.col:"",x.bat?"🔋 "+L("Batterie ","Battery ")+x.bat+" %":""].filter(Boolean).forEach(function(t){ch.appendChild(el("span",null,t))});sh.appendChild(ch);
  if(x.d)sh.appendChild(el("p","am",x.d));
  var inf=el("div","ashin");inf.appendChild(el("b",null,x.st==="cmd"?L("✈️ Sur commande : arrive en ","✈️ To order: arrives in ")+(x.dl||L("2 à 3 semaines","2 to 3 weeks")):x.st==="vendu"?L("😕 Déjà vendu","😕 Already sold"):L("✅ Disponible maintenant","✅ Available now")));
  inf.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal. 💵 Tu paies à la réception, après avoir vérifié l'appareil.","🚚 Delivery all over Senegal. 💵 You pay on delivery, after checking the device.")));sh.appendChild(inf);
- if(x.st==="vendu")sh.appendChild(wa("Bonjour Bau 👋 Préviens-moi quand tu auras de nouveau : "+x.n+(x.cap?" "+x.cap:"")+". Mon identifiant : "+s.id+".",L("🔔 Préviens-moi quand il revient","🔔 Tell me when it's back"),"ab gh"));
- else{var ob=wa("Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+x.cap:"")+(x.et&&SHE[x.et]?" · "+SHE[x.et][0]:"")+" ("+shFmt(x.p)+"). Mon identifiant : "+s.id+". Je paie à la réception. Ma ville : ",L("🛒 Commander sur WhatsApp","🛒 Order on WhatsApp"),"ab wa");ob.addEventListener("click",function(){try{post({action:"bcmd",id:s.id,pid:x.id}).catch(function(){})}catch(e){}});sh.appendChild(ob)}
+ if(x.st==="vendu")sh.appendChild(wa("Bonjour Bau 👋 Préviens-moi quand tu auras de nouveau : "+x.n+(x.cap?" "+shCap(x.cap):"")+". Mon identifiant : "+s.id+".",L("🔔 Préviens-moi quand il revient","🔔 Tell me when it's back"),"ab gh"));
+ else{var ob=wa("Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+shCap(x.cap):"")+(x.et&&SHE[x.et]?" · "+SHE[x.et][0]:"")+" ("+shFmt(x.p)+"). Mon identifiant : "+s.id+". Je paie à la réception. Ma ville : ",L("🛒 Commander sur WhatsApp","🛒 Order on WhatsApp"),"ab wa");ob.addEventListener("click",function(){try{post({action:"bcmd",id:s.id,pid:x.id}).catch(function(){})}catch(e){}});sh.appendChild(ob)}
  document.body.appendChild(ov)}
 var PREMV={tel:1,mt:1,par:1};
 function lockSheet(){var ov=el("div","alkov"),sh=el("div","alksh");ov.appendChild(sh);sh.appendChild(el("div","e","👑"));sh.appendChild(el("h3",null,L("Réservé aux abonnés 12 mois","For 12-month subscribers")));sh.appendChild(el("p","am",L("Passe au 12 mois et débloque :","Switch to 12 months and unlock:")));
