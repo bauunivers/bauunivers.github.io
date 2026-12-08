@@ -96,7 +96,7 @@ var A=[],F="all";
 
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function img(x){return /^(https?:|data:)/.test(x)?x:"https://drive.google.com/thumbnail?id="+encodeURIComponent(x)+"&sz=w800"}
+function img(x,big){return /^(https?:|data:)/.test(x)?x:"https://drive.google.com/thumbnail?id="+encodeURIComponent(x)+"&sz="+(big?"w1000":"w480")}
 function fmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
 function cap(c){c=String(c||"").trim();return /^\d+$/.test(c)?c+(+c<=4?" To":" Go"):c}
 function sub(x){return [cap(x.cap),ET[x.et]||"",x.bat?"🔋 "+x.bat+" %":""].filter(Boolean).join(" · ")}
@@ -110,7 +110,7 @@ function paint(){var g=$("grid");g.innerHTML="";var L=A.filter(function(x){retur
 function detail(x){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov.onclick=function(e){if(e.target===ov)ov.remove()};
  var cl=el("button","x","✕");cl.type="button";cl.setAttribute("aria-label","Fermer");cl.onclick=function(){ov.remove()};sh.appendChild(cl);
  var IM=x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[]),g=el("div","gal");
- if(IM.length){var dots=el("div","dots");IM.forEach(function(id,k){var i=el("img");i.alt=x.n+" "+(k+1);i.src=img(id);g.appendChild(i);dots.appendChild(el("i",k?"":"on"))});sh.appendChild(g);
+ if(IM.length){var dots=el("div","dots");IM.forEach(function(id,k){var i=el("img");i.alt=x.n+" "+(k+1);i.src=img(id,1);i.decoding="async";g.appendChild(i);dots.appendChild(el("i",k?"":"on"))});sh.appendChild(g);
   if(IM.length>1){g.addEventListener("scroll",function(){var k=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));[].forEach.call(dots.children,function(d,j){d.className=j===k?"on":""})},{passive:true});sh.appendChild(dots);sh.appendChild(el("small","cnt","📷 "+IM.length+" photos · glisse pour voir"))}}
  else{g.appendChild(el("div","ph",(CAT[x.c]||CAT.tel)[0]));sh.appendChild(g)}
  sh.appendChild(el("h3",null,x.n));sh.appendChild(el("div","pr",fmt(x.p)));
