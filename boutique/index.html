@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boutique Bau · iPhone, Fire Stick et accessoires</title>
-<meta name="description" content="iPhone, Fire Stick et accessoires livrés partout au Sénégal. Tu paies à la réception, après avoir vérifié l'appareil.">
+<meta name="description" content="Téléphones authentiques venant du Canada, Fire Stick et accessoires, livrés partout au Sénégal.">
 <meta name="theme-color" content="#1A3E78">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:title" content="Boutique Bau · Bau Univers Electronic">
-<meta property="og:description" content="iPhone, Fire Stick et accessoires livrés partout au Sénégal. Paiement à la réception.">
+<meta property="og:description" content="Téléphones authentiques venant du Canada, livrés partout au Sénégal.">
 <meta property="og:image" content="https://bauunivers.com/apercu.jpg">
 <style>
 :root{--bg:#F4F6FA;--fg:#14213D;--mut:#55627E;--navy:#1A3E78;--org:#EA6F15;--card:#fff;--line:#DCE3EF;--wa:#1FA855}
@@ -24,7 +24,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-appl
 .hero{background:linear-gradient(135deg,#0E2150,#1A3E78);color:#fff;padding:22px 0 26px}
 .hero h1{margin:0 0 6px;font-size:1.7rem;line-height:1.2}
 .hero h1 span{color:#FFB36B}
-.hero p{margin:0;color:#C9D6F2}
+.hero p{margin:0;color:#C9D6F2}.hero p.sl{color:#fff;font-weight:800;font-size:1.05rem}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .trust span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:0 16px 4px;scrollbar-width:none}
@@ -78,8 +78,8 @@ footer a{color:#fff}
 <div class="top"><div class="w"><img src="/logo-s.jpg" alt=""><b>Bau Univers</b><a href="/">📺 IPTV</a></div></div>
 <section class="hero"><div class="w">
 <h1>🛍️ Boutique <span>Bau</span></h1>
-<p>iPhone, Fire Stick et accessoires, choisis avec soin.</p>
-<div class="trust"><span>🚚 Livraison partout au Sénégal</span><span>💵 Tu paies à la réception</span><span>🔍 Tu vérifies avant de payer</span></div>
+<p class="sl">📱 Téléphones authentiques venant du Canada 🇨🇦</p>
+<div class="trust"><span>🚚 Livraison partout au Sénégal</span></div>
 </div></section>
 <main class="w">
 <div class="chips" id="chips"></div>
@@ -93,6 +93,7 @@ var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTK
 var CAT={tel:["📱","Téléphones"],tv:["📺","Fire Stick & box TV"],acc:["🎧","Accessoires"],elm:["🏠","Électroménager"]},ET={neuf:"Neuf",cneuf:"Comme neuf",tbe:"Très bon état",bon:"Bon état"};
 var CC=[["sn","🇸🇳 +221","221","Sénégal"],["fr","🇫🇷 +33","33"],["ca","🇨🇦 +1","1"],["us","🇺🇸 +1","1"],["it","🇮🇹 +39","39"],["es","🇪🇸 +34","34"],["be","🇧🇪 +32","32"],["ch","🇨🇭 +41","41"],["de","🇩🇪 +49","49"],["gb","🇬🇧 +44","44"],["mr","🇲🇷 +222","222"],["ml","🇲🇱 +223","223"],["gn","🇬🇳 +224","224"],["ci","🇨🇮 +225","225"],["gm","🇬🇲 +220","220"],["ma","🇲🇦 +212","212"],["xx","🌍 Autre",""]];
 var A=[],F="all";
+
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function img(x){return /^(https?:|data:)/.test(x)?x:"https://drive.google.com/thumbnail?id="+encodeURIComponent(x)+"&sz=w800"}
@@ -115,7 +116,7 @@ function detail(x){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov
  sh.appendChild(el("h3",null,x.n));sh.appendChild(el("div","pr",fmt(x.p)));
  var t=el("div","tags");[ET[x.et]?"🏷️ "+ET[x.et]:"",x.cap?"💾 "+cap(x.cap):"",x.col?"🎨 "+x.col:"",x.bat?"🔋 Batterie "+x.bat+" %":""].filter(Boolean).forEach(function(s){t.appendChild(el("span",null,s))});sh.appendChild(t);
  if(x.d)sh.appendChild(el("p","desc",x.d));
- var inf=el("div","info");inf.appendChild(el("b",null,x.st==="cmd"?"✈️ Sur commande : arrive en "+(x.dl||"2 à 3 semaines"):x.st==="vendu"?"😕 Déjà vendu":"✅ Disponible maintenant"));inf.appendChild(el("span",null,"🚚 Livraison partout au Sénégal. 💵 Tu paies à la réception, après avoir vérifié l'appareil."));sh.appendChild(inf);
+ var inf=el("div","info");inf.appendChild(el("b",null,x.st==="cmd"?"✈️ Sur commande : arrive en "+(x.dl||"2 à 3 semaines"):x.st==="vendu"?"😕 Déjà vendu":"✅ Disponible maintenant"));inf.appendChild(el("span",null,"🚚 Livraison partout au Sénégal."));sh.appendChild(inf);
  var zone=el("div");sh.appendChild(zone);
  if(x.st==="vendu"){var a=el("a","btn wa","🔔 Préviens-moi quand il revient");a.href=WA+encodeURIComponent("Bonjour Bau 👋 Préviens-moi quand tu auras de nouveau : "+x.n+(x.cap?" "+cap(x.cap):"")+".");a.target="_blank";a.rel="noopener";zone.appendChild(a)}
  else{var b=el("button","btn o","🛒 Commander");b.type="button";b.onclick=function(){order(x,zone)};zone.appendChild(b)}
@@ -135,7 +136,7 @@ function order(x,zone){zone.innerHTML="";var f=el("div","fm");
   if(cc.value!=="sn"&&/^7[05678]\d{7}$/.test(d)){er.textContent="Ce numéro ressemble à un numéro du Sénégal : choisis 🇸🇳 +221.";return}
   if(vil.value.trim().length<2){er.textContent="Écris ta ville de livraison.";return}
   er.textContent="";go.disabled=true;go.textContent="Envoi…";
-  var msg="Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+cap(x.cap):"")+(ET[x.et]?" · "+ET[x.et]:"")+" ("+fmt(x.p)+"). Je m'appelle "+nom.value.trim()+", livraison à "+vil.value.trim()+". Je paie à la réception.";
+  var msg="Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+cap(x.cap):"")+(ET[x.et]?" · "+ET[x.et]:"")+" ("+fmt(x.p)+"). Je m'appelle "+nom.value.trim()+", livraison à "+vil.value.trim()+".";
   var done=function(){zone.innerHTML="";var k=el("div","ok");k.appendChild(el("big",null,"🎉"));k.appendChild(el("b",null,"Commande envoyée !"));k.appendChild(el("p",null,"Bau te contacte sur WhatsApp pour la livraison. Tu peux aussi lui écrire tout de suite :"));zone.appendChild(k);var a=el("a","btn wa","💬 Écrire à Bau sur WhatsApp");a.href=WA+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";zone.appendChild(a)};
   fetch(API,{method:"POST",body:JSON.stringify({action:"bpub",pid:x.id,nom:nom.value.trim(),tel:full,ville:vil.value.trim()})}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok===false){go.disabled=false;go.textContent="✅ Envoyer ma commande";er.textContent=r.msg||"Réessaie.";return}done()}).catch(function(){done()})}}
 fetch(API+"?action=boutique").then(function(r){return r.json()}).then(function(r){A=(r&&r.L)||[];chips();paint()}).catch(function(){$("grid").innerHTML="";$("grid").appendChild(el("p","empty","Pas de connexion. Réessaie dans un instant."))});

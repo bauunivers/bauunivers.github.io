@@ -109,6 +109,7 @@ body.hasnav #app{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 .anav .anb{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;font:inherit;color:#6B7690;padding:4px 0;border-radius:12px;cursor:pointer}
 .anav .anb span{font-size:1.35rem;line-height:1.2}.anav .anb small{font-size:.72rem;font-weight:700}
 .anav .anb.on{color:var(--navy);background:#EEF2FA}.anav .anb.on small{color:var(--org)}
+.ashsl{margin:-4px 0 8px;font-weight:800;color:#17306B}
 .ashtr{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.ashtr span{background:#E8F6EE;color:#14663A;border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:700}
 .ashf{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 0;padding:0 16px 4px;scrollbar-width:none}.ashf::-webkit-scrollbar{display:none}.ashf .achip{flex:0 0 auto;white-space:nowrap}
 .ashg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -415,7 +416,7 @@ function tiles(w,s,R,prem,list){var g=el("div","agrid");list.forEach(function(t)
 function navBar(R){var old=document.querySelector(".anav");if(old)old.remove();var n=el("nav","anav");n.setAttribute("aria-label",L("Menu","Menu"));
  [["home","🏠",L("Accueil","Home")],["tvt","📺","TV"],["shop","🛍️",L("Boutique","Shop")],["aide","💬",L("Aide","Help")]].forEach(function(t){if(t[0]==="shop"&&!(R&&R.bq&&R.bq.length))return;var b=bt("","anb"+(view===t[0]?" on":""),function(){go(t[0])});b.appendChild(el("span",null,t[1]));b.appendChild(el("small",null,t[2]));if(view===t[0])b.setAttribute("aria-current","page");n.appendChild(b)});
  document.body.appendChild(n);document.body.classList.add("hasnav")}
-/* 🛍️ Boutique Bau (clients du Sénégal) : téléphones, Fire Stick et boîtiers TV, accessoires. Livraison partout au Sénégal, paiement à la réception. */
+/* 🛍️ Boutique Bau (clients du Sénégal) : téléphones, Fire Stick et boîtiers TV, accessoires. Livraison partout au Sénégal. */
 var SHC={tel:["📱",L("Téléphones","Phones")],tv:["📺",L("Fire Stick & box TV","Fire Stick & TV box")],acc:["🎧",L("Accessoires","Accessories")],elm:["🏠",L("Électroménager","Home appliances")]};
 var SHE={neuf:[L("Neuf","New"),"n"],cneuf:[L("Comme neuf","Like new"),"c"],tbe:[L("Très bon état","Very good"),"t"],bon:[L("Bon état","Good"),"b"]};
 function shImg(x){return /^(https?:|data:)/.test(x)?x:"https://drive.google.com/thumbnail?id="+encodeURIComponent(x)+"&sz=w800"}
@@ -424,8 +425,8 @@ function shPic(x,big){var ic=(SHC[x.c]||SHC.tel)[0];if(x.img){var im=el("img");i
 function shCap(c){c=String(c||"").trim();return /^\d+$/.test(c)?c+(+c<=4?" To":" Go"):c}
 function shSub(x){return [shCap(x.cap),x.et&&SHE[x.et]?SHE[x.et][0]:"",x.bat?"🔋\u00a0"+x.bat+"\u00a0%":""].filter(Boolean).join(" · ")}
 function shopView(w,s,R){var A=((R&&R.bq)||[]).slice(),f=SHF||"all";
- w.appendChild(el("h2",null,L("🛍️ Boutique Bau","🛍️ Bau Shop")));
- var tr=el("div","ashtr");tr.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal","🚚 Delivery all over Senegal")));tr.appendChild(el("span",null,L("💵 Tu paies à la réception","💵 Pay on delivery")));w.appendChild(tr);
+ w.appendChild(el("h2",null,L("🛍️ Boutique Bau","🛍️ Bau Shop")));w.appendChild(el("p","ashsl",L("📱 Téléphones authentiques venant du Canada 🇨🇦","📱 Authentic phones from Canada 🇨🇦")));
+ var tr=el("div","ashtr");tr.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal","🚚 Delivery all over Senegal")));w.appendChild(tr);
  var fb=el("div","ashf"),g=el("div","ashg");
  [["all",L("Tout","All")]].concat(Object.keys(SHC).map(function(k){return[k,SHC[k][0]+" "+SHC[k][1]]})).forEach(function(o){var c=bt(o[1],"achip"+(o[0]===f?" on":""),function(){f=SHF=o[0];[].forEach.call(fb.children,function(z){z.className="achip"});c.className="achip on";paint()});fb.appendChild(c)});
  w.appendChild(fb);w.appendChild(g);
@@ -440,10 +441,10 @@ function shDetail(x,s){var ov=el("div","ashov"),sh=el("div","ashsh");ov.appendCh
  var ch=el("div","ashch");[x.et&&SHE[x.et]?"🏷️ "+SHE[x.et][0]:"",x.cap?"💾 "+shCap(x.cap):"",x.col?"🎨 "+x.col:"",x.bat?"🔋 "+L("Batterie ","Battery ")+x.bat+" %":""].filter(Boolean).forEach(function(t){ch.appendChild(el("span",null,t))});sh.appendChild(ch);
  if(x.d)sh.appendChild(el("p","am",x.d));
  var inf=el("div","ashin");inf.appendChild(el("b",null,x.st==="cmd"?L("✈️ Sur commande : arrive en ","✈️ To order: arrives in ")+(x.dl||L("2 à 3 semaines","2 to 3 weeks")):x.st==="vendu"?L("😕 Déjà vendu","😕 Already sold"):L("✅ Disponible maintenant","✅ Available now")));
- inf.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal. 💵 Tu paies à la réception, après avoir vérifié l'appareil.","🚚 Delivery all over Senegal. 💵 You pay on delivery, after checking the device.")));sh.appendChild(inf);
+ inf.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal.","🚚 Delivery all over Senegal.")));sh.appendChild(inf);
  if(x.st==="vendu")sh.appendChild(wa("Bonjour Bau 👋 Préviens-moi quand tu auras de nouveau : "+x.n+(x.cap?" "+shCap(x.cap):"")+". Mon identifiant : "+s.id+".",L("🔔 Préviens-moi quand il revient","🔔 Tell me when it's back"),"ab gh"));
- else{var ob=wa("Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+shCap(x.cap):"")+(x.et&&SHE[x.et]?" · "+SHE[x.et][0]:"")+" ("+shFmt(x.p)+"). Mon identifiant : "+s.id+". Je paie à la réception. Ma ville : ",L("🛒 Commander sur WhatsApp","🛒 Order on WhatsApp"),"ab wa");ob.addEventListener("click",function(){try{post({action:"bcmd",id:s.id,pid:x.id}).catch(function(){})}catch(e){}});sh.appendChild(ob)}
- document.body.appendChild(ov)}
+ else{var ob=wa("Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+shCap(x.cap):"")+(x.et&&SHE[x.et]?" · "+SHE[x.et][0]:"")+" ("+shFmt(x.p)+"). Mon identifiant : "+s.id+". Ma ville : ",L("🛒 Commander sur WhatsApp","🛒 Order on WhatsApp"),"ab wa");ob.addEventListener("click",function(){try{post({action:"bcmd",id:s.id,pid:x.id}).catch(function(){})}catch(e){}});sh.appendChild(ob)}
+ (document.getElementById("app")||document.body).appendChild(ov)}
 var PREMV={tel:1,mt:1,par:1};
 function lockSheet(){var ov=el("div","alkov"),sh=el("div","alksh");ov.appendChild(sh);sh.appendChild(el("div","e","👑"));sh.appendChild(el("h3",null,L("Réservé aux abonnés 12 mois","For 12-month subscribers")));sh.appendChild(el("p","am",L("Passe au 12 mois et débloque :","Switch to 12 months and unlock:")));
  var ul=el("ul");[L("🏟️ L'agenda sportif avec les chaînes","🏟️ The sports schedule with channels"),L("📱 Regarder sur ton téléphone","📱 Watch on your phone"),L("🤝 Le parrainage : 12 mois offerts","🤝 Referrals: 12 free months"),L("⚽ Les alertes des gros matchs","⚽ Big match alerts")].forEach(function(t){ul.appendChild(el("li",null,t))});sh.appendChild(ul);
