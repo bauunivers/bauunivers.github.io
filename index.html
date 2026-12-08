@@ -446,7 +446,7 @@ $("f_tel").addEventListener("input",function(){telOk=false;telCheck()});
 $("f_pays").addEventListener("change",function(){var v=this.value,M={"Sénégal":"sn","France":"fr","Canada":"ca","États-Unis":"us"};if(M[v]&&TCC[$("f_cc").value][2]!==v){$("f_cc").value=M[v];telOk=false;telCheck()}});
 fm.addEventListener("submit",function(e){e.preventDefault();
  var o={nom:$("f_nom").value.trim(),tel:$("f_tel").value.trim(),pays:$("f_pays").value,pack:$("f_pack").value,app:$("f_app").value,msg:$("f_msg").value.trim(),src:$("f_src").value,
-  promo:$("f_promo")?$("f_promo").value.trim():"",par:ls("bau_par"),gift:$("f_gift").checked,gnom:$("f_gnom").value.trim(),gtel:$("f_gtel").value.trim(),mac:$("f_mac").value.trim(),key:$("f_key").value.trim(),site:$("f_site").value};
+  promo:$("f_promo")?$("f_promo").value.trim():"",par:ls("bau_par"),gift:$("f_gift").checked,gnom:$("f_gnom").value.trim(),gtel:$("f_gtel").value.trim(),mac:$("f_mac").value.trim(),key:$("f_key").value.trim(),site:$("f_site").value,ft:Date.now()-(window.BAU_FT0||Date.now())};
  o.tel=telFull();if(!telCheck()){$("f_telhint").scrollIntoView({block:"center"});return}
  if(o.nom.length<2){put(res,[msgP("er","Écris ton nom.")]);return}
  if(o.tel.replace(/\D/g,"").length<8){put(res,[msgP("er","Écris ton numéro WhatsApp avec l'indicatif.")]);return}
@@ -547,6 +547,7 @@ var els=[].slice.call(document.querySelectorAll('.rv'));if(!('IntersectionObserv
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 els.forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('pre');io.observe(el)}})})();</script>
 
+<script>document.addEventListener("focusin",function(e){if(!window.BAU_FT0&&e.target&&e.target.closest&&e.target.closest("#commande"))window.BAU_FT0=Date.now()});</script>
 <script>(function(){var st="idle",sp=0,res=null,L=267;function $(i){return document.getElementById(i)}
 function en(){return!!window.BAU_EN}
 function fmt(v){return(v<10?v.toFixed(1):Math.round(v).toString()).replace(".",en()?".":",")}
