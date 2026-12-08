@@ -296,7 +296,7 @@ h2{color:#1A3E78}
 <section class="hero"><div class="w"><div class="hcopy">
 <h1>Ton salon devient <span>un vrai cinéma</span></h1>
 <p class="lead">Plus de 19 000 chaînes TV en direct, du sport, plus de 69 000 films et 25 000 séries sur tous tes écrans. Partout dans le monde, et on t'aide à installer.</p>
-<p id="etat" class="etat" hidden></p><p id="compteur" class="compteur" hidden></p>
+<p id="etat" class="etat" hidden></p><p id="compteur" class="compteur" hidden></p><p id="livebau" class="livebau" hidden></p>
 <div class="hb"><a class="cta org" href="#forfaits">Voir les forfaits</a></div>
 <div class="stats"><div><b>+19 000</b><span>chaînes TV</span></div><div><b>+69 000</b><span>films</span></div><div><b>+25 000</b><span>séries</span></div></div>
 <a class="hlink" href="/espace/">Déjà client ? Mon espace →</a><a class="hlink" href="#espace" data-opendp>🛠️ Ça ne marche pas ?</a>
@@ -654,4 +654,6 @@ function set(v){on=v;window.BAU_EN=v;document.documentElement.lang=v?"en":"fr";w
 var b=document.getElementById("langBtn");if(b)b.addEventListener("click",function(){set(!on)});
 var s="fr";try{s=localStorage.getItem("bau_lang")||"fr"}catch(e){}walk(document.body);if(s==="en")set(true);
 })();</script>
+<style>.livebau{display:inline-flex;align-items:center;gap:8px;background:rgba(31,168,85,.14);border:1px solid rgba(31,168,85,.4);color:inherit;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem;margin:4px 0 0}.livebau i{width:9px;height:9px;border-radius:50%;background:#1FA855;animation:lbp 1.4s infinite}@keyframes lbp{50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.livebau i{animation:none}}</style>
+<script>/* 🌐 19 · Bau en direct : nombre de personnes qui regardent (aucun nom) */(function(){var e=document.getElementById("livebau");if(!e)return;function go(){fetch("https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec?action=live",{cache:"no-store"}).then(function(r){return r.json()}).then(function(o){if(!o||!o.ok||!o.n||o.up===false){e.hidden=true;return}var en=document.documentElement.lang==="en";e.innerHTML="<i></i>"+(en?o.n+" people watching right now":o.n+" personnes regardent en ce moment");e.hidden=false}).catch(function(){})}go();setInterval(go,300000)})();</script>
 </body></html>
