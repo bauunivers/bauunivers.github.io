@@ -305,7 +305,7 @@ h2{color:#1A3E78}
 </div></section>
 <main>
 <section class="w sec" id="forfaits"><h2 class="ct">Choisis ton forfait</h2><p class="sub ct">Pas de renouvellement automatique : tu renouvelles seulement si tu veux.</p><div class="plans"><article class="plan rv"><span class="ptag">Pour essayer</span><h3>3 mois</h3><p class="pprice">Évasion</p><ul><li>+19 000 chaînes TV en direct</li><li>1 appareil</li><li>Installation guidée</li><li>Assistance WhatsApp</li><li>📲 Espace client</li></ul><a class="cta" href="#commande" data-pack="3 mois · Évasion">S'abonner</a></article><article class="plan rv"><span class="ptag">Plus de contenu</span><h3>6 mois</h3><p class="pprice">Confort</p><ul><li>+19 000 chaînes TV en direct</li><li>+69 000 films à la demande</li><li>1 appareil</li><li>Installation guidée</li><li>Assistance WhatsApp</li><li>📲 Espace client</li></ul><a class="cta" href="#commande" data-pack="6 mois · Confort">S'abonner</a></article><article class="plan hot rv"><span class="ptag">⭐ Le plus choisi</span><h3>12 mois</h3><p class="pprice">Premium 👑</p><ul><li>+19 000 chaînes TV en direct</li><li>+69 000 films</li><li>+25 000 séries</li><li>1 appareil</li><li>Installation guidée</li><li>Assistance prioritaire</li><li><b>👑 Espace client Premium</b> : agenda sportif, regarder sur ton téléphone, parrainage</li></ul><a class="cta" href="#commande" data-pack="12 mois · Premium 👑">S'abonner</a></article></div></section><section class="w" id="boutiquebau" style="margin-top:-8px;margin-bottom:28px" hidden><a class="bqt" href="/boutique/"><div class="bqh"><b>🛍️ Nouveau : la Boutique Bau</b><span>iPhone, Fire Stick et accessoires · 🚚 livrés partout au Sénégal · 💵 tu paies à la réception</span></div><div class="bqi" id="bqi"></div><span class="bqb">Voir la boutique →</span></a></section>
-<section class="w sec"><h2 class="ct">Pourquoi choisir Bau Univers ?</h2><p class="sub ct">Un service simple, suivi par une vraie personne.</p><div class="feats"><div class="feat rv"><span class="ic">⚽</span><h3>Le sport en direct</h3><p>Football, lutte, basket… sur grand écran.</p></div><div class="feat rv"><span class="ic">🎬</span><h3>Films et séries</h3><p>Plus de 69 000 films et 25 000 séries à regarder quand tu veux.</p></div><div class="feat rv"><span class="ic">📺</span><h3>Tous tes écrans</h3><p>Smart TV, box Android, Fire Stick, téléphone, tablette.</p></div><div class="feat rv"><span class="ic">🌍</span><h3>Partout dans le monde</h3><p>Sénégal, France, Canada, États-Unis… tout se fait par WhatsApp.</p></div><div class="feat rv"><span class="ic">🛠️</span><h3>Installation guidée</h3><p>On t'aide pas à pas jusqu'à ce que ça marche.</p></div><div class="feat rv"><span class="ic">💬</span><h3>Un vrai contact</h3><p>Tu parles à Bau directement, pas à un robot.</p></div></div></section>
+
 <section class="darkband"><div class="w sec"><h2 class="ct">Compatible avec tes appareils</h2><p class="sub ct">Une seule application à installer, on te guide.</p><div class="devs"><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h32v20H8z M20 38h8"/></svg><span>Smart TV</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20h28v10H10z M16 25h2 M22 25h10"/></svg><span>Box Android</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 10h12v28H18z M24 16v2"/></svg><span>Fire Stick</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v36H17z M22 38h4"/></svg><span>Téléphone</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28v32H10z M22 36h4"/></svg><span>Tablette</span></div><div class="dev rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h28v18H10z M6 34h36"/></svg><span>Ordinateur</span></div></div></div></section>
 <section class="w sec" id="vitesse" data-noi18n><div class="spc"><h3 id="spT"></h3><p id="spS"></p>
 <div class="spg" id="spG" hidden><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="#E8ECF4" stroke-width="16" stroke-linecap="round"/><path id="spArc" d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="#EA6F15" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div class="spv"><span id="spV">0</span> <small>Mb/s</small></div></div>
@@ -558,19 +558,24 @@ function draw(){if(!$("vitesse"))return;var E=en();
  $("spS").hidden=st==="done";
  $("spG").hidden=st==="idle"||st==="err";
  var b=$("spB");b.disabled=st==="run";b.className="spgo"+(st==="done"?" gh":"");b.textContent=st==="run"?(E?"Testing…":"Test en cours…"):st==="done"||st==="err"?(E?"↻ Test again":"↻ Refaire le test"):(E?"▶ Test my connection":"▶ Tester ma connexion");
- $("spN").textContent=st==="idle"?(E?"Uses about 5 MB of data":"Utilise environ 5 Mo de données"):st==="done"?(E?"Estimate measured from this phone or tablet.":"Estimation mesurée depuis cet appareil."):"";
+ $("spN").textContent=st==="idle"?(E?"Uses up to 12 MB of data":"Utilise jusqu'à 12 Mo de données"):st==="done"?(E?"Estimate measured from this phone or tablet.":"Estimation mesurée depuis cet appareil."):"";
  var r=$("spR");if(st==="done"&&res!=null){var l=lvl(res);r.className="spr "+l[0];r.innerHTML="";r.appendChild(document.createTextNode(l[1]));var s=document.createElement("span");s.textContent=l[2];r.appendChild(s);r.hidden=false}else r.hidden=true;
  $("spA").hidden=st!=="done";$("spC").textContent=E?"🛒 Order":"🛒 Commander";
  if(st==="run"||st==="done")gauge(st==="done"?res:sp)}
 function run(){if(st==="run")return;st="run";sp=0;res=null;draw();
- var url="apercu.jpg",t0=performance.now(),warm=t0+700,b0=0,bytes=0,stop=false,MAX=6e6,DUR=8000,act=0,errs=0;
+ var url="vitesse.bin",t0=performance.now(),bytes=0,stop=false,MAX=1.2e7,DUR=8000,WARM=1500,act=0,errs=0,smp=[],lb=0,lt=t0,ws=null;
  function now(){return performance.now()}
- function upd(){var t=now();if(t>warm){var dt=(t-warm)/1000;if(dt>0)sp=((bytes-b0)*8/dt)/1e6}else b0=bytes;gauge(sp)}
- var tick=setInterval(upd,200);
- function done(){if(act>0)return;clearInterval(tick);upd();if(bytes<5e4){st="err";draw();return}res=sp;st="done";draw()}
- function one(){if(stop||now()-t0>DUR||bytes>MAX){stop=true;act--;done();return}
-  fetch(url+"?t="+Date.now()+Math.random(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){bytes+=a.byteLength;if(now()<=warm)b0=bytes;one()}).catch(function(){errs++;if(errs>6)stop=true;one()})}
- for(var i=0;i<6;i++){act++;one()}}
+ function upd(){var t=now(),dt=(t-lt)/1000;if(dt<=0)return;var r=((bytes-lb)*8/dt)/1e6;lb=bytes;lt=t;if(t-t0>WARM){if(ws==null)ws=[t,bytes];smp.push(r)}var m=med();if(m!=null)sp=m;else sp=r;gauge(sp)}
+ function med(){if(smp.length<3)return null;var a=smp.slice().sort(function(x,y){return x-y});var k=Math.floor(a.length/2);return a.length%2?a[k]:(a[k-1]+a[k])/2}
+ var tick=setInterval(upd,250);
+ function done(){if(act>0)return;clearInterval(tick);upd();if(bytes<2e5){st="err";draw();return}
+  var m=med(),t=now(),avg=ws&&t-ws[0]>300?((bytes-ws[1])*8/((t-ws[0])/1000))/1e6:(bytes*8/((t-t0)/1000))/1e6;
+  var v=m!=null?(m+avg)/2:avg;res=v<10?Math.round(v*2)/2:v<30?Math.round(v):Math.round(v/5)*5;st="done";draw()}
+ function end(){act--;done()}
+ function one(){if(stop||now()-t0>DUR||bytes>MAX){stop=true;end();return}
+  fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;if(!r.body||!r.body.getReader)return r.arrayBuffer().then(function(a){bytes+=a.byteLength;one()});var rd=r.body.getReader();
+   function pump(){return rd.read().then(function(x){if(x.done){one();return}bytes+=x.value.byteLength;if(stop||now()-t0>DUR||bytes>MAX){try{rd.cancel()}catch(e){}stop=true;end();return}return pump()})}return pump()}).catch(function(){errs++;if(errs>6)stop=true;one()})}
+ for(var i=0;i<4;i++){act++;one()}}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#spB")){run();return}if(e.target.closest&&e.target.closest("#langBtn"))setTimeout(draw,0)});
 draw()})();</script>
 <script>(function(){
