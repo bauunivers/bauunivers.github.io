@@ -403,7 +403,7 @@ function navBar(R){var old=document.querySelector(".anav");if(old)old.remove();v
  [["home","🏠",L("Accueil","Home")],["tvt","📺","TV"],["shop","🛍️",L("Boutique","Shop")],["aide","💬",L("Aide","Help")]].forEach(function(t){if(t[0]==="shop"&&!(R&&R.bq&&R.bq.length))return;var b=bt("","anb"+(view===t[0]?" on":""),function(){go(t[0])});b.appendChild(el("span",null,t[1]));b.appendChild(el("small",null,t[2]));if(view===t[0])b.setAttribute("aria-current","page");n.appendChild(b)});
  document.body.appendChild(n);document.body.classList.add("hasnav")}
 /* 🛍️ Boutique Bau (clients du Sénégal) : téléphones, Fire Stick et boîtiers TV, accessoires. Livraison partout au Sénégal, paiement à la réception. */
-var SHC={tel:["📱",L("Téléphones","Phones")],tv:["📺",L("Fire Stick & box TV","Fire Stick & TV box")],acc:["🎧",L("Accessoires","Accessories")]};
+var SHC={tel:["📱",L("Téléphones","Phones")],tv:["📺",L("Fire Stick & box TV","Fire Stick & TV box")],acc:["🎧",L("Accessoires","Accessories")],elm:["🏠",L("Électroménager","Home appliances")]};
 var SHE={neuf:[L("Neuf","New"),"n"],cneuf:[L("Comme neuf","Like new"),"c"],tbe:[L("Très bon état","Very good"),"t"],bon:[L("Bon état","Good"),"b"]};
 function shImg(x){return /^(https?:|data:)/.test(x)?x:"https://drive.google.com/thumbnail?id="+encodeURIComponent(x)+"&sz=w800"}
 function shFmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")+" FCFA"}
@@ -414,9 +414,9 @@ function shopView(w,s,R){var A=((R&&R.bq)||[]).slice(),f=SHF||"all";
  w.appendChild(el("h2",null,L("🛍️ Boutique Bau","🛍️ Bau Shop")));
  var tr=el("div","ashtr");tr.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal","🚚 Delivery all over Senegal")));tr.appendChild(el("span",null,L("💵 Tu paies à la réception","💵 Pay on delivery")));w.appendChild(tr);
  var fb=el("div","ashf"),g=el("div","ashg");
- [["all",L("Tout","All")]].concat(Object.keys(SHC).filter(function(k){return A.some(function(x){return x.c===k})}).map(function(k){return[k,SHC[k][0]+" "+SHC[k][1]]})).forEach(function(o){var c=bt(o[1],"achip"+(o[0]===f?" on":""),function(){f=SHF=o[0];[].forEach.call(fb.children,function(z){z.className="achip"});c.className="achip on";paint()});fb.appendChild(c)});
+ [["all",L("Tout","All")]].concat(Object.keys(SHC).map(function(k){return[k,SHC[k][0]+" "+SHC[k][1]]})).forEach(function(o){var c=bt(o[1],"achip"+(o[0]===f?" on":""),function(){f=SHF=o[0];[].forEach.call(fb.children,function(z){z.className="achip"});c.className="achip on";paint()});fb.appendChild(c)});
  w.appendChild(fb);w.appendChild(g);
- function paint(){g.innerHTML="";A.filter(function(x){return f==="all"||x.c===f}).sort(function(a,b){return(a.st==="vendu")-(b.st==="vendu")}).forEach(function(x){var c=bt("","ashp"+(x.st==="vendu"?" sold":""),function(){shDetail(x,s)});c.appendChild(shPic(x));
+ function paint(){g.innerHTML="";if(f!=="all"&&!A.some(function(x){return x.c===f})){var em=el("p","asm",SHC[f][0]+" "+L("Bientôt disponible. Pour une demande précise, écris à Bau sur WhatsApp.","Coming soon. For a specific request, message Bau on WhatsApp."));em.style.gridColumn="1/-1";em.style.textAlign="center";em.style.padding="24px 8px";g.appendChild(em);return}A.filter(function(x){return f==="all"||x.c===f}).sort(function(a,b){return(a.st==="vendu")-(b.st==="vendu")}).forEach(function(x){var c=bt("","ashp"+(x.st==="vendu"?" sold":""),function(){shDetail(x,s)});c.appendChild(shPic(x));
   if(x.st==="cmd")c.appendChild(el("em","ashst c",L("✈️ Sur commande","✈️ To order")));else if(x.st==="vendu")c.appendChild(el("em","ashst v",L("Vendu","Sold")));else c.appendChild(el("em","ashst d",L("✅ Disponible","✅ In stock")));
   var bd=el("div","ashb");bd.appendChild(el("b",null,x.n));var sb=shSub(x);if(sb)bd.appendChild(el("small",null,sb));bd.appendChild(el("div","ashpr",shFmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
  paint()}

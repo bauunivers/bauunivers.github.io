@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-appl
 .st{position:absolute;top:8px;left:8px;background:#fff;border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800}
 .st.d{color:#14663A}.st.c{color:#1A3E78}.st.v{color:#fff;background:#8A94A8}
 .card.sold{opacity:.6;filter:grayscale(.8)}
-.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 10px}
 .iptv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 28px;display:flex;gap:14px;align-items:center}
 .iptv big{font-size:2rem}.iptv p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
 .iptv a{flex:none;background:var(--org);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:10px 14px}
@@ -90,7 +90,7 @@ footer a{color:#fff}
 <script>
 (function(){
 var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec",WA="https://wa.me/221777946997?text=";
-var CAT={tel:["📱","Téléphones"],tv:["📺","Fire Stick & box TV"],acc:["🎧","Accessoires"]},ET={neuf:"Neuf",cneuf:"Comme neuf",tbe:"Très bon état",bon:"Bon état"};
+var CAT={tel:["📱","Téléphones"],tv:["📺","Fire Stick & box TV"],acc:["🎧","Accessoires"],elm:["🏠","Électroménager"]},ET={neuf:"Neuf",cneuf:"Comme neuf",tbe:"Très bon état",bon:"Bon état"};
 var CC=[["sn","🇸🇳 +221","221","Sénégal"],["fr","🇫🇷 +33","33"],["ca","🇨🇦 +1","1"],["us","🇺🇸 +1","1"],["it","🇮🇹 +39","39"],["es","🇪🇸 +34","34"],["be","🇧🇪 +32","32"],["ch","🇨🇭 +41","41"],["de","🇩🇪 +49","49"],["gb","🇬🇧 +44","44"],["mr","🇲🇷 +222","222"],["ml","🇲🇱 +223","223"],["gn","🇬🇳 +224","224"],["ci","🇨🇮 +225","225"],["gm","🇬🇲 +220","220"],["ma","🇲🇦 +212","212"],["xx","🌍 Autre",""]];
 var A=[],F="all";
 function $(i){return document.getElementById(i)}
@@ -100,9 +100,9 @@ function fmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?
 function cap(c){c=String(c||"").trim();return /^\d+$/.test(c)?c+(+c<=4?" To":" Go"):c}
 function sub(x){return [cap(x.cap),ET[x.et]||"",x.bat?"🔋 "+x.bat+" %":""].filter(Boolean).join(" · ")}
 function pic(x,cls){var ic=(CAT[x.c]||CAT.tel)[0];if(x.img){var i=el("img");i.loading="lazy";i.alt=x.n;i.src=img(x.img);i.onerror=function(){var p=el("div","ph",ic);if(i.parentNode)i.parentNode.replaceChild(p,i)};return i}return el("div","ph",ic)}
-function chips(){var c=$("chips");c.innerHTML="";[["all","Tout"]].concat(Object.keys(CAT).filter(function(k){return A.some(function(x){return x.c===k})}).map(function(k){return[k,CAT[k][0]+" "+CAT[k][1]]})).forEach(function(o){var b=el("button","chip"+(F===o[0]?" on":""),o[1]);b.type="button";b.onclick=function(){F=o[0];chips();paint()};c.appendChild(b)})}
+function chips(){var c=$("chips");c.innerHTML="";[["all","Tout"]].concat(Object.keys(CAT).map(function(k){return[k,CAT[k][0]+" "+CAT[k][1]]})).forEach(function(o){var b=el("button","chip"+(F===o[0]?" on":""),o[1]);b.type="button";b.onclick=function(){F=o[0];chips();paint()};c.appendChild(b)})}
 function paint(){var g=$("grid");g.innerHTML="";var L=A.filter(function(x){return F==="all"||x.c===F}).sort(function(a,b){return(a.st==="vendu")-(b.st==="vendu")});
- if(!L.length){g.appendChild(el("p","empty","Les produits arrivent bientôt. Reviens vite ou écris à Bau sur WhatsApp !"));return}
+ if(!L.length){g.appendChild(el("p","empty",F!=="all"&&CAT[F]?CAT[F][0]+" Bientôt disponible. Pour une demande précise, écris à Bau sur WhatsApp.":"Les produits arrivent bientôt. Reviens vite ou écris à Bau sur WhatsApp !"));return}
  L.forEach(function(x){var c=el("button","card"+(x.st==="vendu"?" sold":""));c.type="button";c.onclick=function(){detail(x)};c.appendChild(pic(x));
   c.appendChild(el("em","st "+(x.st==="cmd"?"c":x.st==="vendu"?"v":"d"),x.st==="cmd"?"✈️ Sur commande":x.st==="vendu"?"Vendu":"✅ Disponible"));
   var bd=el("div","bd");bd.appendChild(el("b",null,x.n));var s=sub(x);if(s)bd.appendChild(el("small",null,s));bd.appendChild(el("div","pr",fmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
