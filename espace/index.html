@@ -586,7 +586,6 @@ function shopView(w,s,R){var A=((R&&R.bq)||[]).slice(),f=SHF||"all",ME=myPhone()
   B.sort(function(a,b){var v=(a.st==="vendu")-(b.st==="vendu");if(v)return v;if(SHO==="pa")return(a.p||0)-(b.p||0);if(SHO==="pd")return(b.p||0)-(a.p||0);if(SHO==="new")return idx[a.id]-idx[b.id];if(SHO==="bat")return(Number(b.bat)||0)-(Number(a.bat)||0);var sa={dispo:0,cmd:1},d2=(sa[a.st]||0)-(sa[b.st]||0);return d2||idx[a.id]-idx[b.id]}).forEach(function(x){var c=bt("","ashp"+(x.st==="vendu"?" sold":""),function(){shDetail(x,s,R)});c.appendChild(shPic(x));
   if(x.st==="cmd")c.appendChild(el("em","ashst c",L("✈️ Sur commande","✈️ To order")));else if(x.st==="vendu")c.appendChild(el("em","ashst v",L("Vendu","Sold")));else c.appendChild(el("em","ashst d",L("✅ Disponible","✅ In stock")));
   if(newIds.indexOf(x.id)>=0&&x.st!=="vendu")c.appendChild(el("em","ashnew",L("🆕 Nouveau","🆕 New")));
-  else if(ME&&ME.g&&x.c==="tel"&&x.st!=="vendu"&&phGen(x.n)>ME.g+0.05)c.appendChild(el("em","ashup",L("⬆️ Mieux que le tien","⬆️ Better than yours")));
   var bd=el("div","ashb");bd.appendChild(el("b",null,x.n));var sb=shSub(x);if(sb)bd.appendChild(el("small",null,sb));bd.appendChild(el("div","ashpr",shFmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
  paint()}
 /* ===================== v57 : ⚽ 449 + 448 · ton équipe : place au classement et prochains matchs, sur l'Accueil ===================== */
@@ -615,7 +614,7 @@ function shDetail(x,s,R){try{bvue(s,x)}catch(e){}var ov=el("div","ashov"),sh=el(
  var ch=el("div","ashch");[x.et&&SHE[x.et]?"🏷️ "+SHE[x.et][0]:"",x.cap?"💾 "+shCap(x.cap):"",x.col?"🎨 "+x.col:"",x.bat?"🔋 "+L("Batterie ","Battery ")+x.bat+" %":""].filter(Boolean).forEach(function(t){ch.appendChild(el("span",null,t))});sh.appendChild(ch);
  if(x.d)sh.appendChild(el("p","am",x.d));
  if(x.ft){var ft=el("div","ashft");ft.appendChild(el("b",null,L("📋 Fiche technique","📋 Specs")));String(x.ft).split(/\s*[·\n]\s*/).filter(Boolean).forEach(function(l){ft.appendChild(el("div",null,"• "+l))});sh.appendChild(ft)}
- (function(){var ME=myPhone(),g=phGen(x.n);if(ME&&ME.g&&g&&x.c==="tel"&&g>ME.g+0.05)sh.appendChild(el("p","ashme",L("⬆️ Plus récent que ton ","⬆️ Newer than your ")+ME.n+L(" : appareil photo, batterie et vitesse en mieux."," : better camera, battery and speed.")))})();
+
  var inf=el("div","ashin");inf.appendChild(el("b",null,x.st==="cmd"?L("✈️ Sur commande : arrive en ","✈️ To order: arrives in ")+(x.dl||L("2 à 3 semaines","2 to 3 weeks")):x.st==="vendu"?L("😕 Déjà vendu","😕 Already sold"):L("✅ Disponible maintenant","✅ Available now")));
  inf.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal.","🚚 Delivery all over Senegal.")));sh.appendChild(inf);
  if(x.st==="vendu")sh.appendChild(wa("Bonjour Bau 👋 Préviens-moi quand tu auras de nouveau : "+x.n+(x.cap?" "+shCap(x.cap):"")+". Mon identifiant : "+s.id+".",L("🔔 Préviens-moi quand il revient","🔔 Tell me when it's back"),"ab gh"));
