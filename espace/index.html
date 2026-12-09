@@ -77,7 +77,7 @@
 #app .apg span.on{background:var(--org);color:#fff}
 #app .apgt{text-align:center;font-weight:900;font-size:1.3rem;color:var(--navy)}
 #app .amday{font-weight:800;color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
-#app .alive{display:inline-block;background:#E5322D;color:#fff;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;margin:2px 0}
+#app .alive{display:inline-block;background:#E5322D;color:#fff;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px;margin:2px 0}#app .alive.afin{background:#55627E}
 #app .amh{width:62px;font-size:1rem}
 #app .adev{background:#EEF2FA;border-radius:10px;padding:11px;font-weight:800;margin-bottom:8px}
 #app textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
@@ -317,10 +317,17 @@ function progList(box,M){var now=Date.now(),Lc=E()?"en-GB":"fr-FR";
  if(!arr.length){box.appendChild(el("p","am",L("Pas de match au programme pour l'instant. Reviens bientôt !","No matches scheduled right now. Check back soon!")));return}
  var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}box.appendChild(el("p","asm",L("Heures affichées pour : ","Times shown for: ")+(tz.split("/").pop().replace(/_/g," ")||L("ton pays","your country"))));
  var cs=[];arr.forEach(function(o){var k=String(o.x.c||"").split(" · ")[0].trim();if(k&&cs.indexOf(k)<0)cs.push(k)});var F="",chips=el("div","achips"),list=el("div");
- function paint(f){F=f;[].forEach.call(chips.children,function(b){b.className="achip"+(b.getAttribute("data-k")===f?" on":"")});list.innerHTML="";var last="";
+ function paint(f){F=f;SCO=[];[].forEach.call(chips.children,function(b){b.className="achip"+(b.getAttribute("data-k")===f?" on":"")});list.innerHTML="";var last="";
   arr.filter(function(o){return!F||String(o.x.c||"").split(" · ")[0].trim()===F}).slice(0,50).forEach(function(o){var dt=new Date(o.t),dk=dt.toLocaleDateString(Lc,{weekday:"long",day:"numeric",month:"long"});if(dk!==last){last=dk;list.appendChild(el("div","amday",dk))}
-   var c=el("div","amt"),live=now>=o.t&&now<o.t+2*36e5;c.appendChild(el("div","amh",o.x.h?dt.toLocaleTimeString(Lc,{hour:"2-digit",minute:"2-digit"}):"—"));var t=el("div");t.appendChild(el("b",null,o.x.m));if(live&&o.x.h)t.appendChild(el("span","alive","● "+L("EN DIRECT","LIVE")));if(o.x.c)t.appendChild(el("small",null,o.x.c));if(o.x.ch)t.appendChild(el("small","ach","📺 "+o.x.ch));c.appendChild(t);list.appendChild(c)})}
- if(cs.length>1)[""].concat(cs).forEach(function(k){var b=bt(k||L("Tout","All"),"achip",function(){paint(k)});b.setAttribute("data-k",k);chips.appendChild(b)});box.appendChild(chips);box.appendChild(list);paint("")}
+   var c=el("div","amt"),live=now>=o.t&&now<o.t+2*36e5;c.appendChild(el("div","amh",o.x.h?dt.toLocaleTimeString(Lc,{hour:"2-digit",minute:"2-digit"}):"—"));var t=el("div");t.appendChild(el("b",null,o.x.m));var sp=null;if(live&&o.x.h){sp=el("span","alive","● "+L("EN DIRECT","LIVE"));t.appendChild(sp)}else if(now>o.t&&o.x.h){sp=el("span","alive");sp.hidden=true;t.appendChild(sp)}if(sp)SCO.push({x:o.x,t:o.t,e:sp});if(o.x.c)t.appendChild(el("small",null,o.x.c));if(o.x.ch)t.appendChild(el("small","ach","📺 "+o.x.ch));c.appendChild(t);list.appendChild(c)})}
+ if(cs.length>1)[""].concat(cs).forEach(function(k){var b=bt(k||L("Tout","All"),"achip",function(){paint(k)});b.setAttribute("data-k",k);chips.appendChild(b)});box.appendChild(chips);box.appendChild(list);paint("");scoPaint();if(LT)clearInterval(LT);LT=setInterval(function(){if(view!=="mt"||MT!=="prog"||!list.isConnected){clearInterval(LT);LT=null;return}FDP=null;scoPaint()},60000)}
+/* ⚽ Score en direct dans le programme : on retrouve le match dans les données foot (mêmes équipes, même heure) */
+var SCO=[];
+function scoFind(x,t,D){var n=nrm(x.m),best=null;((D&&D.m)||[]).forEach(function(m){if(Math.abs(m.t-t)>3*36e5)return;var wh=wds(m.hn+" "+m.h),wa=wds(m.an+" "+m.a);if(wh.some(function(w){return n.indexOf(w)>=0})&&wa.some(function(w){return n.indexOf(w)>=0}))best=m});return best}
+function scoPaint(){footd().then(function(D){if(!D||!D.ok)return;SCO.forEach(function(o){var m=scoFind(o.x,o.t,D);if(!m||m.sh==null)return;var e=o.e;e.hidden=false;
+ if(m.s==="L"){e.className="alive";e.textContent="● "+m.sh+" – "+m.sa}
+ else if(m.s==="P"){e.className="alive";e.textContent="⏸ "+L("Mi-temps","Half-time")+" "+m.sh+" – "+m.sa}
+ else if(m.s==="F"){e.className="alive afin";e.textContent="✓ "+L("Terminé","Full time")+" "+m.sh+" – "+m.sa}})})}
 function mRow(m,M,showYt){var c=el("div","amt"+(m.s==="L"||m.s==="P"?" lv":"")),now=Date.now();
  c.appendChild(el("div","amh",m.s==="F"?L("Fin","FT"):m.s==="L"?"● "+L("Direct","Live"):m.s==="P"?L("Mi-t.","HT"):m.s==="X"?L("Reporté","Post."):tloc(m.t,{hour:"2-digit",minute:"2-digit"})));
  var t=el("div"),sc=m.sh==null?" – ":" "+m.sh+" – "+m.sa+" ";t.appendChild(teamLine(m,sc));t.appendChild(el("small",null,tloc(m.t,{weekday:"short",day:"numeric",month:"short"})));
