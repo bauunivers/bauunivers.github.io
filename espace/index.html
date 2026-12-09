@@ -797,7 +797,7 @@ function draw(){setTimeout(noteTop,0);root.innerHTML="";try{var onv=document.que
   root.appendChild(w);navBar(R);return}
  /* 🧭 Onglets du bas : 📺 TV · 🛍️ Boutique · 💬 Aide */
  if(view==="tvt"||view==="aide"||view==="shop"){if(view==="shop"&&!(R.bq&&R.bq.length)){view="home";draw();return}TAB=view;root.appendChild(top(back));var w=el("div","ain"),prem=isPrem(s);
-  if(view==="tvt"){w.appendChild(el("h2",null,L("📺 TV","📺 TV")));tvCard(w);pronoCard(w);fanCard(w,R);if(prem)soirCard(w,s);
+  if(view==="tvt"){w.appendChild(el("h2",null,L("📺 TV","📺 TV")));tvCard(w);fanCard(w,R);if(prem)soirCard(w,s);
    tiles(w,s,R,prem,[["🏆","CAN 2027","can"],["🏟️",L("Agenda sportif","Sports schedule"),"mt"],["📱",L("Regarder sur mon téléphone","Watch on my phone"),"tel",1],["🧭",L("Installer sur un appareil","Set up a device"),"ig"]])}
   if(view==="aide"){w.appendChild(el("h2",null,L("💬 Aide","💬 Help")));w.appendChild(el("p","asm",L("Un souci ? Pose ta question à l'Assistance, ou fais le dépannage : la plupart des problèmes se règlent en 1 minute.","A problem? Ask Support, or run the troubleshooter: most issues are fixed in 1 minute.")));
    tiles(w,s,R,prem,[["💬",L("Assistance","Support"),"bot",1],["🛠️",L("Dépannage","Troubleshooting"),"dp"],["⭐",L("Donner mon avis","Leave a review"),"av"]]);
