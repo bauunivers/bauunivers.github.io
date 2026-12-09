@@ -16,6 +16,6 @@
 (function(){var q=new URLSearchParams(location.search).get("u")||"",ok=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(q);
 var t=document.getElementById("t"),o=document.getElementById("o");
 if(!ok){t.textContent="Ouvre cette page depuis ta gestion : Plus → 📱 Gestion en plein écran.";return}
-o.href=q;o.hidden=false;t.textContent="Ouverture de ta gestion…";location.replace(q)})();
+var go=new URLSearchParams(location.search).get("go")||"";if(!/^[a-z0-9]{1,12}$/.test(go))go="";if(go)q+="?go="+go;o.href=q;o.hidden=false;t.textContent="Ouverture de ta gestion…";location.replace(q)})();
 </script>
 </body></html>

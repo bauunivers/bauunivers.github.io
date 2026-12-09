@@ -511,6 +511,22 @@ function botView(w,s,R){
    post({action:"question",id:s.id,q:q}).catch(function(){});
    return{b:1,t:L("Je ne connais pas encore la réponse 🤔 J'ai transmis ta question à Bau : tu recevras sa réponse en notification. Si c'est urgent, écris-lui 👇","I don't know the answer yet 🤔 I've sent your question to Bau: you'll get his answer as a notification. If it's urgent, message him 👇"),a:[[L("💬 Écrire à Bau","💬 Message Bau"),function(){window.open(WA+encodeURIComponent("Bonjour Bau 👋 ("+s.id+") "+q),"_blank")}]]}})}}
 function annv(s){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(s&&s.dep||""));if(!m)return null;var t=new Date(),n=t.getFullYear()-(+m[3]);if(t.getMonth()+1<+m[2]||(t.getMonth()+1===+m[2]&&t.getDate()<+m[1]))n--;if(n<1)return null;var an=new Date(t.getFullYear(),+m[2]-1,+m[1]),dd=Math.round((t-an)/864e5);return{n:n,today:dd>=0&&dd<=3}}
+/* 🔔 Notifications : le texte arrive dans le lien de la notification, on l'affiche en haut de la page ouverte */
+var NOTE=null,ALG=false;
+function alGet(){try{var a=JSON.parse(localStorage.getItem("bau_al")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function alSave(v){try{ALG=v==="al";var Q=new URLSearchParams(location.search),n=Q.get("n");if(!n)return;n=String(n).slice(0,400);var a=alGet();if(!(a.length&&a[0].x===n&&Date.now()-a[0].t<6e4)){a.unshift({t:Date.now(),x:n});try{localStorage.setItem("bau_al",JSON.stringify(a.slice(0,30)))}catch(e){}}
+ if(v!=="al")NOTE={x:n,v:null};Q.delete("n");try{history.replaceState(null,"",location.pathname+(Q.toString()?"?"+Q.toString():""))}catch(e){}}catch(e){}}
+function noteTop(){if(!NOTE)return;if(NOTE.v===null)NOTE.v=view;if(view!==NOTE.v||view==="login"||view==="al"){if(view!=="login")NOTE=null;return}
+ var w=root.querySelector(".ain");if(!w||w.querySelector(".anote"))return;var x=String(NOTE.x).split("\n"),c=el("div","acard anote");c.style.cssText="border:2px solid #EA6F15;position:relative";
+ var cl=bt("✕","",function(){NOTE=null;c.remove()});cl.setAttribute("aria-label",L("Fermer","Close"));cl.style.cssText="position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#F4F6FA;font-size:16px";c.appendChild(cl);
+ c.appendChild(el("small",null,"🔔 "+L("Notification","Notification")));var b=el("b",null,x[0]);b.style.cssText="display:block;margin:4px 40px 2px 0;font-size:17px";c.appendChild(b);if(x.length>1)c.appendChild(el("p","am",x.slice(1).join(" ")));
+ var lk=bt(L("Toutes mes notifications","All my notifications")+" →","",function(){NOTE=null;go("al")});lk.style.cssText="border:0;background:none;color:#1A3E78;font-weight:700;padding:6px 0;font-size:15px";c.appendChild(lk);
+ w.insertBefore(c,w.children[1]||null)}
+function alView(w){w.appendChild(el("h2",null,"🔔 "+(ALG?L("Mes alertes","My alerts"):L("Mes notifications","My notifications"))));var a=alGet();
+ if(!a.length){var c0=sec(w);c0.appendChild(el("p","am",ALG?L("Le détail de cette alerte est dans ta gestion.","The details of this alert are in your management app."):L("Aucune notification pour le moment.","No notifications yet.")))}
+ a.forEach(function(o,i){var c=sec(w),x=String(o.x).split("\n"),d=new Date(o.t);if(i===0)c.style.borderColor="#EA6F15";c.appendChild(el("b",null,x[0]));if(x.length>1)c.appendChild(el("p","am",x.slice(1).join(" ")));c.appendChild(el("small",null,d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" · "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})))});
+ if(ALG){var g=el("a","ab nv","📊 "+L("Ouvrir ma gestion","Open my management app"));g.href="/gestion/";w.appendChild(g)}
+ w.appendChild(bt("🏠 "+L("Retour à l'accueil","Back home"),"ab gh",function(){go("home")}))}
 function okView(w,s){w.appendChild(el("h2",null,L("👋 Tout marche bien ?","👋 Is everything working?")));var c=sec(w);c.appendChild(el("p","am",L("Dis-nous en 1 touche comment se passe ton abonnement.","Tell us in one tap how your subscription is going.")));
  var row=el("div","aokrow"),r=el("p","aerr");
  row.appendChild(bt("👍 "+L("Oui, tout marche","Yes, all good"),"ab nv",function(){c.innerHTML="";c.appendChild(el("p","aok",L("Super, merci ! Bon visionnage 📺 Et n'oublie pas : tout est dans ton espace.","Great, thanks! Enjoy 📺 Everything is in your space.")));c.appendChild(bt(L("← Accueil","← Home"),"alink",function(){go("home")}))}));
@@ -727,7 +743,7 @@ function avis(w,s){var c=sec(w),note=0,sp=el("div","starpick"),bs=[];
  var b=bt(L("Envoyer mon avis","Send my review"),"ab or",function(){if(!note){r.textContent=L("Choisis une note (les étoiles).","Choose a rating (the stars).");return}if(ta.value.trim().length<3){r.textContent=L("Écris quelques mots.","Write a few words.");return}
   b.disabled=true;post({action:"avis",tel:"",id:s.id,note:note,txt:ta.value.trim()}).then(function(x){b.disabled=false;if(x&&x.ok){c.innerHTML="";c.appendChild(el("p","aok",L("Merci pour ton avis ! 🙏","Thanks for your review! 🙏")))}else r.textContent=(x&&x.msg)||L("Un problème est arrivé.","Something went wrong.")}).catch(function(){b.disabled=false;r.textContent=L("Pas de connexion. Réessaie.","No connection. Try again.")})});
  c.appendChild(b);c.appendChild(r)}
-function draw(){root.innerHTML="";try{var onv=document.querySelector(".anav");if(onv)onv.remove();document.body.classList.remove("hasnav")}catch(e){}var d=$("dp"),h=$("dphome");if(d&&h&&view!=="dp"&&d.parentNode!==h){h.appendChild(d);d.hidden=true}
+function draw(){setTimeout(noteTop,0);root.innerHTML="";try{var onv=document.querySelector(".anav");if(onv)onv.remove();document.body.classList.remove("hasnav")}catch(e){}var d=$("dp"),h=$("dphome");if(d&&h&&view!=="dp"&&d.parentNode!==h){h.appendChild(d);d.hidden=true}
  var a=acc(),R=cur&&data[cur],s=R&&R.list[0];
  if(view==="login"){root.appendChild(top(a.length?(a.length>1?"list":"home"):null));var w=el("div","ain");
   w.appendChild(el("h2",null,a.length?L("➕ Ajouter un compte","➕ Add an account"):L("👋 Bienvenue dans ton espace","👋 Welcome to your space")));
@@ -802,7 +818,7 @@ function draw(){root.innerHTML="";try{var onv=document.querySelector(".anav");if
  if(view==="bot"){botView(w,s,R);return}
  if(view==="cam"){camView(w,s);return}
  if(view==="can"){cfg().then(function(){canView(w)});return}
- if(view==="ok"){okView(w,s);return}
+ if(view==="ok"){okView(w,s);return}  if(view==="al"){alView(w);return}
  if(view==="inst"){instView(w,s);return}
  if(view==="par"){var P=R.par||{n:0,r:0},pr=Math.max(0,P.n-5*P.r),dispo=Math.floor(P.n/5)-P.r;w.appendChild(el("h2",null,L("🤝 Parraine tes amis","🤝 Refer your friends")));
   var c=sec(w);c.appendChild(el("p","am",L("Pour 5 amis qui prennent un abonnement 12 mois grâce à toi, tu gagnes 12 mois gratuits ! 🎁","For 5 friends who take a 12-month plan thanks to you, you win 12 free months! 🎁")));
@@ -834,11 +850,11 @@ function foot(home){var f=el("div","afoot");f.appendChild(wa("Bonjour Bau 👋",
  if(home)f.appendChild(bt(L("🚪 Se déconnecter","🚪 Sign out"),"alink",function(){if(!confirm(L("Retirer ce compte de l'appli ?","Remove this account from the app?")))return;var l=acc().filter(function(x){return x.id!==cur});acc(l);delete data[cur];cur=l.length?l[0].id:null;go(!l.length?"login":l.length>1?"list":"home")}));
  return f}
 function inst(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;if(!sa)return;acc().forEach(function(x){if(lsg("bau_inst_"+x.id))return;post({action:"espace",id:x.id,ev:"inst"}).then(function(r){if(r&&r.ok)lss("bau_inst_"+x.id,"1")}).catch(function(){})})}
-var a=acc(),qv="",qid="",qi=false,qs="";try{var QS=new URLSearchParams(location.search);qv=QS.get("v")||"";qid=(QS.get("id")||"").trim().toLowerCase().slice(0,40);qi=QS.get("i")==="1";qs=(QS.get("s")||"").trim().slice(0,20);if(!/^[A-Za-z0-9_-]+$/.test(qs))qs=""}catch(e){}if(qid&&qs){SGP[qid]=qs;if(a.some(function(x){return x.id===qid&&x.s!==qs})){a=a.map(function(x){return x.id===qid?{id:x.id,s:qs}:x});acc(a)}}inst();
+var a=acc(),qv="",qid="",qi=false,qs="";try{var QS=new URLSearchParams(location.search);qv=QS.get("v")||"";qid=(QS.get("id")||"").trim().toLowerCase().slice(0,40);qi=QS.get("i")==="1";qs=(QS.get("s")||"").trim().slice(0,20);if(!/^[A-Za-z0-9_-]+$/.test(qs))qs=""}catch(e){}alSave(qv);if(qid&&qs){SGP[qid]=qs;if(a.some(function(x){return x.id===qid&&x.s!==qs})){a=a.map(function(x){return x.id===qid?{id:x.id,s:qs}:x});acc(a)}}inst();
 if(qid&&/^[a-z0-9._@-]{3,40}$/.test(qid)){try{history.replaceState(null,"",location.pathname)}catch(e){}
  if(a.some(function(x){return x.id===qid})){go(qi&&!isSA()?"inst":"home",qid)}else{root.innerHTML="";var qw=el("div","ain");qw.appendChild(el("p","am",L("Connexion à ton espace…","Opening your space…")));root.appendChild(qw);
   load(qid,"login").then(function(){var l=acc();l.unshift(qs?{id:qid,s:qs}:{id:qid});acc(l);go(qi&&!isSA()?"inst":"home",qid)}).catch(function(r){go("login",a.length?a[0].id:null);setTimeout(function(){var e=document.querySelector(".aerr");if(e)e.textContent=(r&&r.msg)||L("Lien non valide. Tape ton identifiant.","Invalid link. Type your username.")},100)})}}
-else go(!a.length?"login":(qv==="renew"||qv==="mt"||qv==="dp"||qv==="ok"||qv==="bot"||qv==="cam"||qv==="shop"||qv==="can")?qv:a.length>1?"list":"home",a.length?a[0].id:null);
+else go(!a.length?"login":(qv==="renew"||qv==="mt"||qv==="dp"||qv==="ok"||qv==="bot"||qv==="cam"||qv==="shop"||qv==="can"||qv==="al")?qv:a.length>1?"list":"home",a.length?a[0].id:null);
 if("serviceWorker"in navigator){try{navigator.serviceWorker.getRegistration("/").then(function(g){if(!g)navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){})}).catch(function(){})}catch(e){}}
 osReady().then(function(OS){if(OS&&osOn(OS))osLogin(OS)});
 })();</script>

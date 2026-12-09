@@ -1,5 +1,5 @@
 try{importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")}catch(e){}
-var BAU_C="bau-v51";
+var BAU_C="bau-v52";
 var OFF = "<meta name=viewport content='width=device-width'><p style='font-family:sans-serif;padding:24px'>Pas de connexion internet. Reconnecte-toi puis réessaie. 📶</p>";
 self.addEventListener("install", function (e) { self.skipWaiting(); e.waitUntil(caches.open(BAU_C).then(function (c) { return c.addAll(["/espace/", "/icon.png", "/logo-s.jpg", "/espace/logo-orbite.png"]); }).catch(function () {})); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf("bau-") === 0 && n !== BAU_C; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
