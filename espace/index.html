@@ -532,7 +532,8 @@ function shFmt(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+
 function shPic(x,big){var ic=(SHC[x.c]||SHC.tel)[0];if(x.img){var im=el("img");im.loading="lazy";im.alt=x.n;im.onerror=function(){var ph=el("div","ashi",ic);if(im.parentNode)im.parentNode.replaceChild(ph,im)};im.src=shImg(x.img);return im}return el("div","ashi",ic)}
 function shCap(c){c=String(c||"").trim();return /^\d+$/.test(c)?c+(+c<=4?" To":" Go"):c}
 function shSub(x){return [shCap(x.cap),x.et&&SHE[x.et]?SHE[x.et][0]:"",x.bat?"🔋\u00a0"+x.bat+"\u00a0%":""].filter(Boolean).join(" · ")}
-function shopView(w,s,R){var A=((R&&R.bq)||[]).slice(),f=SHF||"all";
+var BVS={};function bvue(s,x){var k="bv_"+(x?x.id:"in");if(BVS[k]||!s||!s.id)return;BVS[k]=1;try{post({action:"bvue",id:s.id,pid:x?String(x.id):""}).catch(function(){})}catch(e){}}
+function shopView(w,s,R){var A=((R&&R.bq)||[]).slice(),f=SHF||"all";bvue(s,null);
  w.appendChild(el("h2",null,L("🛍️ Boutique Bau","🛍️ Bau Shop")));w.appendChild(el("p","ashsl",L("📱 Téléphones authentiques venant du Canada 🇨🇦","📱 Authentic phones from Canada 🇨🇦")));
  var tr=el("div","ashtr");tr.appendChild(el("span",null,L("🚚 Livraison partout au Sénégal","🚚 Delivery all over Senegal")));w.appendChild(tr);
  var fb=el("div","ashf"),g=el("div","ashg");
@@ -543,7 +544,7 @@ function shopView(w,s,R){var A=((R&&R.bq)||[]).slice(),f=SHF||"all";
   var bd=el("div","ashb");bd.appendChild(el("b",null,x.n));var sb=shSub(x);if(sb)bd.appendChild(el("small",null,sb));bd.appendChild(el("div","ashpr",shFmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
  paint()}
 var SHF="";
-function shDetail(x,s){var ov=el("div","ashov"),sh=el("div","ashsh");ov.appendChild(sh);ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});
+function shDetail(x,s){try{bvue(s,x)}catch(e){}var ov=el("div","ashov"),sh=el("div","ashsh");ov.appendChild(sh);ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});
  sh.appendChild(bt("✕","ashx",function(){ov.remove()}));var IM=(x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[])),pc=el("div","ashpic");if(IM.length>1){var tr=el("div","ashgal"),dots=el("div","ashdots");IM.forEach(function(id,k){var im=el("img");im.alt=x.n+" "+(k+1);im.loading=k?"lazy":"eager";im.src=shImg(id,1);tr.appendChild(im);dots.appendChild(el("i",k?"":"on"))});tr.addEventListener("scroll",function(){var k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[].forEach.call(dots.children,function(d,j){d.className=j===k?"on":""})},{passive:true});pc.appendChild(tr);pc.appendChild(dots);pc.appendChild(el("small","ashcnt","📷 "+IM.length+L(" photos · glisse pour voir"," photos · swipe")))}else pc.appendChild(shPic(x,1));sh.appendChild(pc);
  sh.appendChild(el("h3",null,x.n));sh.appendChild(el("div","ashpr big",shFmt(x.p)));
  var ch=el("div","ashch");[x.et&&SHE[x.et]?"🏷️ "+SHE[x.et][0]:"",x.cap?"💾 "+shCap(x.cap):"",x.col?"🎨 "+x.col:"",x.bat?"🔋 "+L("Batterie ","Battery ")+x.bat+" %":""].filter(Boolean).forEach(function(t){ch.appendChild(el("span",null,t))});sh.appendChild(ch);
