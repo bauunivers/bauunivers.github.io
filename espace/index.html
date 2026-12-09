@@ -764,7 +764,7 @@ var a=acc(),qv="",qid="",qi=false,qs="";try{var QS=new URLSearchParams(location.
 if(qid&&/^[a-z0-9._@-]{3,40}$/.test(qid)){try{history.replaceState(null,"",location.pathname)}catch(e){}
  if(a.some(function(x){return x.id===qid})){go(qi&&!isSA()?"inst":"home",qid)}else{root.innerHTML="";var qw=el("div","ain");qw.appendChild(el("p","am",L("Connexion à ton espace…","Opening your space…")));root.appendChild(qw);
   load(qid,"login").then(function(){var l=acc();l.unshift(qs?{id:qid,s:qs}:{id:qid});acc(l);go(qi&&!isSA()?"inst":"home",qid)}).catch(function(r){go("login",a.length?a[0].id:null);setTimeout(function(){var e=document.querySelector(".aerr");if(e)e.textContent=(r&&r.msg)||L("Lien non valide. Tape ton identifiant.","Invalid link. Type your username.")},100)})}}
-else go(!a.length?"login":(qv==="renew"||qv==="mt"||qv==="dp"||qv==="ok"||qv==="bot"||qv==="cam")?qv:a.length>1?"list":"home",a.length?a[0].id:null);
+else go(!a.length?"login":(qv==="renew"||qv==="mt"||qv==="dp"||qv==="ok"||qv==="bot"||qv==="cam"||qv==="shop")?qv:a.length>1?"list":"home",a.length?a[0].id:null);
 if("serviceWorker"in navigator){try{navigator.serviceWorker.getRegistration("/").then(function(g){if(!g)navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(function(){})}).catch(function(){})}catch(e){}}
 osReady().then(function(OS){if(OS&&osOn(OS))osLogin(OS)});
 })();</script>
