@@ -13,9 +13,9 @@
 </head><body>
 <div id="m"><b style="font-size:20px">Bau Univers · Gestion</b><span id="t">Ouverture…</span><a id="o" hidden target="_blank" rel="noopener">Ouvrir la gestion</a></div>
 <script>
-(function(){var q=new URLSearchParams(location.search).get("u")||"",ok=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(q);
+(function(){var re=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/,q=new URLSearchParams(location.search).get("u")||"";if(re.test(q)){try{localStorage.setItem("bau_gu",q)}catch(e){}}else{try{q=localStorage.getItem("bau_gu")||""}catch(e){q=""}}var ok=re.test(q);
 var t=document.getElementById("t"),o=document.getElementById("o");
-if(!ok){t.textContent="Ouvre cette page depuis ta gestion : Plus → 📱 Gestion en plein écran.";return}
+if(!ok){t.textContent="Ouvre ta gestion avec son icône Bau sur ton écran d'accueil. Après la mise à jour v62, tes alertes l'ouvriront toutes seules.";return}
 var go=new URLSearchParams(location.search).get("go")||"";if(!/^[a-z0-9]{1,12}$/.test(go))go="";if(go)q+="?go="+go;o.href=q;o.hidden=false;t.textContent="Ouverture de ta gestion…";location.replace(q)})();
 </script>
 </body></html>
