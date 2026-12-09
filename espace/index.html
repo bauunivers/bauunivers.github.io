@@ -131,6 +131,7 @@
 .aprono{background:linear-gradient(135deg,#FFF6EC,#fff);border:1px solid #F6D3B0;border-radius:16px;padding:12px 14px;margin:0 0 12px}.apror{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed #F1D4B8}.apror small{display:block;color:var(--mut);font-size:.8rem}.apror em{font-style:normal;font-weight:900;font-size:1.15rem;color:var(--org);white-space:nowrap}.aproh{display:block;color:var(--mut);margin-top:6px}
 .acanh{background:linear-gradient(135deg,#00853F,#0b5d31 55%,#E31B23);color:#fff;border-radius:18px;padding:18px;text-align:center;margin:6px 0 12px}.acanh big{display:block;font-size:2.4rem;font-weight:900}.acanh b{display:block}.acanh small{opacity:.9}
 .acanc{background:#FFF9D9;border:1px solid #F1E08A;border-radius:14px;padding:12px;margin-bottom:12px}.acanc b,.acanc span{display:block}.acanr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:12px}.acanl{display:flex;gap:4px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}.acanl small{margin-left:auto;color:var(--mut)}.acanp{padding:8px 0;font-weight:700}
+#app .agrid.c2{grid-template-columns:1fr 1fr}.acdr{margin:14px 0 0;width:100%}.ainx{border:0;background:none;font-size:1rem;color:var(--mut);cursor:pointer;padding:0 4px}.ab.red{color:#C62828}
 .amom{border-radius:16px;padding:12px 14px;margin:0 0 12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}.amom b{display:block;font-size:1.05rem}.amom small{display:block;font-weight:700;margin-top:2px}
 .afind{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);margin:8px 0 2px;background:#fff;color:inherit}
 .atvr span{flex:none;min-width:58px;white-space:nowrap}
@@ -533,7 +534,7 @@ function isPrem(s){return parseInt(s&&s.m,10)===12}
 /* 🧭 Barre d'onglets du bas (Accueil · TV · Boutique · Aide) */
 var TAB="home";
 function tiles(w,s,R,prem,list){var g=el("div","agrid"),U={};try{U=JSON.parse(lsg("bau_tu")||"{}")}catch(e){}list=list.map(function(t,i){return{t:t,i:i}}).sort(function(a,b){return((U[b.t[2]]||0)-(U[a.t[2]]||0))||(a.i-b.i)}).map(function(o){return o.t});list.forEach(function(t){
- var lk=PREMV[t[2]]&&!prem,b=bt("","atile"+(lk?" lk":PREMV[t[2]]?" vipt":(t[3]?" hl":"")),function(){try{var U2={};try{U2=JSON.parse(lsg("bau_tu")||"{}")}catch(e){}U2[t[2]]=(U2[t[2]]||0)+1;lss("bau_tu",JSON.stringify(U2))}catch(e){}if(lk){lockSheet();return}if(t[2]==="rc"){receipt(s);return}if(t[2]==="wr"){wrapped(s,R);return}go(t[2])});b.appendChild(el("big",null,t[0]));b.appendChild(document.createTextNode(t[1]));if(t[2]==="par"&&!lk){var P=R.par||{n:0,r:0},pr=Math.max(0,P.n-5*P.r);b.appendChild(el("small","apbadge",Math.min(pr,5)+" / 5"))}g.appendChild(b)});w.appendChild(g)}
+ var lk=PREMV[t[2]]&&!prem,b=bt("","atile"+(lk?" lk":PREMV[t[2]]?" vipt":(t[3]?" hl":"")),function(){try{var U2={};try{U2=JSON.parse(lsg("bau_tu")||"{}")}catch(e){}U2[t[2]]=(U2[t[2]]||0)+1;lss("bau_tu",JSON.stringify(U2))}catch(e){}if(lk){lockSheet();return}if(t[2]==="rc"){receipt(s);return}if(t[2]==="wr"){wrapped(s,R);return}go(t[2])});b.appendChild(el("big",null,t[0]));b.appendChild(document.createTextNode(t[1]));if(t[2]==="par"&&!lk){var P=R.par||{n:0,r:0},pr=Math.max(0,P.n-5*P.r);b.appendChild(el("small","apbadge",Math.min(pr,5)+" / 5"))}g.appendChild(b)});if(g.children.length===4)g.classList.add("c2");w.appendChild(g)}
 function navBar(R){var old=document.querySelector(".anav");if(old)old.remove();var n=el("nav","anav");n.setAttribute("aria-label",L("Menu","Menu"));
  [["home","🏠",L("Accueil","Home")],["tvt","📺","TV"],["shop","🛍️",L("Boutique","Shop")],["aide","💬",L("Aide","Help")]].forEach(function(t){if(t[0]==="shop"&&!(R&&R.bq&&R.bq.length))return;var b=bt("","anb"+(view===t[0]?" on":""),function(){go(t[0])});b.appendChild(el("span",null,t[1]));b.appendChild(el("small",null,t[2]));if(t[0]==="shop"&&view!=="shop"&&bqNew(R))b.appendChild(el("i","anew"));if(view===t[0])b.setAttribute("aria-current","page");n.appendChild(b)});
  document.body.appendChild(n);document.body.classList.add("hasnav")}
@@ -694,7 +695,14 @@ function liveCard(w,L0,s){
 function copyBtn(val){var b=bt(L("Copier","Copy"),"acpb",function(){function ok(){b.textContent=L("Copié ✓","Copied ✓");setTimeout(function(){b.textContent=L("Copier","Copy")},1500)}function fb(){var ta=el("textarea");ta.value=val;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(x){}ta.remove()}try{navigator.clipboard.writeText(val).then(ok,fb)}catch(e){fb()}});return b}
 function cp(box,lab,val){var r=el("div","acp");var t=el("div");t.appendChild(el("small",null,lab));t.appendChild(el("code",null,val||"—"));r.appendChild(t);if(val)r.appendChild(copyBtn(val));box.appendChild(r)}
 function top(back){var t=el("div","atop");if(back)t.appendChild(bt("←","aback",function(){go(back)}));var im=el("img");im.src="/espace/logo-orbite.png";im.alt="";t.appendChild(im);t.appendChild(el("b",null,"Bau Univers"));
- var r=el("div","aright");var lb=bt(E()?"🇫🇷":"🇬🇧","alang",function(){window.BAU_EN=!E();lss("bau_lang",E()?"en":"fr");document.documentElement.lang=E()?"en":"fr";draw()});lb.id="langBtn";r.appendChild(lb);t.appendChild(r);return t}
+ var r=el("div","aright");if(cur&&view!=="login"){var ab0=bt("👤","alang",function(){accSheet()});ab0.setAttribute("aria-label",L("Mon compte","My account"));r.appendChild(ab0)}var lb=bt(E()?"🇫🇷":"🇬🇧","alang",function(){window.BAU_EN=!E();lss("bau_lang",E()?"en":"fr");document.documentElement.lang=E()?"en":"fr";draw()});lb.id="langBtn";r.appendChild(lb);t.appendChild(r);return t}
+function accSheet(){var ov=el("div","ashov"),sh=el("div","ashsh");ov.appendChild(sh);ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});sh.appendChild(bt("✕","ashx",function(){ov.remove()}));sh.appendChild(el("h3",null,L("👤 Mon compte","👤 My account")));
+ var A=acc(),me=A.filter(function(x){return x.id===cur})[0];sh.appendChild(el("p","asm",(me&&me.p?me.p+" · ":"")+L("Identifiant : ","ID: ")+cur));
+ function it(t,fn,cls){var b=bt(t,"ab "+(cls||"gh"),function(){ov.remove();fn()});sh.appendChild(b)}
+ if(A.length>1)it(L("👥 Mes comptes","👥 My accounts"),function(){go("list")});it(L("➕ Ajouter un autre compte","➕ Add another account"),function(){go("login")});
+ sh.appendChild(wa("Bonjour Bau 👋 (identifiant "+cur+")",L("💬 Écrire à Bau sur WhatsApp","💬 Message Bau on WhatsApp"),"ab wa"));
+ it(L("🚪 Se déconnecter","🚪 Sign out"),function(){if(!confirm(L("Retirer ce compte de l'appli ?","Remove this account from the app?")))return;var l=acc().filter(function(x){return x.id!==cur});acc(l);delete data[cur];cur=l.length?l[0].id:null;go(!l.length?"login":l.length>1?"list":"home")},"gh red");
+ (document.getElementById("app")||document.body).appendChild(ov)}
 function sec(w,t){var c=el("div","acard");if(t)c.appendChild(el("h3",null,t));w.appendChild(c);return c}
 function payBox(w,s,why){var c=sec(w,L("💳 Paiement","💳 Payment"));
  c.appendChild(el("p","asm",L("Paie le montant convenu avec Bau, puis touche « J'ai payé ».","Pay the amount agreed with Bau, then tap « I've paid ».")));
@@ -746,11 +754,11 @@ function draw(){root.innerHTML="";try{var onv=document.querySelector(".anav");if
   if(cur)load(cur).then(draw).catch(function(r){w.innerHTML="";w.appendChild(el("p","aerr",(r&&r.msg)||L("Pas de connexion. Réessaie.","No connection. Try again.")));w.appendChild(bt(L("↻ Réessayer","↻ Try again"),"ab nv",draw));w.appendChild(foot(true))});return}
  var n=days(s),c=col(n),back=a.length>1?"list":null;
  if(view==="home"){root.appendChild(top(back));var w=el("div","ain");
-  if(!R.__off&&!R.__st)w.appendChild(R.etat==="panne"?el("p","awarn","🟠 "+(R.etat_msg||L("Perturbation en cours. Nos équipes interviennent.","Service disruption. Our team is on it."))):el("p","aok2",L("🟢 Tous les services sont opérationnels","🟢 All services are operational")));
+  if(!R.__off&&!R.__st&&R.etat==="panne")w.appendChild(el("p","awarn","🟠 "+(R.etat_msg||L("Perturbation en cours. Nos équipes interviennent.","Service disruption. Our team is on it."))));
   if(!R.__off&&R.live)try{liveCard(w,R.live,s)}catch(e){}
   if(!R.__off&&R.fam&&R.fam.length)try{famCard(w,R.fam,s)}catch(e){}
   if(R.__off){var ob=el("p","aoff","📴 "+L("Hors ligne · infos du ","Offline · info from ")+new Date(R.__off).toLocaleString(E()?"en-GB":"fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}));ob.appendChild(bt("↻","alink",function(){delete data[cur];draw()}));w.appendChild(ob)}
-  if(!isSA()&&!lsg("bau_ix")){var ic=el("div","ainst");ic.appendChild(el("span",null,"📲 "+L("Installe l'appli Bau Univers sur ton téléphone","Install the Bau Univers app on your phone")));ic.appendChild(bt(L("Comment ?","How?"),"alink",function(){go("inst")}));w.appendChild(ic)}
+  if(!isSA()&&!lsg("bau_ix")){var ic=el("div","ainst");ic.appendChild(el("span",null,"📲 "+L("Installe l'appli Bau Univers sur ton téléphone","Install the Bau Univers app on your phone")));ic.appendChild(bt(L("Comment ?","How?"),"alink",function(){go("inst")}));ic.appendChild(bt("✕","ainx",function(){lss("bau_ix","1");ic.remove()}));w.appendChild(ic)}
   setMan(s.id);
   if(R.annonce)w.appendChild(el("p","ainfo","📢 "+R.annonce));
   cfg().then(function(C){if(C&&C.fete&&view==="home"&&!document.querySelector(".afete")){var fb=el("div","afete");fb.appendChild(el("b",null,C.fete.t));fb.appendChild(el("span",null,C.fete.m));var h2=w.querySelector("h2");if(h2)w.insertBefore(fb,h2);else w.appendChild(fb)}});
@@ -759,21 +767,20 @@ function draw(){root.innerHTML="";try{var onv=document.querySelector(".anav");if
   w.appendChild(el("h2",null,L("Bonjour ","Hello ")+s.p+" 👋"));var prem=isPrem(s),bdg=el("div","abdgs");if(prem)bdg.appendChild(el("span","apremb",L("👑 Membre Premium · 12 mois","👑 Premium member · 12 months")));var FI=fid(s);if(FI)bdg.appendChild(el("span","afid",FI.txt));var AN0=annv(s);if(AN0&&AN0.n>=1)bdg.appendChild(el("span","afid","🎂 "+AN0.n+L(" an"+(AN0.n>1?"s":"")," yr"+(AN0.n>1?"s":""))));w.appendChild(bdg);setTimeout(function(){renewCheck(s)},400);osReady().then(function(OS){try{if(OS)OS.User.addTag("premium",prem?"1":"0")}catch(e){}});
   var cd=el("div","acard acd");cd.appendChild(el("div","abig "+c,n>0?String(n):"0"));cd.appendChild(el("small",null,(n>0?L("jours restants","days left"):L("abonnement terminé","subscription ended"))+" · "+L("fin le ","ends ")+s.f));
   var bar=el("div","abar"),i=el("i","b"+c);i.style.width=Math.max(4,Math.min(100,n/(Math.max(1,parseInt(s.m,10)||1)*30.4)*100))+"%";bar.appendChild(i);cd.appendChild(bar);
-  cd.appendChild(el("small","st "+c,(n>0?"🟢 ":"🔴 ")+(s.s||(n>0?"Actif":"Expiré"))+" · "+s.m+L(" mois"," months")));w.appendChild(cd);
-  w.appendChild(bt(n>0?L("🔄 Renouveler mon abonnement","🔄 Renew my subscription"):L("🔄 Réactiver mon abonnement","🔄 Reactivate my subscription"),"ab or",function(){go("renew")}));
-  liveTeamCard(w);momentCard(w);teamCard(w);fanCard(w,R);netMeasure(s);
+  cd.appendChild(el("small","st "+c,(n>0?"🟢 ":"🔴 ")+(s.s||(n>0?"Actif":"Expiré"))+" · "+s.m+L(" mois"," months")));cd.appendChild(bt(n>0?L("🔄 Renouveler mon abonnement","🔄 Renew my subscription"):L("🔄 Réactiver mon abonnement","🔄 Reactivate my subscription"),"ab or acdr",function(){go("renew")}));w.appendChild(cd);
+  liveTeamCard(w);momentCard(w);teamCard(w);netMeasure(s);
   notifCard(w);
   tiles(w,s,R,prem,[["🤝",L("Parrainer","Refer friends"),"par",1],["🎁",L("Offrir","Gift"),"gift"],["🧾",L("Mon reçu","My receipt"),"rc"],["📜",L("Historique","History"),"hi"]].concat(wrOn()?[["🎁",L("Mon année 2026","My 2026"),"wr"]]:[]));
-  w.appendChild(foot(true));root.appendChild(w);navBar(R);return}
+  root.appendChild(w);navBar(R);return}
  /* 🧭 Onglets du bas : 📺 TV · 🛍️ Boutique · 💬 Aide */
  if(view==="tvt"||view==="aide"||view==="shop"){if(view==="shop"&&!(R.bq&&R.bq.length)){view="home";draw();return}TAB=view;root.appendChild(top(back));var w=el("div","ain"),prem=isPrem(s);
-  if(view==="tvt"){w.appendChild(el("h2",null,L("📺 TV","📺 TV")));tvCard(w);pronoCard(w);findCard(w);if(prem)soirCard(w,s);
+  if(view==="tvt"){w.appendChild(el("h2",null,L("📺 TV","📺 TV")));tvCard(w);pronoCard(w);fanCard(w,R);if(prem)soirCard(w,s);
    tiles(w,s,R,prem,[["🏆","CAN 2027","can"],["🏟️",L("Agenda sportif","Sports schedule"),"mt"],["📱",L("Regarder sur mon téléphone","Watch on my phone"),"tel",1],["🧭",L("Installer sur un appareil","Set up a device"),"ig"]])}
-  if(view==="aide"){w.appendChild(el("h2",null,L("💬 Aide","💬 Help")));w.appendChild(el("p","asm",L("Un souci ? Commence par le dépannage : la plupart des problèmes se règlent en 1 minute.","A problem? Start with troubleshooting: most issues are fixed in 1 minute.")));
-   tiles(w,s,R,prem,[["🛠️",L("Dépannage","Troubleshooting"),"dp",1],["💬",L("Assistance","Support"),"bot"],["🎥",L("Guidage caméra","Camera guide"),"cam"],["⭐",L("Donner mon avis","Leave a review"),"av"]]);
+  if(view==="aide"){w.appendChild(el("h2",null,L("💬 Aide","💬 Help")));w.appendChild(el("p","asm",L("Un souci ? Pose ta question à l'Assistance, ou fais le dépannage : la plupart des problèmes se règlent en 1 minute.","A problem? Ask Support, or run the troubleshooter: most issues are fixed in 1 minute.")));
+   tiles(w,s,R,prem,[["💬",L("Assistance","Support"),"bot",1],["🛠️",L("Dépannage","Troubleshooting"),"dp"],["⭐",L("Donner mon avis","Leave a review"),"av"]]);
    w.appendChild(wa("Bonjour Bau 👋 J'ai besoin d'aide (identifiant "+s.id+").",L("💬 Écrire à Bau sur WhatsApp","💬 Message Bau on WhatsApp"),"ab wa"))}
   if(view==="shop"){shopView(w,s,R);useN("shop")}
-  w.appendChild(foot(true));root.appendChild(w);navBar(R);return}
+  root.appendChild(w);navBar(R);return}
  if(PREMV[view]&&!isPrem(s)){view="home";draw();setTimeout(lockSheet,50);return}
  root.appendChild(top(TAB||"home"));var w=el("div","ain");root.appendChild(w);
  if(view==="renew"){w.appendChild(el("h2",null,L("🔄 Renouveler","🔄 Renew")));var ch=sec(w,L("1. Choisis ta durée","1. Choose your plan")),pick=window.__p12?12:s.m,row=el("div","achips");window.__p12=0;
