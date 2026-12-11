@@ -82,7 +82,7 @@ footer a{color:#fff}
 </div></section>
 <main class="w">
 <div id="hero2"></div>
-<div class="tr2"><span><i>🇨🇦</i>Venu du Canada</span><span><i>🚚</i>Livré partout</span><span><i>💵</i>Payé à la livraison</span></div>
+<div class="tr2"><span><i>🇨🇦</i>Importé du Canada</span><span><i>🚚</i>Livré partout</span><span><i>💵</i>Payé à la livraison</span></div>
 <button type="button" class="rep" id="rep"><b>🔄 Fais reprendre ton ancien téléphone</b><small>Toutes marques. Bau te fait une offre sur WhatsApp.</small></button>
 <div class="chips" id="chips"></div>
 <div class="grid" id="grid"><p class="empty">Chargement…</p></div>
@@ -111,7 +111,7 @@ function paint(){var g=$("grid");g.innerHTML="";var L=A.filter(function(x){retur
   var bd=el("div","bd");bd.appendChild(el("b",null,x.n));var s=[cap(x.cap),ET[x.et]||""].filter(Boolean).join(" · ");if(s)bd.appendChild(el("small",null,s));if(x.bat)bd.appendChild(el("span","bat","🔋 "+x.bat+" %"));bd.appendChild(el("div","pr",fmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
 function hero(){var h=$("hero2");h.innerHTML="";var F2=A.filter(function(x){return x.st==="dispo"&&x.c==="tel"}).sort(function(a,b){return(Number(b.p)||0)-(Number(a.p)||0)}).slice(0,3);if(!F2.length)return;
  var hb=el("div","hb"),tr=el("div","htr"),dots=el("div","hdots");hb.appendChild(tr);
- F2.forEach(function(x,k){var sl=el("button","hs");sl.type="button";sl.onclick=function(){detail(x)};var tx=el("div","htx");tx.appendChild(el("small",null,"✈️ VENU DU CANADA"));tx.appendChild(el("b",null,x.n+(x.cap?" · "+cap(x.cap):"")));var sb=[ET[x.et]||"",x.bat?"batterie "+x.bat+" %":""].filter(Boolean).join(" · ");if(sb)tx.appendChild(el("span",null,sb));tx.appendChild(el("div","hpr",fmt(x.p)));tx.appendChild(el("em",null,"Je le veux"));sl.appendChild(tx);var pc=el("div","hpc");pc.appendChild(pic(x));sl.appendChild(pc);tr.appendChild(sl);dots.appendChild(el("i",k?"":"on"))});
+ F2.forEach(function(x,k){var sl=el("button","hs");sl.type="button";sl.onclick=function(){detail(x)};var tx=el("div","htx");tx.appendChild(el("small",null,"✈️ IMPORTÉ DU CANADA"));tx.appendChild(el("b",null,x.n+(x.cap?" · "+cap(x.cap):"")));var sb=[ET[x.et]||"",x.bat?"batterie "+x.bat+" %":""].filter(Boolean).join(" · ");if(sb)tx.appendChild(el("span",null,sb));tx.appendChild(el("div","hpr",fmt(x.p)));tx.appendChild(el("em",null,"Je le veux"));sl.appendChild(tx);var pc=el("div","hpc");pc.appendChild(pic(x));sl.appendChild(pc);tr.appendChild(sl);dots.appendChild(el("i",k?"":"on"))});
  if(F2.length>1){hb.appendChild(dots);tr.addEventListener("scroll",function(){var k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[].forEach.call(dots.children,function(d,j){d.className=j===k?"on":""})},{passive:true});var k=0,tm=setInterval(function(){k=(k+1)%F2.length;tr.scrollTo({left:k*tr.clientWidth,behavior:"smooth"})},5000);tr.addEventListener("touchstart",function(){clearInterval(tm)},{passive:true})}
  h.appendChild(hb)}
 function repForm(want){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov.onclick=function(e){if(e.target===ov)ov.remove()};
