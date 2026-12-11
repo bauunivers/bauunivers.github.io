@@ -72,16 +72,18 @@ footer a{color:#fff}
 .telrow{display:flex;gap:8px}.telrow select{flex:0 0 104px;width:104px}
 .err{color:#B3261E;font-weight:700;font-size:.9rem;min-height:1em;margin:4px 0 0}
 .ok{text-align:center;padding:10px 4px}.ok big{font-size:3rem;display:block}
-</style>
+.hb{position:relative;margin:16px 0 10px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#0E1F3D,#1A3E78)}.htr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.htr::-webkit-scrollbar{display:none}.hs{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;gap:8px;padding:16px 14px 24px;border:0;background:none;color:#fff;text-align:left;font:inherit;cursor:pointer}.htx{flex:1;min-width:0}.htx small{display:block;color:#FFD27A;font-weight:800;letter-spacing:1px;font-size:.7rem}.htx b{display:block;font-size:1.3rem;line-height:1.2;margin:4px 0}.htx span{display:block;font-size:.85rem;opacity:.85}.hpr{margin-top:8px;font-size:1.25rem;font-weight:900;color:#FFB347}.htx em{display:inline-block;margin-top:10px;background:var(--org);color:#fff;font-style:normal;font-weight:800;font-size:.92rem;padding:9px 14px;border-radius:12px}.hpc{width:42%;flex:0 0 42%}.hpc img,.hpc .ph{width:100%;height:160px;object-fit:contain;background:transparent;font-size:4rem;display:grid;place-items:center}.hdots{position:absolute;left:14px;bottom:9px;display:flex;gap:5px}.hdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4)}.hdots i.on{width:16px;background:#fff}.tr2{display:flex;gap:8px;margin:0 0 10px}.tr2 span{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:.75rem;font-weight:800;color:var(--navy)}.tr2 i{display:block;font-style:normal;font-size:1.1rem}.rep{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1px dashed var(--org);background:#FFF5EC;font:inherit;color:inherit;cursor:pointer}.rep b{display:block;color:#B4520B}.rep small{color:var(--mut);font-size:.82rem}.card{border:0!important;box-shadow:0 1px 3px rgba(20,33,61,.09)}.card img,.card .ph{background:#fff!important;object-fit:contain!important}.card .pr{color:var(--fg)}.bat{display:inline-block;margin-top:5px;font-size:.74rem;font-weight:800;color:#137A3A;background:#E3F6EA;border-radius:6px;padding:2px 6px}.stamp{position:absolute;top:30%;left:50%;transform:translateX(-50%) rotate(-12deg);font-style:normal;font-weight:900;letter-spacing:3px;color:#55627E;border:2px solid #55627E;padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.85)}.rf{display:block;margin:10px 0}.rf span{display:block;font-weight:700;color:var(--navy);font-size:.9rem;margin-bottom:4px}.rf input,.rf select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.rc{display:flex;gap:10px;align-items:center;margin:10px 0;font-weight:600}.rc input{width:22px;height:22px}</style>
 </head>
 <body>
 <div class="top"><div class="w"><img src="/logo-s.jpg" alt=""><b>Bau Univers Electronic</b></div></div>
 <section class="hero"><div class="w">
 <h1>🛍️ Boutique <span>Bau</span></h1>
 <p class="sl">📱 Téléphones authentiques venant du Canada 🇨🇦</p>
-<div class="trust"><span>🚚 Livraison partout au Sénégal</span></div>
 </div></section>
 <main class="w">
+<div id="hero2"></div>
+<div class="tr2"><span><i>🇨🇦</i>Venu du Canada</span><span><i>🚚</i>Livré partout</span><span><i>💵</i>Payé à la livraison</span></div>
+<button type="button" class="rep" id="rep"><b>🔄 Fais reprendre ton ancien téléphone</b><small>Toutes marques. Bau te fait une offre sur WhatsApp.</small></button>
 <div class="chips" id="chips"></div>
 <div class="grid" id="grid"><p class="empty">Chargement…</p></div>
 
@@ -105,8 +107,27 @@ function chips(){var c=$("chips");c.innerHTML="";[["all","Tout"]].concat(Object.
 function paint(){var g=$("grid");g.innerHTML="";var L=A.filter(function(x){return F==="all"||x.c===F}).sort(function(a,b){return(a.st==="vendu")-(b.st==="vendu")});
  if(!L.length){g.appendChild(el("p","empty",F!=="all"&&CAT[F]?CAT[F][0]+" Bientôt disponible. Pour une demande précise, écris à Bau sur WhatsApp.":"Les produits arrivent bientôt. Reviens vite ou écris à Bau sur WhatsApp !"));return}
  L.forEach(function(x){var c=el("button","card"+(x.st==="vendu"?" sold":""));c.type="button";c.onclick=function(){detail(x)};c.appendChild(pic(x));
-  c.appendChild(el("em","st "+(x.st==="cmd"?"c":x.st==="vendu"?"v":"d"),x.st==="cmd"?"✈️ Sur commande":x.st==="vendu"?"Vendu":"✅ Disponible"));
-  var bd=el("div","bd");bd.appendChild(el("b",null,x.n));var s=sub(x);if(s)bd.appendChild(el("small",null,s));bd.appendChild(el("div","pr",fmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
+  if(x.st==="cmd")c.appendChild(el("em","st c","✈️ Sur commande"));else if(x.st==="vendu")c.appendChild(el("em","stamp","VENDU"));
+  var bd=el("div","bd");bd.appendChild(el("b",null,x.n));var s=[cap(x.cap),ET[x.et]||""].filter(Boolean).join(" · ");if(s)bd.appendChild(el("small",null,s));if(x.bat)bd.appendChild(el("span","bat","🔋 "+x.bat+" %"));bd.appendChild(el("div","pr",fmt(x.p)));c.appendChild(bd);g.appendChild(c)})}
+function hero(){var h=$("hero2");h.innerHTML="";var F2=A.filter(function(x){return x.st==="dispo"&&x.c==="tel"}).sort(function(a,b){return(Number(b.p)||0)-(Number(a.p)||0)}).slice(0,3);if(!F2.length)return;
+ var hb=el("div","hb"),tr=el("div","htr"),dots=el("div","hdots");hb.appendChild(tr);
+ F2.forEach(function(x,k){var sl=el("button","hs");sl.type="button";sl.onclick=function(){detail(x)};var tx=el("div","htx");tx.appendChild(el("small",null,"✈️ VENU DU CANADA"));tx.appendChild(el("b",null,x.n+(x.cap?" · "+cap(x.cap):"")));var sb=[ET[x.et]||"",x.bat?"batterie "+x.bat+" %":""].filter(Boolean).join(" · ");if(sb)tx.appendChild(el("span",null,sb));tx.appendChild(el("div","hpr",fmt(x.p)));tx.appendChild(el("em",null,"Je le veux"));sl.appendChild(tx);var pc=el("div","hpc");pc.appendChild(pic(x));sl.appendChild(pc);tr.appendChild(sl);dots.appendChild(el("i",k?"":"on"))});
+ if(F2.length>1){hb.appendChild(dots);tr.addEventListener("scroll",function(){var k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[].forEach.call(dots.children,function(d,j){d.className=j===k?"on":""})},{passive:true});var k=0,tm=setInterval(function(){k=(k+1)%F2.length;tr.scrollTo({left:k*tr.clientWidth,behavior:"smooth"})},5000);tr.addEventListener("touchstart",function(){clearInterval(tm)},{passive:true})}
+ h.appendChild(hb)}
+function repForm(want){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov.onclick=function(e){if(e.target===ov)ov.remove()};
+ var cl=el("button","x","✕");cl.type="button";cl.setAttribute("aria-label","Fermer");cl.onclick=function(){ov.remove()};sh.appendChild(cl);
+ sh.appendChild(el("h3",null,"🔄 Reprise de ton ancien téléphone"));sh.appendChild(el("p","desc","Décris ton téléphone. Bau regarde et te fait une offre sur WhatsApp, à déduire de ton nouveau téléphone."));
+ function fld(lb,inp){var d=el("label","rf");d.appendChild(el("span",null,lb));d.appendChild(inp);sh.appendChild(d);return inp}
+ function sel(lb,o){var s=el("select");o.forEach(function(v){var op=el("option",null,v);op.value=v;s.appendChild(op)});return fld(lb,s)}
+ var m=fld("Marque et modèle",el("input"));m.placeholder="Ex. : iPhone 11, Samsung A54, Tecno Camon 20…";m.maxLength=60;
+ var st=sel("Stockage",["Je ne sais pas","32 Go","64 Go","128 Go","256 Go","512 Go"]),et=sel("État",["Très bon état","Bon état","Abîmé (rayures, coups)"]);
+ var bt=fld("Batterie en % (si tu sais)",el("input"));bt.type="number";bt.min=1;bt.max=100;bt.inputMode="numeric";
+ var ec=el("input");ec.type="checkbox";var ecl=el("label","rc");ecl.appendChild(ec);ecl.appendChild(el("span",null,"L'écran est cassé ou fissuré"));sh.appendChild(ecl);
+ var IP=["iPhone 18 Pro Max","iPhone 18 Pro","iPhone 17 Pro Max","iPhone 17 Pro","iPhone Air","iPhone 17","iPhone 17e","iPhone 16 Pro Max","iPhone 16 Pro","iPhone 16 Plus","iPhone 16","iPhone 16e","iPhone 15 Pro Max","iPhone 15 Pro","iPhone 15 Plus","iPhone 15","iPhone 14 Pro Max","iPhone 14 Pro","iPhone 14 Plus","iPhone 14","iPhone 13 Pro Max","iPhone 13 Pro","iPhone 13","iPhone 13 mini"];var av=IP.concat(A.filter(function(x){return x.st!=="vendu"&&x.c==="tel"&&!/iphone/i.test(x.n)}).map(function(x){return x.n}));var wt=sel("Contre quel téléphone ?",["Je ne sais pas encore"].concat(av));if(want){var lw=want.toLowerCase().replace(/\s+/g," "),bw="";av.forEach(function(v){var lv=v.toLowerCase();if(lw.indexOf(lv)>=0&&lv.length>bw.length)bw=v});if(!bw){bw=want;var op=el("option",null,want);op.value=want;wt.appendChild(op)}wt.value=bw}
+ var nm=fld("Ton prénom",el("input"));nm.maxLength=40;nm.autocomplete="given-name";var vi=fld("Ta ville",el("input"));vi.maxLength=40;vi.placeholder="Ex. : Dakar, Thiès, Touba…";
+ var er=el("p","er"),go=el("button","btn wa","📲 Envoyer à Bau sur WhatsApp");go.type="button";go.style.marginTop="12px";go.onclick=function(){if(m.value.trim().length<2){er.textContent="Écris la marque et le modèle.";m.focus();return}
+  var t="Bonjour Bau 👋 Je veux faire reprendre mon ancien téléphone.\n📱 "+m.value.trim()+(st.selectedIndex?"\n💾 "+st.value:"")+"\n🏷️ "+et.value+(bt.value?"\n🔋 Batterie "+bt.value+" %":"")+(ec.checked?"\n⚠️ Écran cassé":"")+(wt.selectedIndex?"\n🛍️ Contre : "+wt.value:"")+(nm.value.trim()?"\n🙋 "+nm.value.trim():"")+(vi.value.trim()?"\n📍 "+vi.value.trim():"")+"\nTu peux me faire une offre ?";
+  window.open(WA+encodeURIComponent(t),"_blank","noopener");ov.remove()};sh.appendChild(go);sh.appendChild(er);document.body.appendChild(ov);setTimeout(function(){m.focus()},200)}
 function detail(x){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov.onclick=function(e){if(e.target===ov)ov.remove()};
  var cl=el("button","x","✕");cl.type="button";cl.setAttribute("aria-label","Fermer");cl.onclick=function(){ov.remove()};sh.appendChild(cl);
  var IM=x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[]),g=el("div","gal");
@@ -117,6 +138,7 @@ function detail(x){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov
  var t=el("div","tags");[ET[x.et]?"🏷️ "+ET[x.et]:"",x.cap?"💾 "+cap(x.cap):"",x.col?"🎨 "+x.col:"",x.bat?"🔋 Batterie "+x.bat+" %":""].filter(Boolean).forEach(function(s){t.appendChild(el("span",null,s))});sh.appendChild(t);
  if(x.d)sh.appendChild(el("p","desc",x.d));
  var inf=el("div","info");inf.appendChild(el("b",null,x.st==="cmd"?"✈️ Sur commande : arrive en "+(x.dl||"2 à 3 semaines"):x.st==="vendu"?"😕 Déjà vendu":"✅ Disponible maintenant"));inf.appendChild(el("span",null,"🚚 Livraison partout au Sénégal."));sh.appendChild(inf);
+ if(x.st!=="vendu"&&x.c==="tel"){var rb=el("button","btn gh","🔄 Payer une partie avec mon ancien téléphone");rb.type="button";rb.onclick=function(){ov.remove();repForm(x.n+(x.cap?" "+cap(x.cap):""))};sh.appendChild(rb)}
  var zone=el("div");sh.appendChild(zone);
  if(x.st==="vendu"){var a=el("a","btn wa","🔔 Préviens-moi quand il revient");a.href=WA+encodeURIComponent("Bonjour Bau 👋 Préviens-moi quand tu auras de nouveau : "+x.n+(x.cap?" "+cap(x.cap):"")+".");a.target="_blank";a.rel="noopener";zone.appendChild(a)}
  else{var b=el("button","btn o","🛒 Commander");b.type="button";b.onclick=function(){order(x,zone)};zone.appendChild(b)}
@@ -139,7 +161,8 @@ function order(x,zone){zone.innerHTML="";var f=el("div","fm");
   var msg="Bonjour Bau 👋 Je veux commander dans la Boutique Bau : "+x.n+(x.cap?" · "+cap(x.cap):"")+(ET[x.et]?" · "+ET[x.et]:"")+" ("+fmt(x.p)+"). Je m'appelle "+nom.value.trim()+", livraison à "+vil.value.trim()+".";
   var done=function(){zone.innerHTML="";var k=el("div","ok");k.appendChild(el("big",null,"🎉"));k.appendChild(el("b",null,"Commande envoyée !"));k.appendChild(el("p",null,"Bau te contacte sur WhatsApp pour la livraison. Tu peux aussi lui écrire tout de suite :"));zone.appendChild(k);var a=el("a","btn wa","💬 Écrire à Bau sur WhatsApp");a.href=WA+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";zone.appendChild(a)};
   fetch(API,{method:"POST",body:JSON.stringify({action:"bpub",pid:x.id,nom:nom.value.trim(),tel:full,ville:vil.value.trim()})}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok===false){go.disabled=false;go.textContent="✅ Envoyer ma commande";er.textContent=r.msg||"Réessaie.";return}done()}).catch(function(){done()})}}
-fetch(API+"?action=boutique").then(function(r){return r.json()}).then(function(r){A=(r&&r.L)||[];chips();paint()}).catch(function(){$("grid").innerHTML="";$("grid").appendChild(el("p","empty","Pas de connexion. Réessaie dans un instant."))});
+$("rep").onclick=function(){repForm("")};
+fetch(API+"?action=boutique").then(function(r){return r.json()}).then(function(r){A=(r&&r.L)||[];hero();chips();paint()}).catch(function(){$("grid").innerHTML="";$("grid").appendChild(el("p","empty","Pas de connexion. Réessaie dans un instant."))});
 })();
 </script>
 </body>
