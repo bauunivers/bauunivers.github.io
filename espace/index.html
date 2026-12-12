@@ -198,7 +198,7 @@ document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.targe
  if(ev.target.closest&&ev.target.closest("#langBtn"))setTimeout(draw,0)});
 draw()})();</script>
 <script>(function(){
-var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec",WA="https://wa.me/221777946997?text=",SITE="https://bauunivers.com";
+var API="https://script.google.com/macros/s/AKfycbwdffjzWmJ-mTLuJZ2lu0UBxznIwoTKWN99TcnAwz4wUZCVyuyYo-eeg03I9RqY6HiI/exec",WA="https://wa.me/221777946997?text=",WAVE="https://pay.wave.com/m/M_lgojtdPbOViS/c/sn/",OMN="+221 77 794 69 97",OMNAME="Bara Yague",SITE="https://bauunivers.com";
 var IOS="https://apps.apple.com/app/id1628995509",AND="https://play.google.com/store/apps/details?id=com.nathnetwork.xciptv";
 var ua=navigator.userAgent||"",isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
 var root=document.getElementById("app"),view="",cur=null,data={},CFG=null,err="";
@@ -763,7 +763,13 @@ function accSheet(){var ov=el("div","ashov"),sh=el("div","ashsh");ov.appendChild
  it(L("🚪 Se déconnecter","🚪 Sign out"),function(){if(!confirm(L("Retirer ce compte de l'appli ?","Remove this account from the app?")))return;var l=acc().filter(function(x){return x.id!==cur});acc(l);delete data[cur];cur=l.length?l[0].id:null;go(!l.length?"login":l.length>1?"list":"home")},"gh red");
  (document.getElementById("app")||document.body).appendChild(ov)}
 function sec(w,t){var c=el("div","acard");if(t)c.appendChild(el("h3",null,t));w.appendChild(c);return c}
-function payBox(w,s,why){/* paiement retiré : les clients paient en écrivant à Bau sur WhatsApp */}
+function payBox(w,s,why){var c=sec(w,L("💳 Paiement","💳 Payment"));
+ c.appendChild(el("p","asm",L("Paie le montant convenu avec Bau, puis touche « J'ai payé ».","Pay the amount agreed with Bau, then tap « I've paid ».")));
+ var wv=el("a","apay wave");wv.href=WAVE;wv.target="_blank";wv.rel="noopener";var wi=el("img");wi.src="/wave.png";wi.alt="Wave";wi.onerror=function(){wi.replaceWith(el("span","abadge wv","Wave"))};wv.appendChild(wi);wv.appendChild(el("span",null,L("Payer avec Wave","Pay with Wave")));c.appendChild(wv);
+ c.appendChild(el("small","apsub",L("Ouvre ton appli Wave sur le commerce officiel « Bau Univers Electronic ».","Opens your Wave app on the official « Bau Univers Electronic » business.")));
+ var om=el("div","apay om");var oi=el("img");oi.src="/om.png";oi.alt="Orange Money";oi.onerror=function(){oi.replaceWith(el("span","abadge omb","Orange Money"))};om.appendChild(oi);var ot=el("div");ot.appendChild(el("b",null,OMN));ot.appendChild(el("small",null,L("Nom : ","Name: ")+OMNAME));om.appendChild(ot);om.appendChild(copyBtn(OMN.replace(/\s/g,"")));c.appendChild(om);
+ c.appendChild(el("p","asafe",L("⚠️ Vérifie que le nom affiché est bien « Bau Univers Electronic » (Wave) ou « Bara Yague » (Orange Money). 🔒 Bau ne te demandera jamais ton code secret.","⚠️ Check that the name shown is « Bau Univers Electronic » (Wave) or « Bara Yague » (Orange Money). 🔒 Bau will never ask for your secret code.")));
+ var row=el("div","apaid");["Wave","Orange Money"].forEach(function(m){row.appendChild(wa("Bonjour Bau 👋 J'ai payé par "+m+" : "+why+" (identifiant "+s.id+"). Voici la capture de mon paiement :","✅ "+L("J'ai payé par ","I paid with ")+m,"ab wa"))});c.appendChild(row)}
 function receipt(s){var cv=document.createElement("canvas"),W=800,rows=[["Client",s.p],["Identifiant",s.id],["Abonnement",s.m+" mois"],["Début",s.d],["Fin",s.f],["Montant",s.pr?(/\$/.test(s.pr)?s.pr:s.pr+" FCFA"):"—"],["Paiement",s.pay||"—"],["Code de vérification",vcode(s.id)+"  ·  bauunivers.com/verif"]];
  cv.width=W;cv.height=300+rows.length*80+120;var g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,cv.height);
  function rest(){g.textAlign="right";g.fillStyle="#1A3E78";g.font="bold 34px Arial";g.fillText("REÇU DE PAIEMENT",W-50,90);g.fillStyle="#55627E";g.font="22px Arial";g.fillText("Émis le "+new Date().toLocaleDateString("fr-FR"),W-50,128);g.textAlign="left";
