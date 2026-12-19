@@ -282,7 +282,7 @@ function tvCard(w){var box=el("div","atv");box.hidden=true;w.appendChild(box);
   if(!L2.length)return;box.innerHTML="";box.appendChild(el("b",null,new Date().getHours()>=15?L("📺 Ce soir à la télé","📺 On TV tonight"):L("📺 Aujourd'hui à la télé","📺 On TV today")));
   L2.forEach(function(o){var nm=String(o.x.m).replace(/^⭐\s*/,""),live=now>=o.t&&now<o.t+115*6e4,r=bt("","atvr",function(){go("mt")});
    r.appendChild(el("span",live?"atvl":null,live?"● "+L("DIRECT","LIVE"):tloc(o.t,{hour:"2-digit",minute:"2-digit"})));
-   var em=el("em",null,(/^⭐/.test(o.x.m)?"⭐ ":"")+nm),sm=el("small",null,"📺 "+o.x.ch+(live?"":dkr(o.t)));if(K[o.x.d+"|"+nm]){sm.appendChild(document.createTextNode(" · "));sm.appendChild(el("span","atvok",L("✅ chaîne vérifiée","✅ channel checked")))}em.appendChild(sm);r.appendChild(em);box.appendChild(r)});
+   var em=el("em",null,(/^⭐/.test(o.x.m)?"⭐ ":"")+nm),sm=el("small",null,"📺 "+o.x.ch+(live?"":dkr(o.t)));if(o.x.ch&&K[o.x.d+"|"+nm]){sm.appendChild(document.createTextNode(" · "));sm.appendChild(el("span","atvok",L("✅ chaîne vérifiée","✅ channel checked")))}em.appendChild(sm);r.appendChild(em);box.appendChild(r)});
   box.hidden=false})}
 /* --- 🌙 Ce soir pour toi --- */
 function soirCard(w,s){var box=el("div","asoir");box.hidden=true;w.appendChild(box);var T=eqGet();
