@@ -131,7 +131,8 @@ function repForm(want){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh
  var er=el("p","er"),go=el("button","btn wa","📲 Envoyer à Bau sur WhatsApp");go.type="button";go.style.marginTop="12px";go.onclick=function(){if(m.value.trim().length<2){er.textContent="Écris la marque et le modèle.";m.focus();return}
   var t="Bonjour Bau 👋 Je veux faire reprendre mon ancien téléphone.\n📱 "+m.value.trim()+(st.selectedIndex?"\n💾 "+st.value:"")+"\n🏷️ "+et.value+(bt.value?"\n🔋 Batterie "+bt.value+" %":"")+(ec.checked?"\n⚠️ Écran cassé":"")+(wt.selectedIndex?"\n🛍️ Contre : "+wt.value:"")+(nm.value.trim()?"\n🙋 "+nm.value.trim():"")+(vi.value.trim()?"\n📍 "+vi.value.trim():"")+"\nTu peux me faire une offre ?";
   window.open(WA+encodeURIComponent(t),"_blank","noopener");ov.remove()};sh.appendChild(go);sh.appendChild(er);document.body.appendChild(ov);setTimeout(function(){m.focus()},200)}
-function detail(x){var ov=el("div","ov"),sh=el("div","sh");ov.appendChild(sh);ov.onclick=function(e){if(e.target===ov)ov.remove()};
+function vue(x){try{var k="bau_vu_"+x.id,d=new Date().toISOString().slice(0,10);if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d);fetch(API+"?action=bvpub&pid="+encodeURIComponent(x.id)).catch(function(){})}catch(e){}}
+function detail(x){var ov=el("div","ov"),sh=el("div","sh");vue(x);ov.appendChild(sh);ov.onclick=function(e){if(e.target===ov)ov.remove()};
  var cl=el("button","x","✕");cl.type="button";cl.setAttribute("aria-label","Fermer");cl.onclick=function(){ov.remove()};sh.appendChild(cl);
  var IM=x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[]),g=el("div","gal");
  if(IM.length){var dots=el("div","dots");IM.forEach(function(id,k){var i=el("img");i.alt=x.n+" "+(k+1);i.src=img(id,1);i.decoding="async";g.appendChild(i);dots.appendChild(el("i",k?"":"on"))});sh.appendChild(g);
